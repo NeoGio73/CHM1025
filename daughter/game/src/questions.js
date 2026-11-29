@@ -181,7 +181,7 @@ export const FINALE = [
 	{ lhs: [ N( 210, 84, 'Po', 'polonium-210' ) ], rhs: [ N( 206, 82, 'Pb', 'lead-206' ), P( 'alpha' ) ], missing: 0 }
 ];
 
-// ---------------------------------------------------------------- debrief (handoff section 7 draft; for Prof. Picione to review)
+// ---------------------------------------------------------------- debrief (handoff section 7; reviewed and approved by Prof. Picione 2026-11-29, no changes)
 
 export const DEBRIEF = {
 	real: [
