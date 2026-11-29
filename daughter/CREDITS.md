@@ -11,7 +11,7 @@ Every third-party model, texture, sound or font used in Daughter is listed here 
 
 ## Assets
 
-The look test (`look-test/`) contains no model, texture, image or sound files. The game's graybox rooms are built in code as listed below; rooms that have had the art pass are listed after the table.
+The look test (`look-test/`) contains no model, texture, image or sound files. Neither does the pre-game review page (`prelab/`): its diagrams and explorers are drawn in code, and each fact on it is cited on the page to a public source. The game's graybox rooms are built in code as listed below; rooms that have had the art pass are listed after the table.
 
 | Kind | What is used | Source | License |
 |---|---|---|---|

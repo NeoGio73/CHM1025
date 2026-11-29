@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daughter: pre-game review</title>
+<meta name="description" content="A review of Chapter 16, nuclear chemistry, to read before playing Daughter: six sections, six explorers and an ungraded self-check.">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --paper: #ebe6d9; --paper-2: #f5f2ea; --ink: #1c1e1a; --ink-2: #4c4f46; --rule: #c6bea8;
+    --red: #9b2a1c; --amber: #c48a1c; --amber-ink: #6f4c0c; --blue: #23519e; --blue-ink: #183c78; --green: #2c6b3a;
+    --term: #121517; --t-ink: #d9dccf; --t-dim: #8b8f84; --t-blue: #6f9dff; --t-warn: #e0b25a; --t-bad: #e08a6a; --t-good: #9cc0ff; --t-line: #3c4039;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --serif: Georgia, "Times New Roman", serif;
+    /* body text: Georgia's old-style 0 reads like the letter o, and Windows' Georgia has no lining figures to switch to */
+    --text: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  }
+  * { box-sizing: border-box; font-variant-numeric: lining-nums; } /* on every element: the font shorthand resets it */
+  html { background: #0b0c0c; }
+  body { margin: 0; background: #0b0c0c radial-gradient(ellipse at 50% 0, #1c1f1e 0, #0b0c0c 70%) no-repeat; color: var(--ink); font: 17px/1.6 var(--text); }
+  .packet { max-width: 940px; margin: 32px auto 48px; background: var(--paper); box-shadow: 0 0 0 1px #000, 0 24px 70px rgba(0,0,0,.65); }
+  .hazard { height: 10px; background: repeating-linear-gradient(-45deg, #1c1e1a 0 12px, var(--amber) 12px 24px); }
+
+  .masthead { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; padding: 30px 40px 26px; border-bottom: 2px solid var(--ink); }
+  .trefoil { width: 84px; height: 84px; }
+  .eyebrow { margin: 0; font: 600 12px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+  h1 { margin: 4px 0 8px; font: 600 40px/1.1 var(--serif); }
+  .dek { margin: 0; color: var(--ink-2); font-size: 16.5px; max-width: 40em; }
+  .mast-actions { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .mast-note { font: 13px var(--mono); color: var(--ink-2); }
+  .stamp { position: absolute; right: 34px; top: 22px; transform: rotate(-6deg); border: 3px solid var(--red); color: var(--red); padding: 5px 10px; font: 700 13px/1.25 var(--mono); letter-spacing: .14em; text-transform: uppercase; opacity: .85; text-align: center; }
+
+  .go { display: inline-block; padding: 10px 18px; font: 600 15px var(--mono); letter-spacing: .03em; color: #fff; background: var(--blue-ink); border: 2px solid #0f2547; text-decoration: none; }
+  .go:hover { background: var(--blue); }
+  .go:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  main { padding: 6px 40px 36px; }
+  section { padding: 30px 0 10px; border-top: 1px solid var(--rule); }
+  section.first { border-top: 0; }
+  h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 14px; font: 600 27px/1.25 var(--serif); }
+  h2 .num { align-self: center; padding: 5px 7px; border: 2px solid var(--ink); font: 700 14px/1 var(--mono); }
+  h2 .sec { font: 600 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  h3 { margin: 24px 0 8px; font: 700 13.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  p { margin: 10px 0; }
+  ul.plain { margin: 8px 0; padding-left: 22px; }
+  ul.plain li { margin: 5px 0; }
+  a { color: var(--blue); }
+  sup.cite { font: 11px var(--mono); line-height: 0; white-space: nowrap; }
+  sup.cite a { text-decoration: none; }
+  b, strong { font-weight: 700; }
+
+  .memo { margin: 6px 0 18px; padding: 18px 22px; background: var(--paper-2); border: 1px solid var(--rule); font: 14.5px/1.65 var(--mono); }
+  .memo dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--rule); }
+  .memo dt { color: var(--ink-2); }
+  .memo dd { margin: 0; }
+  .memo p { margin: 8px 0; }
+  .memo .sig { margin-top: 12px; }
+  .oos { margin: 14px 0; padding: 4px 14px; border-left: 4px solid var(--blue); color: var(--ink-2); font-size: 16px; }
+  .facility { margin: 18px 0 6px; padding: 10px 14px; border-left: 4px solid var(--amber); background: rgba(196,138,28,.09); font-size: 16px; }
+  .facility .tag { display: block; font: 700 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--amber-ink); }
+
+  .route { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 6px; padding: 0; list-style: none; }
+  .route a { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; height: 100%; padding: 10px 12px; color: var(--ink); background: var(--paper-2); border: 1px solid var(--rule); text-decoration: none; line-height: 1.35; }
+  .route a:hover { border-color: var(--ink); }
+  .route .rn { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--ink); font: 700 13px var(--mono); }
+  .route b { display: block; font-size: 16px; }
+  .route small { font: 12px var(--mono); color: var(--ink-2); }
+
+  .tablewrap { margin: 14px 0; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.45; }
+  th, td { padding: 7px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  th { font: 600 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); border-bottom: 2px solid var(--ink); }
+  td.n { white-space: nowrap; }
+  kbd { padding: 1px 6px; font: 600 13px var(--mono); background: #fff; border: 1px solid #8f8873; border-bottom-width: 2px; border-radius: 3px; white-space: nowrap; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+
+  /* nuclear notation */
+  .nuc { display: inline-flex; align-items: center; white-space: nowrap; font-family: var(--text); }
+  /* Georgia's old-style 0 looks like a letter o, so the stacked numbers use Times, whose figures are all full height */
+  .nuc .az { display: inline-flex; flex-direction: column; align-items: flex-end; margin-right: 1px; font: .62em/1.04 "Times New Roman", Times, serif; }
+  .eq { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin: 12px 0 6px; font: 26px var(--text); }
+  .eq .op { opacity: .6; }
+  .eq .txt { font-size: 17px; }
+  .sums { margin: 0 0 10px; font: 14px/1.6 var(--mono); color: var(--ink-2); }
+  td .nuc { font-size: 20px; }
+
+  /* explorers: terminal panels, like the game's own */
+  .explorer { margin: 22px 0 10px; color: var(--t-ink); background: var(--term); border: 1px solid #000; box-shadow: inset 0 0 0 1px var(--t-line); font: 14px/1.55 var(--mono); }
+  .explorer > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 9px 14px; border-bottom: 1px solid var(--t-line); }
+  .explorer > header b { color: var(--t-warn); letter-spacing: .04em; }
+  .explorer > header span { color: var(--t-dim); }
+  .explorer .body { padding: 12px 14px 14px; }
+  .explorer p { margin: 8px 0; }
+  .explorer a { color: var(--t-good); }
+  .explorer .help { color: var(--t-dim); font-size: 13px; }
+  .explorer .eq .op { color: var(--t-dim); opacity: 1; }
+  .explorer .sums { color: var(--t-dim); }
+  .ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+  .ctrl .lbl { min-width: 96px; color: var(--t-dim); }
+  .explorer button, .explorer select, .explorer input { font: inherit; color: var(--t-ink); background: #15181a; border: 1px solid #4b4f47; padding: 6px 11px; border-radius: 0; }
+  .explorer button { cursor: pointer; }
+  .explorer button:hover { border-color: #8a8f84; }
+  .explorer button[aria-pressed="true"] { color: #fff; background: #1d2a44; border-color: var(--t-blue); }
+  .explorer :focus-visible { outline: 2px solid var(--t-blue); outline-offset: 2px; }
+  .explorer input[type="range"] { flex: 1; min-width: 160px; padding: 0; accent-color: var(--t-blue); background: none; border: 0; }
+  .explorer input[type="number"] { width: 120px; }
+  .readout { min-height: 3.2em; margin-top: 10px; padding: 6px 10px; border-left: 3px solid var(--t-blue); }
+  .readout .big { color: #fff; font-size: 15.5px; }
+  .readout .ok { color: var(--t-good); }
+  .readout .no { color: var(--t-bad); }
+  .stage { background: #0b0d0e; border: 1px solid var(--t-line); }
+  .stage canvas, .stage svg { display: block; width: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--t-dim); font-size: 12.5px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; vertical-align: -1px; }
+  .legend i.rod { border-radius: 0; width: 6px; height: 12px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }
+  .stats b { color: #fff; font-weight: 600; }
+
+  .conv-out { margin: 8px 0 0; padding: 0; list-style: none; }
+  .conv-out li { padding: 3px 0; border-bottom: 1px solid #23262a; }
+  .conv-out li b { color: #fff; font-weight: 600; }
+  .bars .row { display: grid; grid-template-columns: 11em 1fr 4.5em; gap: 10px; align-items: center; margin: 8px 0; }
+  .bars .track { height: 16px; background: #0b0d0e; border: 1px solid var(--t-line); }
+  .bars .fill { height: 100%; background: var(--t-blue); }
+  .bars .fill.long { background: var(--t-bad); }
+  .bars .v { text-align: right; color: #fff; }
+
+  .practice { margin: 0; padding: 0; list-style: none; }
+  .practice li { padding: 8px 0 12px; border-bottom: 1px solid #23262a; }
+  .practice li:last-child { border-bottom: 0; }
+  .practice .eq { font-size: 24px; margin: 6px 0; }
+  .slot { display: inline-flex; align-items: center; gap: 3px; padding: 3px 6px; border: 1px dashed #6b6f66; }
+  .slot .az { display: inline-flex; flex-direction: column; gap: 3px; }
+  .explorer .slot input { width: 54px; padding: 2px 4px; font-size: 14px; text-align: center; }
+  .explorer .slot input.sym { width: 50px; font: 18px var(--text); }
+  .fb { min-height: 1.4em; margin: 4px 0 0; }
+
+  /* self-check */
+  .quiz { margin: 10px 0; padding: 0; list-style: none; }
+  .quiz > li { margin: 0 0 14px; padding: 14px 16px; background: var(--paper-2); border: 1px solid var(--rule); }
+  .q-tag { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  .q-text { margin: 4px 0 10px; font-weight: 700; }
+  .options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .options button { padding: 8px 12px; text-align: left; font: 15.5px/1.4 var(--text); color: var(--ink); background: #fff; border: 1px solid #a9a28c; cursor: pointer; }
+  .options button:hover { border-color: var(--ink); }
+  .options button[data-state="right"] { background: #e2eee0; border-color: var(--green); }
+  .options button[data-state="wrong"] { background: #f4e1db; border-color: var(--red); }
+  .options .nuc { font-size: 19px; }
+  .feedback { min-height: 1.3em; margin: 8px 0 0; font-size: 15.5px; }
+  .feedback .right { color: var(--green); }
+  .feedback .wrong { color: var(--red); }
+  .score { margin: 6px 0 0; font: 600 15px var(--mono); }
+  .score .done { color: var(--green); }
+
+  .next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 28px 0 8px; padding: 16px 18px; background: var(--paper-2); border: 1px solid var(--rule); }
+  .next p { margin: 0; }
+  .sources { font-size: 14px; color: var(--ink-2); }
+  .sources ol { padding-left: 24px; }
+  .sources li { margin: 4px 0; overflow-wrap: anywhere; }
+  .fine { font-size: 14px; color: var(--ink-2); }
+
+  @media (max-width: 980px) { .packet { margin: 0; } }
+  @media (max-width: 760px) {
+    .route { grid-template-columns: 1fr 1fr; }
+    .cols { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .masthead { grid-template-columns: 1fr; gap: 10px; padding: 22px 16px 18px; }
+    .trefoil { width: 56px; height: 56px; }
+    h1 { font-size: 30px; }
+    .stamp { position: static; justify-self: start; transform: rotate(-3deg); }
+    main { padding: 0 16px 28px; }
+    h2 { font-size: 23px; }
+    .eq { font-size: 22px; }
+    .memo { padding: 14px; font-size: 13.5px; }
+    .memo dl { grid-template-columns: 1fr; }
+    .memo dt { margin-top: 4px; }
+    .ctrl .lbl { flex-basis: 100%; min-width: 0; }
+    .bars .row { grid-template-columns: 1fr 4em; }
+    .bars .row .name { grid-column: 1 / -1; }
+  }
+  @media (max-width: 460px) { .route { grid-template-columns: 1fr; } }
+  @media print {
+    html, body { background: #fff; }
+    .packet { margin: 0; box-shadow: none; }
+    .explorer, .go, .next .go { display: none; }
+    section { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+<div class="packet">
+  <div class="hazard" aria-hidden="true"></div>
+  <header class="masthead">
+    <svg class="trefoil" viewBox="-50 -50 100 100" aria-hidden="true">
+      <circle r="48" fill="#e3b324" stroke="#1c1e1a" stroke-width="2.5"/>
+      <circle r="8" fill="#1c1e1a"/>
+      <path fill="#1c1e1a" d="M6 10.392 L20 34.641 A40 40 0 0 1 -20 34.641 L-6 10.392 A12 12 0 0 0 6 10.392 Z"/>
+      <path fill="#1c1e1a" d="M-12 0 L-40 0 A40 40 0 0 1 -20 -34.641 L-6 -10.392 A12 12 0 0 0 -12 0 Z"/>
+      <path fill="#1c1e1a" d="M6 -10.392 L20 -34.641 A40 40 0 0 1 40 0 L12 0 A12 12 0 0 0 6 -10.392 Z"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Vesper Ridge Research Reactor · Health Physics · Form HP-16</p>
+      <h1>Radiation worker orientation</h1>
+      <p class="dek">The pre-game review for <b>Daughter</b>. Six stations, six sections of Chapter 16, one explorer for each. Read it before you go in, try the explorers, then check yourself at the end.</p>
+      <p class="mast-actions"><a class="go" href="../play/">Enter the facility <span aria-hidden="true">→</span></a><span class="mast-note">Not graded · about 20 minutes</span></p>
+    </div>
+    <div class="stamp" aria-hidden="true">Read<br>before entry</div>
+  </header>
+
+  <main>
+    <noscript><p class="oos">The explorers and the self-check need JavaScript. Everything else on this page works without it.</p></noscript>
+
+    <!-- The facility -->
+    <section class="first" id="facility" aria-labelledby="facility-title">
+      <h2 id="facility-title">Before you badge in</h2>
+      <div class="memo">
+        <dl>
+          <dt>To</dt><dd>All new radiation workers</dd>
+          <dt>From</dt><dd>M. Kessler, Health Physics</dd>
+          <dt>Re</dt><dd>Orientation, required before entry</dd>
+        </dl>
+        <p>Nobody goes past the entry hall without reading this packet. Everything in it is real chemistry and real practice: the same rules that keep people safe in reactors and hospitals everywhere.</p>
+        <p>Learn the six things it teaches. Check yourself at the end. Keep your dosimeter on.</p>
+        <p>The building is quiet after hours. Quiet is not the same as safe.</p>
+        <p class="sig">— M.K.</p>
+      </div>
+      <p class="oos"><b>Out of the story:</b> this page is a study guide for Chapter 16, Sections 16.1 to 16.6. It is not graded. The facility and the people in it are fiction; the chemistry is not, and every fact on the page links to a public source at the bottom.</p>
+      <p>In <b>Daughter</b> you are a radiation safety technician sent alone into a sealed research reactor at night. Six stations stand between the entrance and the core, one for each section of the chapter:</p>
+      <ol class="route" aria-label="The six stations">
+        <li><a href="#s1"><span class="rn">1</span><span><b>Entry hall</b><small>16.1 Natural Radioactivity</small></span></a></li>
+        <li><a href="#s2"><span class="rn">2</span><span><b>Records vault</b><small>16.2 Nuclear Reactions</small></span></a></li>
+        <li><a href="#s3"><span class="rn">3</span><span><b>Monitoring station</b><small>16.3 Radiation Measurement</small></span></a></li>
+        <li><a href="#s4"><span class="rn">4</span><span><b>Hot corridor</b><small>16.4 Half-Life of a Radioisotope</small></span></a></li>
+        <li><a href="#s5"><span class="rn">5</span><span><b>Infirmary</b><small>16.5 Medical Applications</small></span></a></li>
+        <li><a href="#s6"><span class="rn">6</span><span><b>Control room</b><small>16.6 Nuclear Fission and Fusion</small></span></a></li>
+      </ol>
+      <p class="fine">How points, dose and the controls work is under <a href="#gear">Before you go in</a>, near the end.</p>
+    </section>
+
+    <!-- 16.1 -->
+    <section id="s1" aria-labelledby="s1-title">
+      <h2 id="s1-title"><span class="num">16.1</span>Natural radioactivity <span class="sec">Station 1 · Entry hall</span></h2>
+      <p>Most atoms have stable nuclei. A few have unstable nuclei that break down on their own and give off radiation. An atom like that is a <b>radioisotope</b>, and the change is <b>radioactive decay</b>. The radiation leaves the nucleus as a particle, as a burst of energy called a gamma ray, or both<sup class="cite" data-cite="nrc-decay"></sup>.</p>
+      <p>To write radiation in an equation, use nuclear notation: the <b>mass number</b> (protons plus neutrons) at the top left of the symbol, and the <b>atomic number</b>, or the charge, at the bottom left. These are the six you need.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Name</th><th>Symbol</th><th>Mass number</th><th>Charge</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td>Alpha particle</td><td class="n"><span data-nuc="4,2,He">He-4</span> or α</td><td>4</td><td>2+</td><td>Two protons and two neutrons: a helium nucleus<sup class="cite" data-cite="nrc-alpha"></sup></td></tr>
+            <tr><td>Beta particle</td><td class="n"><span data-nuc="0,-1,e">e</span> or β</td><td>0</td><td>1−</td><td>An electron that comes out of the nucleus<sup class="cite" data-cite="nrc-beta"></sup></td></tr>
+            <tr><td>Positron</td><td class="n"><span data-nuc="0,1,e">e</span> or β⁺</td><td>0</td><td>1+</td><td>The mass of an electron with the opposite charge<sup class="cite" data-cite="nrc-positron"></sup></td></tr>
+            <tr><td>Gamma ray</td><td class="n"><span data-nuc="0,0,γ">γ</span></td><td>0</td><td>0</td><td>Pure energy, with no mass and no charge</td></tr>
+            <tr><td>Neutron</td><td class="n"><span data-nuc="1,0,n">n</span> or n</td><td>1</td><td>0</td><td>A neutral particle from the nucleus</td></tr>
+            <tr><td>Proton</td><td class="n"><span data-nuc="1,1,H">H-1</span> or p</td><td>1</td><td>1+</td><td>A hydrogen nucleus</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A beta particle is an electron, but it comes from the nucleus: a neutron changes into a proton and an electron, and the electron is thrown out. That is why a beta particle has a mass number of 0 and a charge of 1−.</p>
+
+      <h3>How far each one gets</h3>
+      <p>Alpha particles are heavy and slow. They travel only a few centimeters in air, a sheet of paper stops them, and they cannot get through the dead outer layer of your skin<sup class="cite" data-cite="nrc-alpha epa-basics"></sup>. That changes if an alpha emitter gets inside the body, for example by being breathed in or swallowed<sup class="cite" data-cite="nrc-alpha"></sup>.</p>
+      <p>Beta particles get farther. A layer of clothing stops them, and so does a thin sheet of aluminum or plastic<sup class="cite" data-cite="epa-basics nrc-beta"></sup>. Gamma rays need dense shielding: several inches of lead, or a few feet of concrete<sup class="cite" data-cite="epa-basics"></sup>.</p>
+
+      <div class="explorer" id="shield-ex">
+        <header><b>EXPLORER 16.1 · WHAT STOPS IT?</b><span>pick a source and a shield</span></header>
+        <div class="body">
+          <div class="ctrl" role="group" aria-label="Source"><span class="lbl">Source</span>
+            <button type="button" data-sh-type="alpha" aria-pressed="true">α alpha</button>
+            <button type="button" data-sh-type="beta" aria-pressed="false">β beta</button>
+            <button type="button" data-sh-type="gamma" aria-pressed="false">γ gamma</button>
+          </div>
+          <div class="ctrl" role="group" aria-label="Shield"><span class="lbl">Shield</span>
+            <button type="button" data-sh-shield="none" aria-pressed="true">Nothing</button>
+            <button type="button" data-sh-shield="paper" aria-pressed="false">Sheet of paper</button>
+            <button type="button" data-sh-shield="coat" aria-pressed="false">Heavy lab coat and gloves</button>
+            <button type="button" data-sh-shield="lead" aria-pressed="false">Lead or thick concrete</button>
+          </div>
+          <div class="stage"><canvas id="sh-canvas" role="img" aria-label="A radioactive source on the left sends radiation toward a person on the right, through the chosen shield."></canvas></div>
+          <div class="readout" id="sh-out" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <h3>Time, distance, shielding</h3>
+      <p>Three things lower the dose you get from a source. Spend <b>less time</b> near it. Keep your <b>distance</b>, because the dose falls off quickly as you move away. And put <b>shielding</b> between you and it: lead, concrete or water for gamma rays<sup class="cite" data-cite="epa-protect"></sup>.</p>
+
+      <p class="facility"><span class="tag">In the facility</span>At the entry hall you match these six symbols on an ID chart, then pick the lightest protection that stops each of three leaking sources.</p>
+    </section>
+
+    <!-- 16.2 -->
+    <section id="s2" aria-labelledby="s2-title">
+      <h2 id="s2-title"><span class="num">16.2</span>Nuclear reactions <span class="sec">Station 2 · Records vault</span></h2>
+      <p>A nuclear equation shows one nucleus turning into another. It is balanced when the <b>mass numbers</b> add up to the same total on both sides, and so do the <b>atomic numbers</b>. The atomic number of the new nucleus tells you which element it is.</p>
+      <div class="eq" role="img" aria-label="Radium-226 decays into radon-222 and an alpha particle."><span data-nuc="226,88,Ra">Ra-226</span><span class="op">→</span><span data-nuc="222,86,Rn">Rn-222</span><span class="op">+</span><span data-nuc="4,2,He">He-4</span></div>
+      <p class="sums">Mass numbers: 226 = 222 + 4. Atomic numbers: 88 = 86 + 2. Atomic number 86 is radon.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Kind of change</th><th>What leaves</th><th>Mass number</th><th>Atomic number</th></tr></thead>
+          <tbody>
+            <tr><td>Alpha decay</td><td>an alpha particle</td><td>down 4</td><td>down 2</td></tr>
+            <tr><td>Beta decay</td><td>a beta particle (a neutron became a proton)</td><td>same</td><td>up 1</td></tr>
+            <tr><td>Positron emission</td><td>a positron (a proton became a neutron)</td><td>same</td><td>down 1</td></tr>
+            <tr><td>Gamma emission</td><td>a gamma ray: energy only</td><td>same</td><td>same</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In gamma emission only energy leaves. Technetium-99m (the <i>m</i> means metastable, a nucleus with extra energy) gives off a gamma ray and becomes ordinary technetium-99<sup class="cite" data-cite="wna-med"></sup>. In <b>bombardment</b>, a small particle such as a neutron, a proton or an alpha particle is fired at a nucleus and turns it into a new one. That is how new elements are made.</p>
+      <p>The nucleus that decays is the <b>parent</b>, and the one it turns into is its <b>daughter</b><sup class="cite" data-cite="nrc-decay"></sup>. A daughter can be radioactive too, and decay in turn: radium-226 goes through 10 daughter products, one after another, before it ends as stable lead-206<sup class="cite" data-cite="nrc-daughter"></sup>.</p>
+
+      <div class="explorer" id="decay-ex">
+        <header><b>EXPLORER 16.2 · WHAT DOES IT BECOME?</b><span>pick a parent and a kind of decay</span></header>
+        <div class="body">
+          <div class="ctrl"><label class="lbl" for="dk-parent">Parent</label><select id="dk-parent"></select></div>
+          <div class="ctrl" role="group" aria-label="Kind of decay"><span class="lbl">Decay</span>
+            <button type="button" data-dk="alpha" aria-pressed="true">α alpha</button>
+            <button type="button" data-dk="beta" aria-pressed="false">β beta</button>
+            <button type="button" data-dk="positron" aria-pressed="false">β⁺ positron</button>
+            <button type="button" data-dk="gamma" aria-pressed="false">γ gamma</button>
+          </div>
+          <div class="eq" id="dk-eq" aria-live="polite"></div>
+          <p class="sums" id="dk-sums"></p>
+          <div class="readout" id="dk-note" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="explorer" id="practice-ex">
+        <header><b>YOUR TURN · FILL IN THE MISSING NUCLEUS</b><span>mass number, atomic number, symbol</span></header>
+        <div class="body">
+          <ol class="practice" id="practice"></ol>
+        </div>
+      </div>
+
+      <p class="facility"><span class="tag">In the facility</span>The records vault is locked with four equations to balance: an alpha decay, a beta decay and a positron emission in the side vaults, then a gamma emission or a bombardment at the exit.</p>
+    </section>
+
+    <!-- 16.3 -->
+    <section id="s3" aria-labelledby="s3-title">
+      <h2 id="s3-title"><span class="num">16.3</span>Radiation measurement <span class="sec">Station 3 · Monitoring station</span></h2>
+      <p>A <b>Geiger counter</b> detects radiation. Inside it is a gas-filled tube with a voltage across it. Each time radiation passes through, the gas carries a short pulse of current, and the counter clicks or counts it. The more pulses per second, the stronger the radiation<sup class="cite" data-cite="nrc-gm"></sup>.</p>
+      <p>A <b>dosimeter</b> does a different job. It is worn, and it adds up the total dose a person has received. Film badges and pocket dosimeters are two kinds<sup class="cite" data-cite="nrc-dosimeter"></sup>.</p>
+      <h3>Three things to measure, two units for each</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>What it measures</th><th>Older unit</th><th>SI unit</th><th>Conversion</th></tr></thead>
+          <tbody>
+            <tr><td><b>Activity</b>: how many nuclei in the source decay each second</td><td>curie (Ci)</td><td>becquerel (Bq), one decay per second</td><td class="n">1 Ci = 3.7 × 10¹⁰ Bq<sup class="cite" data-cite="epa-units"></sup></td></tr>
+            <tr><td><b>Absorbed dose</b>: how much energy the radiation leaves in a material, such as body tissue<sup class="cite" data-cite="nrc-rad"></sup></td><td>rad</td><td>gray (Gy)</td><td class="n">1 Gy = 100 rad<sup class="cite" data-cite="epa-units"></sup></td></tr>
+            <tr><td><b>Biological damage</b> (dose equivalent): the absorbed dose adjusted for the kind of radiation<sup class="cite" data-cite="nrc-rem"></sup></td><td>rem</td><td>sievert (Sv)</td><td class="n">1 Sv = 100 rem<sup class="cite" data-cite="epa-units"></sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Why a separate unit for damage? The same absorbed dose does more harm when it comes from alpha particles or neutrons than from beta or gamma radiation. For beta and gamma radiation, rem and rad are the same; for alpha particles and neutrons, the dose in rem is larger<sup class="cite" data-cite="nrc-rem"></sup>.</p>
+      <p>Small doses use milli-units: 1 Sv = 1000 mSv, and 1 rem = 1000 mrem. In the United States, the yearly dose limit for adult radiation workers is 5 rem, which is 0.05 Sv or 50 mSv<sup class="cite" data-cite="ecfr-1201 epa-units"></sup>.</p>
+
+      <div class="explorer" id="conv-ex">
+        <header><b>EXPLORER 16.3 · UNIT CONVERTER</b><span>type a value, pick its unit</span></header>
+        <div class="body">
+          <div class="ctrl" role="group" aria-label="Quantity"><span class="lbl">Measure</span>
+            <button type="button" data-cv="activity" aria-pressed="true">Activity</button>
+            <button type="button" data-cv="absorbed" aria-pressed="false">Absorbed dose</button>
+            <button type="button" data-cv="biological" aria-pressed="false">Biological damage</button>
+          </div>
+          <div class="ctrl"><label class="lbl" for="cv-val">Value</label><input id="cv-val" type="number" value="1" step="any" inputmode="decimal"><select id="cv-unit" aria-label="Unit"></select></div>
+          <ul class="conv-out" id="cv-out" aria-live="polite"></ul>
+          <p class="help" id="cv-note"></p>
+        </div>
+      </div>
+
+      <p class="facility"><span class="tag">In the facility</span>The monitoring station is where you pick up the Geiger counter and your dosimeter. You sort the six units into what they measure and do one conversion. From then on the dosimeter is live: every wrong answer adds 2 mSv. At 50 mSv, the same number as the real yearly limit, you are evacuated and start again from the last checkpoint.</p>
+    </section>
+
+    <!-- 16.4 -->
+    <section id="s4" aria-labelledby="s4-title">
+      <h2 id="s4-title"><span class="num">16.4</span>Half-life of a radioisotope <span class="sec">Station 4 · Hot corridor</span></h2>
+      <p>The <b>half-life</b> of a radioisotope is the time it takes for half of its atoms to decay. Each radioisotope has its own, and they range from millionths of a second to billions of years<sup class="cite" data-cite="nrc-halflife epa-decay"></sup>. Half the atoms means half the activity: after one half-life a sample is half as radioactive as it was, after two half-lives a quarter, after three an eighth.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Half-lives passed</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr></thead>
+          <tbody>
+            <tr><th>Fraction left</th><td>1</td><td>1/2</td><td>1/4</td><td>1/8</td><td>1/16</td><td>1/32</td></tr>
+            <tr><th>Starting at 80 mCi</th><td>80</td><td>40</td><td>20</td><td>10</td><td>5</td><td>2.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Two worked examples</h3>
+      <p>Iodine-131 has a half-life of 8.0 days<sup class="cite" data-cite="wna-med"></sup>. A sample starts at 40 mCi. What is its activity 24 days later? 24 ÷ 8.0 = 3 half-lives, so 40 → 20 → 10 → 5 mCi.</p>
+      <p>Working backwards is the same idea. How many half-lives does it take for 64 mCi to fall to 4 mCi? Count the halvings: 64 → 32 → 16 → 8 → 4 is four, so four half-lives.</p>
+
+      <div class="explorer" id="hl-ex">
+        <header><b>EXPLORER 16.4 · DECAY CLOCK</b><span>drag the time</span></header>
+        <div class="body">
+          <div class="ctrl" role="group" aria-label="Radioisotope"><span class="lbl">Isotope</span><span id="hl-iso"></span></div>
+          <div class="ctrl"><label class="lbl" for="hl-start">Start</label><select id="hl-start"><option value="40">40 mCi</option><option value="80" selected>80 mCi</option><option value="160">160 mCi</option></select></div>
+          <div class="stage"><svg id="hl-svg" role="img" aria-label="Graph of activity against time. The activity halves at each half-life."></svg></div>
+          <div class="ctrl"><label class="lbl" for="hl-time">Time</label><input id="hl-time" type="range" min="0" max="6" step="0.05" value="2"></div>
+          <div class="readout" id="hl-out" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="facility"><span class="tag">In the facility</span>A source sits open in the hot corridor. You read its half-life from the source log and work out how many half-lives it takes to fall to the posted safe level, then set the corridor clock. Cross too early and your dosimeter will tell you.</p>
+    </section>
+
+    <!-- 16.5 -->
+    <section id="s5" aria-labelledby="s5-title">
+      <h2 id="s5-title"><span class="num">16.5</span>Medical applications <span class="sec">Station 5 · Infirmary</span></h2>
+      <p>The body handles a radioactive atom the same way as a stable atom of the same element, so organs take up the substances they always take up: the thyroid takes up iodine, and the brain uses a lot of glucose. Attach a radioisotope to the right substance and it goes where the doctor needs it<sup class="cite" data-cite="wna-med"></sup>.</p>
+      <p>For <b>imaging</b>, the radioisotope must give off gamma rays strong enough to escape the body, and its half-life must be short enough for it to decay away soon after the scan<sup class="cite" data-cite="wna-med"></sup>. A camera outside the body records the gamma rays.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Radioisotope</th><th>Half-life</th><th>Radiation</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td>Technetium-99m</td><td class="n">6.0 hours</td><td>gamma</td><td>Imaging many organs. It is the most widely used radioisotope in medicine, in about 80% of nuclear medicine procedures<sup class="cite" data-cite="wna-med"></sup>.</td></tr>
+            <tr><td>Iodine-131</td><td class="n">8.0 days</td><td>beta</td><td>Treating an overactive thyroid (hyperthyroidism) and thyroid cancer<sup class="cite" data-cite="wna-med niddk"></sup></td></tr>
+            <tr><td>Fluorine-18</td><td class="n">110 minutes</td><td>positron</td><td>PET scans. Attached to glucose, as FDG, it is used to find cancers<sup class="cite" data-cite="nibib wna-med"></sup>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>PET</b> (positron emission tomography) uses a positron emitter. Each positron soon meets an electron, and the pair turns into two gamma rays that fly off in opposite directions. The scanner detects the pairs and works out where they came from<sup class="cite" data-cite="nibib wna-med"></sup>.</p>
+      <p>For <b>treatment</b>, the radiation's job is to destroy cells, and in most cases beta radiation does it<sup class="cite" data-cite="wna-med"></sup>. The thyroid collects iodine-131 just as it collects ordinary iodine, and the radiation slowly destroys the overactive thyroid cells<sup class="cite" data-cite="niddk"></sup>.</p>
+
+      <div class="explorer" id="pt-ex">
+        <header><b>EXPLORER 16.5 · WHY SHORT HALF-LIVES?</b><span>drag the hours after a scan</span></header>
+        <div class="body">
+          <div class="ctrl"><label class="lbl" for="pt-hours">After</label><input id="pt-hours" type="range" min="0" max="72" step="1" value="24"><output id="pt-h" for="pt-hours"></output></div>
+          <div class="bars">
+            <div class="row"><span class="name">technetium-99m (6.0 h)</span><div class="track"><div class="fill" id="pt-a"></div></div><span class="v" id="pt-av"></span></div>
+            <div class="row"><span class="name">made-up isotope (30 days)</span><div class="track"><div class="fill long" id="pt-b"></div></div><span class="v" id="pt-bv"></span></div>
+          </div>
+          <div class="readout" id="pt-out" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="facility"><span class="tag">In the facility</span>Three patients' charts wait in the infirmary, with a shelf of six radioisotopes. You choose the right one for each patient, then explain why isotopes with short half-lives are used inside the body.</p>
+    </section>
+
+    <!-- 16.6 -->
+    <section id="s6" aria-labelledby="s6-title">
+      <h2 id="s6-title"><span class="num">16.6</span>Nuclear fission and fusion <span class="sec">Station 6 · Control room</span></h2>
+      <p>In <b>fission</b>, a heavy nucleus such as uranium-235 absorbs a neutron, becomes unstable and splits into two lighter nuclei. It releases a large amount of energy, gamma radiation and two or more neutrons<sup class="cite" data-cite="nrc-fission"></sup>. Uranium-235 can split in many different ways. Here is one:</p>
+      <div class="eq" role="img" aria-label="A neutron and uranium-235 give barium-141, krypton-92, three neutrons and energy."><span data-nuc="1,0,n">n</span><span class="op">+</span><span data-nuc="235,92,U">U-235</span><span class="op">→</span><span data-nuc="141,56,Ba">Ba-141</span><span class="op">+</span><span data-nuc="92,36,Kr">Kr-92</span><span class="op">+</span><span>3</span><span data-nuc="1,0,n">n</span><span class="op">+</span><span class="txt">energy</span></div>
+      <p class="sums">Mass numbers: 1 + 235 = 141 + 92 + 3. Atomic numbers: 0 + 92 = 56 + 36 + 0.</p>
+      <p>Those neutrons can be absorbed by other uranium-235 nuclei, which split and release still more neutrons. That is a <b>chain reaction</b>. It keeps itself going as long as the neutrons it makes are at least as many as the neutrons it loses<sup class="cite" data-cite="nrc-chain"></sup>. Nuclear power plants run on controlled fission chain reactions<sup class="cite" data-cite="doe-101 doe-ff"></sup>.</p>
+      <p><b>Control rods</b> keep the chain reaction in check. They contain a material such as boron or hafnium that absorbs neutrons, so those neutrons cannot cause more fissions<sup class="cite" data-cite="nrc-rod"></sup>. Lowering the rods into the core slows the reaction; pulling them out speeds it up<sup class="cite" data-cite="doe-101"></sup>.</p>
+
+      <div class="explorer" id="cr-ex">
+        <header><b>EXPLORER 16.6 · CHAIN REACTION</b><span>set the rods, fire a neutron</span></header>
+        <div class="body">
+          <div class="ctrl"><label class="lbl" for="cr-rods">Control rods</label><input id="cr-rods" type="range" min="0" max="100" step="5" value="0"><output id="cr-rods-out" for="cr-rods"></output></div>
+          <div class="ctrl"><button type="button" id="cr-fire">Fire a neutron</button><button type="button" id="cr-reset">Reset the fuel</button></div>
+          <p class="help">Each neutron you fire hits the uranium-235 nearest the middle of the core. Each fission releases two or three neutrons.</p>
+          <div class="stage"><canvas id="cr-canvas" role="img" aria-label="Uranium-235 nuclei between control rods. A neutron splits a nucleus, which releases more neutrons."></canvas></div>
+          <div class="legend"><span><i style="background:#c9a64a"></i>uranium-235</span><span><i style="background:#9cc0ff"></i>neutron</span><span><i style="background:#e08a6a"></i>fission fragment</span><span><i class="rod" style="background:#6b7177"></i>control rod</span></div>
+          <div class="stats" id="cr-stats" aria-live="off"></div>
+          <div class="readout" id="cr-out" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <h3>Fusion</h3>
+      <p><b>Fusion</b> goes the other way: two light nuclei combine into a heavier one. Fusion powers the Sun, and it needs enormous temperature and pressure<sup class="cite" data-cite="doe-ff"></sup>. The reaction scientists hope to use for power fuses hydrogen-2 (deuterium) and hydrogen-3 (tritium) into helium and a neutron<sup class="cite" data-cite="doe-dt"></sup>:</p>
+      <div class="eq" role="img" aria-label="Hydrogen-2 and hydrogen-3 give helium-4 and a neutron."><span data-nuc="2,1,H">H-2</span><span class="op">+</span><span data-nuc="3,1,H">H-3</span><span class="op">→</span><span data-nuc="4,2,He">He-4</span><span class="op">+</span><span data-nuc="1,0,n">n</span></div>
+      <p class="sums">Mass numbers: 2 + 3 = 4 + 1. Atomic numbers: 1 + 1 = 2 + 0.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th></th><th>Fission</th><th>Fusion</th></tr></thead>
+          <tbody>
+            <tr><th>What happens</th><td>A large nucleus splits into smaller ones</td><td>Small nuclei combine into a larger one</td></tr>
+            <tr><th>Typical fuel</th><td>Uranium-235</td><td>Hydrogen-2 and hydrogen-3</td></tr>
+            <tr><th>Where</th><td>Nuclear power plants</td><td>The Sun and other stars</td></tr>
+            <tr><th>Starts with</th><td>A neutron</td><td>Enormous temperature and pressure</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="facility"><span class="tag">In the facility</span>In the control room you sort statements into fission or fusion, complete a uranium-235 fission equation and lower the control rods. Then one last decay series, followed down to a stable nucleus.</p>
+    </section>
+
+    <!-- How to play -->
+    <section id="gear" aria-labelledby="gear-title">
+      <h2 id="gear-title">Before you go in</h2>
+      <div class="cols">
+        <div>
+          <h3>Points and dose</h3>
+          <ul class="plain">
+            <li>Each station you finish is worth <b>1 point</b>, 6 in all.</li>
+            <li>A wrong answer never costs points. Once your dosimeter is live (station 3 on), it adds <b>2 mSv</b> to your dose.</li>
+            <li>Standing near an unshielded source adds dose too. Watch the Geiger counter.</li>
+            <li>At <b>50 mSv</b> you are evacuated and start again from the last checkpoint. You lose time, not points.</li>
+            <li>At the end you type your D2L username and get a <b>completion code</b>. Enter both in the Daughter assignment in D2L.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Keys</h3>
+          <div class="tablewrap">
+            <table>
+              <tbody>
+                <tr><td class="n"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Move</td></tr>
+                <tr><td class="n">Mouse</td><td>Look around (or drag with the button held, if the mouse is not captured)</td></tr>
+                <tr><td class="n"><kbd>E</kbd></td><td>Use a terminal, a door or an object</td></tr>
+                <tr><td class="n"><kbd>F</kbd></td><td>Flashlight on or off</td></tr>
+                <tr><td class="n"><kbd>Esc</kbd></td><td>Pause, or close a terminal</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <h3>What you need</h3>
+      <ul class="plain">
+        <li>A laptop or desktop computer with a keyboard and mouse. The game does not run on phones or tablets, but this page does.</li>
+        <li>A current version of Chrome, Edge or Firefox. The game picks a graphics setting that suits your computer; you can change it on the title screen.</li>
+        <li>Headphones help, but every sound has an on-screen meter, and the radio recordings have captions.</li>
+        <li>Your progress is saved in the browser at every checkpoint, so you can stop and come back later on the same computer and browser.</li>
+      </ul>
+      <h3>What to expect</h3>
+      <p>Daughter is a horror game: dark and tense, with no gore. If you would rather keep it calm, turn on <b>lights-on mode</b> on the title screen. It is brighter, with fewer scares, and worth the same 6 points. <b>Reduced motion</b> turns off camera sway, film grain and color fringing.</p>
+    </section>
+
+    <!-- Self-check -->
+    <section id="check" aria-labelledby="check-title">
+      <h2 id="check-title">Check yourself</h2>
+      <p>Not graded. Pick an answer to see whether it is right and why. You can change your answer as often as you like.</p>
+      <ol class="quiz" id="quiz"></ol>
+      <p class="score" id="score" aria-live="polite"></p>
+    </section>
+
+    <div class="next">
+      <p><b>Ready?</b> Badge in, and keep your flashlight close.</p>
+      <a class="go" href="../play/">Enter the facility <span aria-hidden="true">→</span></a>
+    </div>
+
+    <section class="sources" id="sources-sec" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <ol id="sources"></ol>
+      <p>The Vesper Ridge Research Reactor, its staff and the game's story are fiction. The chemistry and the safety practice on this page are real. The diagrams and explorers are drawn for this page and are not to scale.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var SUPS = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  function sup(n) { return String(n).split('').map(function (c) { return SUPS[c] || c; }).join(''); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function minus(n) { return n < 0 ? '−' + (-n) : String(n); }
+
+  // Elements 1 to 103, for naming the nucleus a decay makes.
+  var SYM = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr'.split(' ');
+  var NAME = ('hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminum silicon phosphorus sulfur chlorine argon potassium calcium ' +
+    'scandium titanium vanadium chromium manganese iron cobalt nickel copper zinc gallium germanium arsenic selenium bromine krypton rubidium strontium yttrium zirconium ' +
+    'niobium molybdenum technetium ruthenium rhodium palladium silver cadmium indium tin antimony tellurium iodine xenon cesium barium lanthanum cerium praseodymium neodymium ' +
+    'promethium samarium europium gadolinium terbium dysprosium holmium erbium thulium ytterbium lutetium hafnium tantalum tungsten rhenium osmium iridium platinum gold mercury ' +
+    'thallium lead bismuth polonium astatine radon francium radium actinium thorium protactinium uranium neptunium plutonium americium curium berkelium californium einsteinium ' +
+    'fermium mendelevium nobelium lawrencium').split(' ');
+  if (SYM.length !== 103 || NAME.length !== 103) console.error('Element table is ' + SYM.length + ' symbols and ' + NAME.length + ' names, not 103.');
+
+  // Nuclear notation: mass number over atomic number (or charge), then the symbol.
+  function nuc(A, Z, s) {
+    var z = Number(Z);
+    var low = z < 0 ? '−' + (-z) : (s === 'e' && z > 0 ? '+' + z : String(z));
+    return '<span class="nuc"><span class="az"><span>' + A + '</span><span>' + low + '</span></span><span class="s">' + s + '</span></span>';
+  }
+  each(document.querySelectorAll('[data-nuc]'), function (e) {
+    var p = e.getAttribute('data-nuc').split(',');
+    e.innerHTML = nuc(p[0], p[1], p[2]);
+  });
+
+  // ---- Sources, numbered in the order they are first cited on the page ----
+  var SOURCES = [
+    { id: 'nrc-decay', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Decay, radioactive.”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/decay-radioactive' },
+    { id: 'nrc-alpha', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Alpha particle.”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/alpha-particle' },
+    { id: 'nrc-beta', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Beta particle.”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/beta-particle' },
+    { id: 'nrc-positron', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Positron.”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/positron' },
+    { id: 'epa-basics', text: 'U.S. Environmental Protection Agency. “Radiation Basics.”', url: 'https://www.epa.gov/radiation/radiation-basics' },
+    { id: 'epa-protect', text: 'U.S. Environmental Protection Agency. “Protecting Yourself from Radiation.”', url: 'https://www.epa.gov/radiation/protecting-yourself-radiation' },
+    { id: 'wna-med', text: 'World Nuclear Association. “Radioisotopes in Medicine.”', url: 'https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine' },
+    { id: 'nrc-daughter', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Daughter products.”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/daughter-products' },
+    { id: 'nrc-gm', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Geiger-Mueller counter.”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/geiger-mueller-counter' },
+    { id: 'nrc-dosimeter', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Dosimeter.”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/dosimeter' },
+    { id: 'epa-units', text: 'U.S. Environmental Protection Agency. “Radiation Terms and Units.”', url: 'https://www.epa.gov/radiation/radiation-terms-and-units' },
+    { id: 'nrc-rad', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Rad (radiation absorbed dose).”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/rad-radiation-absorbed-dose' },
+    { id: 'nrc-rem', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Rem.”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/rem-roentgen-equivalent-man' },
+    { id: 'ecfr-1201', text: 'Code of Federal Regulations, 10 CFR 20.1201, “Occupational dose limits for adults.”', url: 'https://www.ecfr.gov/current/title-10/chapter-I/part-20/subpart-C/section-20.1201' },
+    { id: 'nrc-halflife', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Half-life (radiological).”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/half-life-radiological' },
+    { id: 'epa-decay', text: 'U.S. Environmental Protection Agency. “Radioactive Decay.”', url: 'https://www.epa.gov/radiation/radioactive-decay' },
+    { id: 'niddk', text: 'National Institute of Diabetes and Digestive and Kidney Diseases (NIH). “Hyperthyroidism (Overactive Thyroid).”', url: 'https://www.niddk.nih.gov/health-information/endocrine-diseases/hyperthyroidism' },
+    { id: 'nibib', text: 'National Institute of Biomedical Imaging and Bioengineering (NIH). “Nuclear Medicine.”', url: 'https://www.nibib.nih.gov/science-education/science-topics/nuclear-medicine' },
+    { id: 'nrc-fission', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Fission (fissioning).”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/fission-fissioning' },
+    { id: 'nrc-chain', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Chain reaction.”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/chain-reaction' },
+    { id: 'doe-101', text: 'U.S. Department of Energy, Office of Nuclear Energy. “NUCLEAR 101: How Does a Nuclear Reactor Work?”', url: 'https://www.energy.gov/ne/articles/nuclear-101-how-does-nuclear-reactor-work' },
+    { id: 'doe-ff', text: 'U.S. Department of Energy, Office of Nuclear Energy. “Fission and Fusion: What is the Difference?”', url: 'https://www.energy.gov/ne/articles/fission-and-fusion-what-difference' },
+    { id: 'nrc-rod', text: 'U.S. Nuclear Regulatory Commission, Glossary. “Control rod.”', url: 'https://www.nrc.gov/education-regulatory-research/glossary/control-rod' },
+    { id: 'doe-dt', text: 'U.S. Department of Energy, Office of Science. “DOE Explains...Deuterium-Tritium Fusion Fuel.”', url: 'https://www.energy.gov/science/doe-explainsdeuterium-tritium-fusion-reactor-fuel' }
+  ];
+  var SRC = {}, num = {}, order = [];
+  SOURCES.forEach(function (s) { SRC[s.id] = s; });
+  var citeEls = document.querySelectorAll('sup.cite[data-cite]');
+  each(citeEls, function (c) {
+    c.getAttribute('data-cite').split(/\s+/).forEach(function (id) {
+      if (!SRC[id]) { console.error('Unknown source: ' + id); return; }
+      if (!num[id]) { order.push(id); num[id] = order.length; }
+    });
+  });
+  function citeInner(ids) {
+    return '[' + ids.split(/\s+/).sort(function (a, b) { return (num[a] || 0) - (num[b] || 0); }).map(function (id) { return '<a href="#src-' + id + '">' + (num[id] || '?') + '</a>'; }).join(', ') + ']';
+  }
+  function cite(ids) { return '<sup class="cite">' + citeInner(ids) + '</sup>'; }
+  each(citeEls, function (c) { c.innerHTML = citeInner(c.getAttribute('data-cite')); });
+  order.forEach(function (id) {
+    var s = SRC[id], li = document.createElement('li');
+    li.id = 'src-' + id;
+    li.innerHTML = s.text + ' <a href="' + s.url + '">' + s.url + '</a>';
+    $('sources').appendChild(li);
+  });
+  SOURCES.forEach(function (s) { if (!num[s.id]) console.error('Source never cited: ' + s.id); });
+
+  // ---- Canvas explorers: one animation loop, paused when nothing visible is moving ----
+  var sims = [], running = false, last = 0;
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000), any = false;
+    last = now;
+    sims.forEach(function (s) { if (s.visible && s.active()) { s.step(dt); s.draw(); any = true; } });
+    if (any) requestAnimationFrame(frame); else running = false;
+  }
+  function wake() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+  function fitSim(s) {
+    var cssW = s.cv.parentNode.clientWidth || s.maxW;
+    var W = Math.max(s.minW, Math.min(s.maxW, cssW)), k = cssW / W, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    s.cv.style.height = Math.round(s.H * k) + 'px';
+    s.cv.width = Math.round(cssW * dpr);
+    s.cv.height = Math.round(s.H * k * dpr);
+    s.ctx = s.cv.getContext('2d');
+    s.ctx.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
+    var changed = s.W !== W;
+    s.W = W;
+    if (changed && s.layout) s.layout();
+    s.draw();
+  }
+  function addSim(s) {
+    s.visible = true;
+    fitSim(s);
+    sims.push(s);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { s.visible = e.isIntersecting; });
+        if (s.visible) wake();
+      }).observe(s.cv);
+    }
+    return s;
+  }
+  var resizeTimer = 0, lastWidth = window.innerWidth;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (window.innerWidth === lastWidth) return; // phones fire resize when the address bar hides
+      lastWidth = window.innerWidth;
+      sims.forEach(fitSim);
+      drawHL();
+    }, 150);
+  });
+  function press(group, attr, value) {
+    each(document.querySelectorAll('[' + attr + ']'), function (b) {
+      if (group && !group.contains(b)) return;
+      b.setAttribute('aria-pressed', b.getAttribute(attr) === value ? 'true' : 'false');
+    });
+  }
+  var MONO = 'ui-monospace, Consolas, Menlo, monospace';
+
+  // ---- 16.1 What stops it? ----
+  var SH_TYPE = {
+    alpha: { name: 'alpha particles', speed: 120, rate: 5, sym: 'α' },
+    beta: { name: 'beta particles', speed: 230, rate: 8, sym: 'β' },
+    gamma: { name: 'gamma rays', speed: 380, rate: 8, sym: 'γ' }
+  };
+  var SHIELD = {
+    none: { label: 'nothing', w: 0, stops: [] },
+    paper: { label: 'a sheet of paper', short: 'PAPER', w: 4, color: '#eee8d5', stops: ['alpha'] },
+    coat: { label: 'a heavy lab coat and gloves', short: 'LAB COAT', w: 16, color: '#c3c9d2', stops: ['alpha', 'beta'] },
+    lead: { label: 'lead or thick concrete', short: 'LEAD', w: 40, color: '#5f656b', stops: ['alpha', 'beta', 'gamma'] }
+  };
+  var LIGHTEST = { alpha: 'paper', beta: 'coat', gamma: 'lead' };
+  var SH_WHY = {
+    alpha: 'Alpha particles travel only a few centimeters in air, and a sheet of paper stops them.' + cite('nrc-alpha'),
+    beta: 'Beta particles go through paper. A layer of heavy clothing stops them, and so does a thin sheet of aluminum or plastic.' + cite('epa-basics nrc-beta'),
+    gamma: 'Gamma rays go through paper, clothing and the body. It takes several inches of lead, or a few feet of concrete.' + cite('epa-basics')
+  };
+  var sh = addSim({
+    cv: $('sh-canvas'), H: 210, minW: 360, maxW: 640,
+    type: 'alpha', shield: 'none', parts: [], spawn: 0, flash: 0,
+    active: function () { return !reduced; },
+    shieldX: function () { return Math.round(this.W * 0.52); },
+    youX: function () { return this.W - 64; },
+    step: function (dt) {
+      var T = SH_TYPE[this.type], S = SHIELD[this.shield], sx = this.shieldX() - S.w / 2, yx = this.youX();
+      this.spawn += dt * T.rate;
+      while (this.spawn >= 1) {
+        this.spawn -= 1;
+        var y0 = 105 + (Math.random() - 0.5) * 24, y1 = 68 + Math.random() * 84;
+        this.parts.push({ x: 96, y: y0, vx: T.speed, vy: (y1 - y0) / (yx - 96) * T.speed, kind: this.type, dead: 0, ph: Math.random() * 6 });
+      }
+      var self = this;
+      this.parts.forEach(function (p) {
+        if (p.dead) { p.dead += dt; return; }
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (S.w && S.stops.indexOf(p.kind) >= 0 && p.x >= sx - 2) { p.x = sx - 2; p.dead = 0.001; }
+        else if (p.x >= yx - 8) { p.dead = 0.001; self.flash = 1; }
+      });
+      this.parts = this.parts.filter(function (p) { return !p.dead || p.dead < 0.35; });
+      this.flash = Math.max(0, this.flash - dt * 3);
+    },
+    draw: function () {
+      var c = this.ctx, W = this.W, H = this.H, S = SHIELD[this.shield], sx = this.shieldX(), yx = this.youX();
+      c.fillStyle = '#0b0d0e'; c.fillRect(0, 0, W, H);
+      // the source: a shielded container with an opening facing right
+      c.fillStyle = '#2b3033'; c.fillRect(22, 70, 74, 70);
+      c.fillStyle = '#0b0d0e'; c.fillRect(82, 92, 14, 26);
+      c.fillStyle = '#e0b25a'; c.textAlign = 'center';
+      c.font = '24px Georgia, serif'; c.fillText(SH_TYPE[this.type].sym, 52, 114);
+      c.font = '600 11px ' + MONO; c.fillText('SOURCE', 58, 160);
+      // the shield
+      if (S.w) {
+        var x0 = sx - S.w / 2;
+        c.fillStyle = S.color; c.fillRect(x0, 34, S.w, 142);
+        if (this.shield === 'lead') {
+          c.strokeStyle = '#4a4f54'; c.lineWidth = 1;
+          for (var yb = 34; yb < 176; yb += 14) { c.beginPath(); c.moveTo(x0, yb); c.lineTo(x0 + S.w, yb); c.stroke(); }
+        }
+        if (this.shield === 'coat') {
+          c.strokeStyle = '#a9b0ba'; c.lineWidth = 1;
+          for (var yc = 38; yc < 176; yc += 6) { c.beginPath(); c.moveTo(x0, yc); c.lineTo(x0 + S.w, yc + 3); c.stroke(); }
+        }
+        c.fillStyle = '#8b8f84'; c.font = '600 11px ' + MONO; c.fillText(S.short, sx, 194);
+      }
+      // the person
+      var glow = this.flash;
+      c.fillStyle = glow > 0 ? 'rgba(224,138,106,' + (0.35 + glow * 0.65) + ')' : '#6d7168';
+      c.beginPath(); c.arc(yx + 18, 70, 12, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.moveTo(yx, 158); c.lineTo(yx, 100); c.quadraticCurveTo(yx, 88, yx + 12, 88); c.lineTo(yx + 24, 88); c.quadraticCurveTo(yx + 36, 88, yx + 36, 100); c.lineTo(yx + 36, 158); c.closePath(); c.fill();
+      c.fillStyle = '#8b8f84'; c.font = '600 11px ' + MONO; c.fillText('YOU', yx + 18, 180);
+      // the radiation
+      this.parts.forEach(function (p) {
+        if (p.dead) {
+          var a = 1 - p.dead / 0.35;
+          c.strokeStyle = 'rgba(255,233,168,' + a + ')'; c.lineWidth = 1.5;
+          c.beginPath(); c.arc(p.x, p.y, 3 + p.dead * 22, 0, Math.PI * 2); c.stroke();
+          return;
+        }
+        if (p.kind === 'alpha') {
+          var o = [[-2.6, -2.6, '#e08a6a'], [2.6, 2.6, '#e08a6a'], [2.6, -2.6, '#c9c4b5'], [-2.6, 2.6, '#c9c4b5']];
+          o.forEach(function (q) { c.fillStyle = q[2]; c.beginPath(); c.arc(p.x + q[0], p.y + q[1], 3.1, 0, Math.PI * 2); c.fill(); });
+        } else if (p.kind === 'beta') {
+          c.strokeStyle = 'rgba(156,192,255,.35)'; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(p.x - 12, p.y - p.vy / p.vx * 12); c.lineTo(p.x, p.y); c.stroke();
+          c.fillStyle = '#9cc0ff'; c.beginPath(); c.arc(p.x, p.y, 2.6, 0, Math.PI * 2); c.fill();
+        } else {
+          c.strokeStyle = '#f2e7a0'; c.lineWidth = 1.6; c.beginPath();
+          for (var i = 0; i <= 28; i += 2) {
+            var xx = p.x - 28 + i, yy = p.y - p.vy / p.vx * (28 - i) + 3.5 * Math.sin(i * 0.55 + p.ph);
+            if (i === 0) c.moveTo(xx, yy); else c.lineTo(xx, yy);
+          }
+          c.stroke();
+        }
+      });
+    }
+  });
+  function shText() {
+    var t = sh.type, s = sh.shield, T = SH_TYPE[t], stopped = SHIELD[s].stops.indexOf(t) >= 0, msg;
+    if (s === 'none') msg = '<span class="no">' + cap(T.name) + ' reach you. Nothing is in the way.</span>';
+    else if (stopped && s === LIGHTEST[t]) msg = '<span class="ok">Stopped.</span> This is the lightest protection that works.';
+    else if (stopped) msg = '<span class="ok">Stopped,</span> but ' + SHIELD[LIGHTEST[t]].label + ' would have been enough.';
+    else msg = '<span class="no">' + cap(T.name) + ' go straight through ' + SHIELD[s].label + '.</span>';
+    $('sh-out').innerHTML = '<span class="big">' + msg + '</span><br>Lightest protection that stops ' + T.name + ': <b>' + SHIELD[LIGHTEST[t]].label + '</b>. ' + SH_WHY[t];
+  }
+  function shStill() {
+    // with reduced motion, show a settled moment instead of an animation
+    if (!reduced) return;
+    sh.parts = []; sh.spawn = 0;
+    for (var i = 0; i < 160; i++) sh.step(1 / 40);
+    sh.flash = 0; sh.draw();
+  }
+  each(document.querySelectorAll('[data-sh-type]'), function (b) {
+    b.addEventListener('click', function () { sh.type = b.getAttribute('data-sh-type'); sh.parts = []; press($('shield-ex'), 'data-sh-type', sh.type); shText(); shStill(); wake(); });
+  });
+  each(document.querySelectorAll('[data-sh-shield]'), function (b) {
+    b.addEventListener('click', function () { sh.shield = b.getAttribute('data-sh-shield'); press($('shield-ex'), 'data-sh-shield', sh.shield); shText(); shStill(); wake(); });
+  });
+  shText(); shStill(); wake();
+
+  // ---- 16.2 What does it become? ----
+  var PARENTS = [
+    { A: 14, Z: 6, real: 'beta' },
+    { A: 18, Z: 9, real: 'positron' },
+    { A: 32, Z: 15, real: 'beta' },
+    { A: 60, Z: 27, real: 'beta' },
+    { A: 99, Z: 43, meta: true, real: 'gamma' },
+    { A: 131, Z: 53, real: 'beta' },
+    { A: 226, Z: 88, real: 'alpha' },
+    { A: 238, Z: 92, real: 'alpha' },
+    { A: 241, Z: 95, real: 'alpha' }
+  ];
+  var MODES = {
+    alpha: { name: 'alpha decay', dA: -4, dZ: -2, p: [4, 2, 'He'] },
+    beta: { name: 'beta decay', dA: 0, dZ: 1, p: [0, -1, 'e'] },
+    positron: { name: 'positron emission', dA: 0, dZ: -1, p: [0, 1, 'e'] },
+    gamma: { name: 'gamma emission', dA: 0, dZ: 0, p: [0, 0, 'γ'] }
+  };
+  function nucName(A, Z, meta) { return NAME[Z - 1] + '-' + A + (meta ? 'm' : ''); }
+  PARENTS.forEach(function (P, i) {
+    var o = document.createElement('option');
+    o.value = i; o.textContent = nucName(P.A, P.Z, P.meta);
+    $('dk-parent').appendChild(o);
+  });
+  $('dk-parent').value = '6';
+  var dkMode = 'alpha';
+  var OP = function (s) { return '<span class="op">' + s + '</span>'; };
+  function dkRender() {
+    var P = PARENTS[+$('dk-parent').value], m = MODES[dkMode];
+    var A2 = P.A + m.dA, Z2 = P.Z + m.dZ;
+    var parentName = nucName(P.A, P.Z, P.meta), childName = nucName(A2, Z2, false);
+    $('dk-eq').innerHTML = nuc(P.A + (P.meta ? 'm' : ''), P.Z, SYM[P.Z - 1]) + OP('→') + nuc(A2, Z2, SYM[Z2 - 1]) + OP('+') + nuc(m.p[0], m.p[1], m.p[2]);
+    $('dk-sums').innerHTML = 'Mass numbers: ' + P.A + ' = ' + A2 + ' + ' + m.p[0] + '<br>Atomic numbers: ' + P.Z + ' = ' + Z2 + ' + ' + (m.p[1] < 0 ? '(' + minus(m.p[1]) + ')' : m.p[1]) +
+      '<br>Atomic number ' + Z2 + ' is ' + NAME[Z2 - 1] + ' (' + SYM[Z2 - 1] + '), so the daughter is ' + childName + '.';
+    var note;
+    if (P.real === dkMode) note = '<span class="ok">This is how ' + parentName + ' really decays:</span> by ' + m.name + '.';
+    else note = '<span class="no">' + cap(parentName) + ' does not really do this.</span> It decays by ' + MODES[P.real].name + '. The equation above only shows the rule at work.';
+    if (dkMode === 'gamma' && !P.meta) note += ' In gamma emission only energy leaves, so the nucleus keeps its mass number and atomic number.';
+    if (dkMode === 'gamma' && P.meta) note += ' The nucleus loses its extra energy as a gamma ray and keeps its mass number and atomic number.';
+    $('dk-note').innerHTML = note;
+  }
+  $('dk-parent').addEventListener('change', dkRender);
+  each(document.querySelectorAll('[data-dk]'), function (b) {
+    b.addEventListener('click', function () { dkMode = b.getAttribute('data-dk'); press($('decay-ex'), 'data-dk', dkMode); dkRender(); });
+  });
+  dkRender();
+
+  // ---- 16.2 Your turn ----
+  var PRACTICE = [
+    { title: 'Alpha decay of thorium-230', lhs: [[230, 90, 'Th']], rhs: [null, [4, 2, 'He']], ans: [226, 88, 'Ra'], aSum: '230 = ? + 4', zSum: '90 = ? + 2' },
+    { title: 'Beta decay of cobalt-60', lhs: [[60, 27, 'Co']], rhs: [null, [0, -1, 'e']], ans: [60, 28, 'Ni'], aSum: '60 = ? + 0', zSum: '27 = ? + (−1)' },
+    { title: 'Nitrogen-14 hit by an alpha particle', lhs: [[14, 7, 'N'], [4, 2, 'He']], rhs: [null, [1, 1, 'H']], ans: [17, 8, 'O'], aSum: '14 + 4 = ? + 1', zSum: '7 + 2 = ? + 1' }
+  ];
+  PRACTICE.forEach(function (q, qi) {
+    var li = document.createElement('li'), id = 'pr' + qi;
+    var side = function (terms) {
+      return terms.map(function (t) {
+        if (t) return nuc(t[0], t[1], t[2]);
+        return '<span class="slot"><span class="az"><input class="num" id="' + id + 'a" inputmode="numeric" aria-label="Mass number" autocomplete="off"><input class="num" id="' + id + 'z" inputmode="numeric" aria-label="Atomic number" autocomplete="off"></span><input class="sym" id="' + id + 's" aria-label="Element symbol" autocomplete="off" spellcheck="false"></span>';
+      }).join(OP('+'));
+    };
+    li.innerHTML = '<div class="help">' + (qi + 1) + '. ' + q.title + '</div><div class="eq">' + side(q.lhs) + OP('→') + side(q.rhs) + '</div>' +
+      '<button type="button" id="' + id + 'b">Check</button><p class="fb" id="' + id + 'f" aria-live="polite"></p>';
+    $('practice').appendChild(li);
+    function check() {
+      var a = parseInt($(id + 'a').value, 10), z = parseInt(String($(id + 'z').value).replace('−', '-'), 10);
+      var s = String($(id + 's').value).trim(); s = s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+      var fb = $(id + 'f'), okA = a === q.ans[0], okZ = z === q.ans[1], okS = s === q.ans[2];
+      if (okA && okZ && okS) fb.innerHTML = '<span class="ok">Right: ' + nucName(q.ans[0], q.ans[1]) + '.</span> Mass numbers ' + q.aSum.replace('?', q.ans[0]) + '; atomic numbers ' + q.zSum.replace('?', q.ans[1]) + '.';
+      else if (!okA) fb.innerHTML = '<span class="no">Check the mass numbers:</span> ' + q.aSum + '.';
+      else if (!okZ) fb.innerHTML = '<span class="no">Check the atomic numbers:</span> ' + q.zSum + '.';
+      else fb.innerHTML = '<span class="no">The numbers are right.</span> Atomic number ' + q.ans[1] + ' is ' + NAME[q.ans[1] - 1] + ': its symbol is ' + q.ans[2] + '.';
+    }
+    $(id + 'b').addEventListener('click', check);
+    ['a', 'z', 's'].forEach(function (k) { $(id + k).addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); }); });
+  });
+
+  // ---- 16.3 Unit converter ----
+  var QTY = {
+    activity: { units: [['Ci', 'curie', 3.7e10], ['mCi', 'millicurie', 3.7e7], ['Bq', 'becquerel', 1]],
+      note: '1 Ci = 3.7 × 10¹⁰ Bq, and 1 Bq is one nucleus decaying each second.' },
+    absorbed: { units: [['Gy', 'gray', 1], ['rad', 'rad', 0.01]],
+      note: '1 Gy = 100 rad.' },
+    biological: { units: [['Sv', 'sievert', 1], ['mSv', 'millisievert', 0.001], ['rem', 'rem', 0.01], ['mrem', 'millirem', 1e-5]],
+      note: '1 Sv = 100 rem = 1000 mSv. For comparison, the U.S. yearly limit for radiation workers is 5 rem = 0.05 Sv = 50 mSv.' }
+  };
+  var cvQty = 'activity';
+  function fmt(x) {
+    if (!isFinite(x)) return '—';
+    if (x === 0) return '0';
+    var a = Math.abs(x);
+    if (a >= 1e6 || a < 1e-3) {
+      var e = Math.floor(Math.log10(a)), m = parseFloat((x / Math.pow(10, e)).toPrecision(3));
+      if (Math.abs(m) >= 10) { m = m / 10; e += 1; }
+      return m + ' × 10' + sup(e);
+    }
+    return parseFloat(x.toPrecision(4)).toLocaleString('en-US', { maximumFractionDigits: 6 });
+  }
+  function cvUnits() {
+    var sel = $('cv-unit');
+    sel.innerHTML = '';
+    QTY[cvQty].units.forEach(function (u, i) { var o = document.createElement('option'); o.value = i; o.textContent = u[1] + ' (' + u[0] + ')'; sel.appendChild(o); });
+  }
+  function cvRender() {
+    var q = QTY[cvQty], v = parseFloat($('cv-val').value), from = q.units[+$('cv-unit').value];
+    var out = $('cv-out');
+    out.innerHTML = '';
+    if (!isFinite(v)) { out.innerHTML = '<li>Type a number.</li>'; return; }
+    var base = v * from[2];
+    q.units.forEach(function (u) {
+      var li = document.createElement('li');
+      li.innerHTML = '= <b>' + fmt(base / u[2]) + ' ' + u[0] + '</b> <span class="help">(' + u[1] + ')</span>';
+      out.appendChild(li);
+    });
+    $('cv-note').textContent = q.note;
+  }
+  each(document.querySelectorAll('[data-cv]'), function (b) {
+    b.addEventListener('click', function () { cvQty = b.getAttribute('data-cv'); press($('conv-ex'), 'data-cv', cvQty); cvUnits(); cvRender(); });
+  });
+  $('cv-val').addEventListener('input', cvRender);
+  $('cv-unit').addEventListener('change', cvRender);
+  cvUnits(); cvRender();
+
+  // ---- 16.4 Decay clock ----
+  var HL = [
+    { name: 'iodine-131', t: 8.0, unit: 'days', ax: 'days' },
+    { name: 'technetium-99m', t: 6.0, unit: 'hours', ax: 'hours' },
+    { name: 'fluorine-18', t: 110, unit: 'minutes', ax: 'minutes' }
+  ];
+  var hlIso = 0;
+  HL.forEach(function (h, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('data-hl', String(i)); b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.textContent = h.name + ' (' + h.t + ' ' + (h.unit === 'minutes' ? 'min' : h.unit === 'hours' ? 'h' : 'd') + ')';
+    b.addEventListener('click', function () { hlIso = i; press($('hl-ex'), 'data-hl', String(i)); drawHL(); });
+    $('hl-iso').appendChild(b);
+  });
+  $('hl-iso').style.display = 'contents';
+  function timeText(h, n) {
+    var v = n * h.t;
+    return (h.unit === 'minutes' ? String(Math.round(v)) : v.toFixed(1)) + ' ' + h.unit;
+  }
+  function axisNum(v) { return Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1); }
+  function drawHL() {
+    var svg = $('hl-svg'), cssW = svg.parentNode.clientWidth || 640;
+    var W = Math.max(320, Math.min(640, cssW)), H = 260;
+    var h = HL[hlIso], A0 = +$('hl-start').value, n = +$('hl-time').value;
+    var L = 52, R = W - 14, T = 16, B = H - 50;
+    var X = function (k) { return L + k / 6 * (R - L); }, Y = function (a) { return B - a / A0 * (B - T); };
+    var s = '';
+    for (var k = 0; k <= 6; k++) {
+      s += '<line x1="' + X(k) + '" y1="' + T + '" x2="' + X(k) + '" y2="' + B + '" stroke="#262a2d"/>';
+      s += '<text x="' + X(k) + '" y="' + (B + 16) + '" text-anchor="middle" fill="#8b8f84" font-size="11">' + (k === 0 ? '0' : k + ' t½') + '</text>';
+      s += '<text x="' + X(k) + '" y="' + (B + 30) + '" text-anchor="middle" fill="#6d7168" font-size="10.5">' + axisNum(k * h.t) + '</text>';
+    }
+    s += '<text x="' + R + '" y="' + (B + 44) + '" text-anchor="end" fill="#6d7168" font-size="10.5">time (' + h.ax + ')</text>';
+    [1, 0.5, 0.25, 0.125].forEach(function (f) {
+      s += '<line x1="' + L + '" y1="' + Y(A0 * f) + '" x2="' + R + '" y2="' + Y(A0 * f) + '" stroke="#262a2d"/>';
+      s += '<text x="' + (L - 6) + '" y="' + (Y(A0 * f) + 4) + '" text-anchor="end" fill="#8b8f84" font-size="11">' + axisNum(A0 * f) + '</text>';
+    });
+    s += '<text x="' + (L - 6) + '" y="' + (B + 4) + '" text-anchor="end" fill="#8b8f84" font-size="11">0</text>';
+    s += '<text x="' + L + '" y="' + (T - 4) + '" fill="#6d7168" font-size="10.5">mCi</text>';
+    s += '<line x1="' + L + '" y1="' + B + '" x2="' + R + '" y2="' + B + '" stroke="#5d6157"/>';
+    var d = '';
+    for (var i = 0; i <= 240; i++) { var kk = i / 40; d += (i ? 'L' : 'M') + X(kk).toFixed(1) + ' ' + Y(A0 * Math.pow(0.5, kk)).toFixed(1); }
+    s += '<path d="' + d + '" fill="none" stroke="#6f9dff" stroke-width="2.5"/>';
+    var a = A0 * Math.pow(0.5, n), px = X(n), py = Y(a);
+    s += '<line x1="' + px + '" y1="' + py + '" x2="' + px + '" y2="' + B + '" stroke="#e0b25a" stroke-dasharray="3 3"/>';
+    s += '<line x1="' + L + '" y1="' + py + '" x2="' + px + '" y2="' + py + '" stroke="#e0b25a" stroke-dasharray="3 3"/>';
+    s += '<circle cx="' + px + '" cy="' + py + '" r="5.5" fill="#e0b25a"/>';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('font-family', MONO);
+    svg.innerHTML = s;
+    var whole = Math.abs(n - Math.round(n)) < 0.001, nr = Math.round(n);
+    var frac = whole ? (nr === 0 ? 'all of the starting activity' : '1/' + Math.pow(2, nr) + ' of the start') : (Math.pow(0.5, n) * 100).toFixed(1) + '% of the start';
+    $('hl-out').innerHTML = n === 0
+      ? '<span class="big">At the start: ' + A0 + ' mCi.</span><br>Drag the time to watch it decay.'
+      : '<span class="big">After ' + timeText(h, n) + ' (' + n.toFixed(2) + ' half-lives): ' + parseFloat(a.toPrecision(3)) + ' mCi left</span><br>That is ' + frac + '.' +
+        (whole ? '' : ' Between two half-lives the activity is not halfway between their values: the curve bends.');
+  }
+  $('hl-time').addEventListener('input', drawHL);
+  $('hl-start').addEventListener('change', drawHL);
+  drawHL();
+
+  // ---- 16.5 Short half-lives ----
+  function pct(f) { var p = f * 100; return (p >= 10 ? p.toFixed(0) : p >= 1 ? p.toFixed(1) : p >= 0.01 ? p.toFixed(2) : '< 0.01') + '%'; }
+  function drawPT() {
+    var hrs = +$('pt-hours').value, a = Math.pow(0.5, hrs / 6), b = Math.pow(0.5, hrs / 720);
+    $('pt-h').textContent = hrs + ' hours';
+    $('pt-a').style.width = (a * 100) + '%'; $('pt-b').style.width = (b * 100) + '%';
+    $('pt-av').textContent = pct(a);
+    $('pt-bv').textContent = pct(b);
+    var n = hrs / 6;
+    $('pt-out').innerHTML = hrs === 0
+      ? 'Right after the injection, both are at full activity. Drag the time.'
+      : '<span class="big">' + hrs + ' hours after the scan, technetium-99m has gone through ' + axisNum(n) + ' half-li' + (n === 1 ? 'fe' : 'ves') + ': ' + pct(a) + ' of it is left.</span><br>An isotope with a 30-day half-life would still be at ' + pct(b) + ', and the patient would stay radioactive for months. A short half-life gives the doctor time to take the pictures, then decays away.';
+  }
+  $('pt-hours').addEventListener('input', drawPT);
+  drawPT();
+
+  // ---- 16.6 Chain reaction ----
+  var cr = addSim({
+    cv: $('cr-canvas'), H: 280, minW: 360, maxW: 640,
+    nuclei: [], n: [], frags: [], flashes: [], rods: [], depth: 0, fis: 0, abs: 0, esc: 0, live: false,
+    layout: function () {
+      var W = this.W, cols = W >= 560 ? 12 : 8, mx = 34, gap = (W - 2 * mx) / (cols - 1);
+      this.cols = cols; this.rods = [];
+      for (var r = 1; r + 1 < cols; r += 2) this.rods.push(mx + (r + 0.5) * gap);
+      this.nuclei = [];
+      for (var i = 0; i < cols; i++) for (var j = 0; j < 6; j++) {
+        this.nuclei.push({ x: mx + i * gap + (Math.random() - 0.5) * 8, y: 36 + j * 42 + (Math.random() - 0.5) * 8, split: false });
+      }
+      this.n = []; this.frags = []; this.flashes = []; this.fis = 0; this.abs = 0; this.esc = 0; this.live = false;
+      crText();
+    },
+    active: function () { return this.n.length > 0 || this.frags.length > 0 || this.flashes.length > 0; },
+    step: function (dt) {
+      var self = this, depth = this.depth * this.H, W = this.W, H = this.H, born = [];
+      this.n.forEach(function (p) {
+        if (p.gone) return;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        for (var r = 0; r < self.rods.length; r++) {
+          if (p.y < depth && Math.abs(p.x - self.rods[r]) < 7) { p.gone = true; self.abs++; self.flashes.push({ x: p.x, y: p.y, t: 0, kind: 'abs' }); return; }
+        }
+        if (p.x < -4 || p.x > W + 4 || p.y < -4 || p.y > H + 4) { p.gone = true; self.esc++; return; }
+        for (var k = 0; k < self.nuclei.length; k++) {
+          var u = self.nuclei[k];
+          if (u.split) continue;
+          var dx = p.x - u.x, dy = p.y - u.y;
+          if (dx * dx + dy * dy < 90) {
+            u.split = true; p.gone = true; self.fis++;
+            self.flashes.push({ x: u.x, y: u.y, t: 0, kind: 'fis' });
+            var ang = Math.random() * Math.PI * 2;
+            self.frags.push({ x: u.x, y: u.y, vx: Math.cos(ang) * 34, vy: Math.sin(ang) * 34, t: 0 }, { x: u.x, y: u.y, vx: -Math.cos(ang) * 34, vy: -Math.sin(ang) * 34, t: 0 });
+            var count = Math.random() < 0.5 ? 2 : 3;
+            for (var c = 0; c < count && self.n.length + born.length < 600; c++) {
+              var a2 = Math.random() * Math.PI * 2, sp = 130 + Math.random() * 50;
+              born.push({ x: u.x, y: u.y, vx: Math.cos(a2) * sp, vy: Math.sin(a2) * sp });
+            }
+            return;
+          }
+        }
+      });
+      this.n = this.n.filter(function (p) { return !p.gone; }).concat(born);
+      this.frags.forEach(function (f) { f.x += f.vx * dt; f.y += f.vy * dt; f.t += dt; });
+      this.frags = this.frags.filter(function (f) { return f.t < 1.2; });
+      this.flashes.forEach(function (f) { f.t += dt; });
+      this.flashes = this.flashes.filter(function (f) { return f.t < 0.45; });
+      if (this.live && this.n.length === 0) { this.live = false; crDone(); }
+      crText();
+    },
+    draw: function () {
+      var c = this.ctx, W = this.W, H = this.H, depth = this.depth * H;
+      c.fillStyle = '#0b0d0e'; c.fillRect(0, 0, W, H);
+      this.rods.forEach(function (x) {
+        c.fillStyle = '#15181a'; c.fillRect(x - 7, 0, 14, H);
+        if (depth > 0) { c.fillStyle = '#4a5055'; c.fillRect(x - 6, 0, 12, depth); c.fillStyle = '#7d848a'; c.fillRect(x - 6, depth - 3, 12, 3); }
+      });
+      this.nuclei.forEach(function (u) {
+        if (u.split) { c.strokeStyle = '#262a2d'; c.lineWidth = 1; c.beginPath(); c.arc(u.x, u.y, 7, 0, Math.PI * 2); c.stroke(); }
+        else { c.fillStyle = '#c9a64a'; c.beginPath(); c.arc(u.x, u.y, 7, 0, Math.PI * 2); c.fill(); }
+      });
+      this.frags.forEach(function (f) { c.fillStyle = 'rgba(224,138,106,' + (1 - f.t / 1.2) + ')'; c.beginPath(); c.arc(f.x, f.y, 4.5, 0, Math.PI * 2); c.fill(); });
+      this.flashes.forEach(function (f) {
+        var a = 1 - f.t / 0.45;
+        c.strokeStyle = f.kind === 'fis' ? 'rgba(255,233,168,' + a + ')' : 'rgba(111,157,255,' + a + ')';
+        c.lineWidth = 2; c.beginPath(); c.arc(f.x, f.y, (f.kind === 'fis' ? 8 : 3) + f.t * (f.kind === 'fis' ? 40 : 16), 0, Math.PI * 2); c.stroke();
+      });
+      c.fillStyle = '#9cc0ff';
+      this.n.forEach(function (p) { c.beginPath(); c.arc(p.x, p.y, 2.4, 0, Math.PI * 2); c.fill(); });
+    }
+  });
+  function crLeft() { return cr.nuclei.filter(function (u) { return !u.split; }).length; }
+  function crText() {
+    if (!cr) return; // the first layout runs while the explorer is still being set up
+    $('cr-stats').innerHTML = '<span>Fissions <b>' + cr.fis + '</b></span><span>Neutrons absorbed by the rods <b>' + cr.abs + '</b></span><span>Lost out the sides <b>' + cr.esc + '</b></span><span>Uranium-235 left <b>' + crLeft() + ' of ' + cr.nuclei.length + '</b></span>';
+  }
+  function crDone() {
+    var left = crLeft(), total = cr.nuclei.length, msg;
+    if (cr.fis === 0) msg = cr.abs ? 'A control rod absorbed the neutron before it split anything.' : 'The neutron left without hitting a nucleus. Fire another.';
+    else if (left === 0) msg = '<span class="big">The chain reaction ran through all the fuel.</span> Each fission released two or three neutrons, and enough of them split more uranium-235 to keep it growing. Reset the fuel and try it with the rods lowered.';
+    else if (cr.fis >= total * 0.6) msg = '<span class="big">The chain reaction spread through most of the fuel: ' + cr.fis + ' fissions.</span> ' + (cr.depth > 0 ? 'Try lowering the rods further.' : 'Now reset the fuel, lower the rods and try again.');
+    else msg = '<span class="big">The chain reaction died out after ' + cr.fis + ' fission' + (cr.fis === 1 ? '' : 's') + '.</span> ' + (cr.abs >= cr.esc ? 'The control rods absorbed most of the lost neutrons, so too few were left to split more uranium-235.' : 'Most lost neutrons escaped out of the sides before they hit a nucleus.');
+    $('cr-out').innerHTML = msg;
+  }
+  function crRods() {
+    var v = +$('cr-rods').value;
+    cr.depth = v / 100;
+    $('cr-rods-out').textContent = v === 0 ? 'pulled out' : v === 100 ? 'fully lowered' : v + '% lowered';
+    if (!cr.active()) cr.draw();
+  }
+  $('cr-rods').addEventListener('input', crRods);
+  $('cr-fire').addEventListener('click', function () {
+    // the neutron arrives just above the uranium-235 nearest the middle of the core, so every run starts with one fission
+    // (from above, because the rods are vertical: a neutron coming from the side could start inside one)
+    var cx = cr.W / 2, cy = cr.H / 2, target = null, best = Infinity;
+    cr.nuclei.forEach(function (u) {
+      var d = (u.x - cx) * (u.x - cx) + (u.y - cy) * (u.y - cy);
+      if (!u.split && d < best) { best = d; target = u; }
+    });
+    if (!target) { $('cr-out').innerHTML = 'No uranium-235 left. Reset the fuel first.'; return; }
+    cr.n.push({ x: target.x, y: target.y - 16, vx: 0, vy: 150 });
+    cr.live = true;
+    $('cr-out').innerHTML = 'Chain reaction running…';
+    wake();
+  });
+  $('cr-reset').addEventListener('click', function () { cr.layout(); cr.draw(); $('cr-out').innerHTML = 'Fresh fuel. Set the rods and fire a neutron.'; });
+  crRods(); crText();
+  $('cr-out').innerHTML = 'Set the rods and fire a neutron.';
+
+  // ---- Self-check ----
+  var N = function (A, Z, s) { return nuc(A, Z, s); };
+  var QUESTIONS = [
+    { tag: '16.1', q: 'Which radiation does a sheet of paper stop?', options: ['Alpha particles', 'Beta particles', 'Gamma rays', 'All three'], answer: 0,
+      why: 'Alpha particles travel only a few centimeters in air, and paper stops them. Beta particles need clothing or a thin sheet of metal; gamma rays need lead or concrete.' },
+    { tag: '16.1', q: 'Which symbol is a beta particle?', options: [N(0, -1, 'e'), N(0, 1, 'e'), N(4, 2, 'He'), N(1, 0, 'n')], answer: 0,
+      why: 'A beta particle is an electron: mass number 0, charge 1−. The one with charge 1+ is a positron.' },
+    { tag: '16.1', q: 'You have to work near a gamma source. Which of these lowers your dose?', options: ['Wearing a paper mask', 'Wearing a heavy lab coat', 'Working quickly and standing farther away', 'Standing closer so the job takes less time'], answer: 2,
+      why: 'Time, distance and shielding: less time and more distance both lower the dose. Paper and a lab coat do not stop gamma rays.' },
+    { tag: '16.2', q: 'Uranium-234 gives off an alpha particle. What are the mass number and atomic number of the new nucleus?', options: ['234 and 93', '230 and 90', '230 and 92', '238 and 94'], answer: 1,
+      why: 'Alpha decay takes 4 from the mass number and 2 from the atomic number: 234 − 4 = 230 and 92 − 2 = 90. That is thorium-230.' },
+    { tag: '16.2', q: 'In beta decay, what happens to the atomic number?', options: ['It goes down by 1', 'It goes down by 2', 'It stays the same', 'It goes up by 1'], answer: 3,
+      why: 'A neutron turns into a proton, so the nucleus has one more proton. The atomic number goes up by 1, and the mass number stays the same.' },
+    { tag: '16.2', q: 'What completes this equation? ' + N(9, 4, 'Be') + ' + ' + N(4, 2, 'He') + ' → ' + N(12, 6, 'C') + ' + ?', options: [N(1, 1, 'H'), N(1, 0, 'n'), N(0, -1, 'e'), N(4, 2, 'He')], answer: 1,
+      why: 'Mass numbers: 9 + 4 = 12 + 1. Atomic numbers: 4 + 2 = 6 + 0. Mass number 1 and charge 0 is a neutron.' },
+    { tag: '16.3', q: 'Which unit measures activity, the number of nuclei that decay each second?', options: ['gray (Gy)', 'becquerel (Bq)', 'sievert (Sv)', 'rem'], answer: 1,
+      why: 'The becquerel and the curie measure activity. The gray and the rad measure absorbed dose; the sievert and the rem measure biological damage.' },
+    { tag: '16.3', q: 'A worker’s dosimeter reads 0.02 Sv. How many rem is that?', options: ['0.0002 rem', '20 rem', '2 rem', '200 rem'], answer: 2,
+      why: '1 Sv = 100 rem, so 0.02 Sv × 100 = 2 rem.' },
+    { tag: '16.3', q: 'What does a Geiger counter do?', options: ['Adds up the total dose a worker receives over months', 'Detects radiation as it passes through a gas-filled tube, giving a pulse or click for each one', 'Stops beta particles', 'Measures the half-life of a sample'], answer: 1,
+      why: 'A Geiger counter detects radiation as it happens. The total dose a person has received is recorded by a dosimeter, such as a film badge.' },
+    { tag: '16.4', q: 'Iodine-131 has a half-life of 8.0 days. A sample has an activity of 40 mCi. What is its activity 16 days later?', options: ['20 mCi', '10 mCi', '5 mCi', '0 mCi'], answer: 1,
+      why: '16 days is 2 half-lives: 40 → 20 → 10 mCi.' },
+    { tag: '16.4', q: 'How many half-lives does it take for 96 mCi to fall to 6 mCi?', options: ['3', '4', '5', '16'], answer: 1,
+      why: '96 → 48 → 24 → 12 → 6 is four halvings. (6 mCi is 1/16 of 96 mCi, and 16 = 2⁴.)' },
+    { tag: '16.5', q: 'Why is iodine-131 used to treat an overactive thyroid?', options: ['The thyroid takes up iodine, so the radiation goes where it is needed', 'It has the longest half-life of the medical isotopes', 'It gives off positrons for PET scans', 'It stops being radioactive once it is inside the body'], answer: 0,
+      why: 'The body handles radioactive iodine like ordinary iodine, and the thyroid collects it. Its radiation then destroys the overactive thyroid cells.' },
+    { tag: '16.5', q: 'A PET scan needs which kind of radioisotope?', options: ['An alpha emitter', 'A beta emitter, such as iodine-131', 'A positron emitter, such as fluorine-18', 'Any isotope with a long half-life'], answer: 2,
+      why: 'In PET, each positron meets an electron and the pair turns into two gamma rays, which the scanner detects. Fluorine-18, attached to glucose, is the usual tracer.' },
+    { tag: '16.6', q: 'Lowering the control rods into a reactor core slows the chain reaction. How?', options: ['The rods cool the uranium', 'The rods absorb neutrons, so fewer are left to split uranium-235', 'The rods add more neutrons', 'The rods block the gamma rays'], answer: 1,
+      why: 'A chain reaction is carried by neutrons. Rods made of a neutron absorber, such as boron or hafnium, take neutrons out before they can cause more fissions.' },
+    { tag: '16.6', q: 'Which of these is fusion?', options: ['A uranium-235 nucleus splits after absorbing a neutron', 'Hydrogen nuclei combine into helium, as in the Sun', 'A nucleus gives off an alpha particle', 'Neutrons are absorbed by control rods'], answer: 1,
+      why: 'Fusion combines light nuclei into a heavier one. Splitting a heavy nucleus is fission.' }
+  ];
+  var quiz = $('quiz'), state = QUESTIONS.map(function () { return null; });
+  QUESTIONS.forEach(function (q, qi) {
+    var li = document.createElement('li');
+    li.innerHTML = '<span class="q-tag">Section ' + q.tag + '</span><p class="q-text" id="q' + qi + '">' + (qi + 1) + '. ' + q.q + '</p>';
+    var opts = document.createElement('div');
+    opts.className = 'options'; opts.setAttribute('role', 'group'); opts.setAttribute('aria-labelledby', 'q' + qi);
+    var fb = document.createElement('p');
+    fb.className = 'feedback'; fb.setAttribute('aria-live', 'polite');
+    q.options.forEach(function (o, oi) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.innerHTML = o; btn.setAttribute('aria-pressed', 'false');
+      btn.addEventListener('click', function () {
+        state[qi] = oi === q.answer;
+        each(opts.children, function (b2, j) { b2.removeAttribute('data-state'); b2.setAttribute('aria-pressed', j === oi ? 'true' : 'false'); });
+        btn.setAttribute('data-state', state[qi] ? 'right' : 'wrong');
+        fb.innerHTML = state[qi] ? '<b class="right">Right.</b> ' + q.why : '<b class="wrong">Not quite.</b> Try another answer.';
+        score();
+      });
+      opts.appendChild(btn);
+    });
+    li.appendChild(opts); li.appendChild(fb);
+    quiz.appendChild(li);
+  });
+  function score() {
+    var answered = state.filter(function (s) { return s !== null; }).length, right = state.filter(function (s) { return s === true; }).length;
+    var out = $('score');
+    if (!answered) { out.textContent = ''; return; }
+    if (right === QUESTIONS.length) { out.innerHTML = '<span class="done">All ' + right + ' right. You are ready to badge in.</span>'; return; }
+    out.textContent = right + ' of ' + QUESTIONS.length + ' right so far.';
+  }
+})();
+</script>
+</body>
+</html>

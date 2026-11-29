@@ -86,6 +86,23 @@ On Low the rooms' static surfaces take the light of the ceiling lamps and the tw
 - **Matching High.** The ceiling lamps cast no shadows in the game, so in the bake their fittings (shade, cage, bulb) cast none either; otherwise every ceiling would be dark around its lamp. The glowing parts (bulbs, the hot corridor's pellet, the glow strips) cast none for the same reason: the hot corridor's light sits inside its pellet.
 - **When it is downloaded.** The light maps are only downloaded the first time Low is used. A room whose maps fail to load keeps its real-time lamps.
 
+## Pre-game review (`../prelab/`)
+
+`../prelab/index.html` is a page to read before playing, built like the Spring to Sea prelab. It has one section for each of 16.1 to 16.6, each with an explorer:
+- what stops alpha, beta and gamma;
+- what a decay turns a nucleus into, with three equations to fill in;
+- a unit converter;
+- a decay clock;
+- why short half-lives are used in the body;
+- a chain reaction with control rods.
+
+Then come "Before you go in" (points, dose, keys, what the game needs) and 15 ungraded self-check questions. On GitHub Pages it is at https://neogio73.github.io/CHM1025/daughter/prelab/, and its "Enter the facility" buttons go to `../play/`.
+
+- **Framing.** It is the facility's radiation-worker orientation, with a short memo from Kessler and a plain out-of-story note. It gives nothing of the story away.
+- **Facts.** Every fact is cited to a public source (NRC glossary, EPA, eCFR, DOE, NIH, World Nuclear Association), numbered on the page in order of first use. Nothing comes from the slides.
+- **Keep it in step with the game.** The isotopes, half-lives, units, the 2 mSv per wrong answer and the 50 mSv limit match `src/questions.js` and `src/config.js`. If one of those changes, change the page too. The practice equations and self-check questions use different nuclides from the game's terminals where they can.
+- **One file.** No images, libraries or downloads. It works on phones, and the animations follow the reduced-motion setting.
+
 ## Testing (build step 7)
 
 `test/playthrough.js` plays the whole game through the real terminals on the dev server: it opens each terminal, fills in the right answer and presses Check, walks from room to room, and checks the three glimpses, one wrong answer (2 mSv, no points), an evacuation at the dose limit, the ending, the debrief and the completion code. `tour()` measures the frame rate in each room on each tier. It needs the dev server's `window.__game`, so it does nothing in the published build. In a browser console on `http://localhost:5179/?fresh&tier=high`, after pressing Start:
@@ -103,6 +120,8 @@ Tested on 2026-11-27, Windows 11:
 - **Phone screen sizes:** the title and other screens scroll from their top.
 
 - **Light maps on Low (2026-11-28):** full playthrough on Low in Chrome on WebGPU and WebGL 2, with no errors. The baked light follows the flashlight switch, lights-on mode, the corridor clock, the rods and the ending, and Medium and up never download it.
+
+- **Pre-game review page (2026-11-29):** `../art/devtest/run-prelab.mjs` serves the repository as GitHub Pages would and checks every explorer, the citations and the self-check in Chrome on a desktop, on a 375 px phone and with reduced motion. No errors, and no sideways scrolling on the phone.
 
 Still to test: Safari, an old laptop or Chromebook, and the real D2L sandbox course.
 
