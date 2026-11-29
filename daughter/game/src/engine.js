@@ -1,7 +1,8 @@
 // Renderer, quality tiers and the post-processing pipeline. Carried over unchanged in look from the
-// approved look test (daughter/look-test), with the Low tier using real-time lights instead of the
-// look test's CPU light bake. Medium and Low have no screen-space AO; their ambient occlusion is baked
-// in Blender and applied in the materials (art.js loadAO).
+// approved look test (daughter/look-test). Medium and Low have no screen-space AO; their ambient
+// occlusion is baked in Blender and applied in the materials (art.js loadAO). On Low the rooms' static
+// surfaces also take the lamps and the blue glows from light maps baked in Blender (art.js loadLightmaps)
+// instead of the look test's CPU light bake; everything that moves keeps the real-time lights.
 
 import * as THREE from 'three/webgpu';
 import {

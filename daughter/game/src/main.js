@@ -8,7 +8,7 @@
 
 import * as THREE from 'three/webgpu';
 import { buildLevel, GLOW_BLUE } from './level.js';
-import { loadRoomArt, loadAO } from './art.js';
+import { loadRoomArt, loadAO, loadLightmaps, updateLightmaps } from './art.js';
 import { createGlimpses } from './glimpses.js';
 import { initRenderer, createPipeline, TIERS, ORDER } from './engine.js';
 import { transmission } from './dose.js';
@@ -87,12 +87,12 @@ const L = buildLevel( scene );
 const MODELS = import.meta.env.DEV ? './models/' : '../game/public/models/';
 // ao: the room's baked ambient occlusion for Medium and Low (downloaded only when one of them is used)
 const ART = [
-	{ name: 'entry hall', url: MODELS + 'hall.glb', room: 'HALL', region: { x0: - 2.3, x1: 2.3, z0: - 28.05, z1: 0.3 } },
-	{ name: 'records vault', url: MODELS + 'vault.glb', room: 'VAULT', region: { x0: - 7.5, x1: 7.5, z0: - 38.15, z1: - 27.75 } },
-	{ name: 'monitoring station', url: MODELS + 'monitor.glb', room: 'MON', region: { x0: - 4.4, x1: 4.4, z0: - 52.15, z1: - 38.15 } },
-	{ name: 'hot corridor', url: MODELS + 'hot.glb', room: 'HOT', region: { x0: - 3.3, x1: 3.7, z0: - 76.15, z1: - 52.15 } },
-	{ name: 'infirmary', url: MODELS + 'infirmary.glb', room: 'INF', region: { x0: - 5.3, x1: 5.3, z0: - 86.15, z1: - 76.15 } },
-	{ name: 'control room', url: MODELS + 'control.glb', room: 'CTL', region: { x0: - 6.3, x1: 6.3, z0: - 108.3, z1: - 86.15 } }
+	{ name: 'entry hall', url: MODELS + 'hall.glb', room: 'HALL', lamp: 'lampHall', region: { x0: - 2.3, x1: 2.3, z0: - 28.05, z1: 0.3 } },
+	{ name: 'records vault', url: MODELS + 'vault.glb', room: 'VAULT', lamp: 'lampVault', region: { x0: - 7.5, x1: 7.5, z0: - 38.15, z1: - 27.75 } },
+	{ name: 'monitoring station', url: MODELS + 'monitor.glb', room: 'MON', lamp: 'lampMon', region: { x0: - 4.4, x1: 4.4, z0: - 52.15, z1: - 38.15 } },
+	{ name: 'hot corridor', url: MODELS + 'hot.glb', room: 'HOT', lamp: 'lampAnte', region: { x0: - 3.3, x1: 3.7, z0: - 76.15, z1: - 52.15 } },
+	{ name: 'infirmary', url: MODELS + 'infirmary.glb', room: 'INF', lamp: 'lampInf', region: { x0: - 5.3, x1: 5.3, z0: - 86.15, z1: - 76.15 } },
+	{ name: 'control room', url: MODELS + 'control.glb', room: 'CTL', lamp: 'lampCtl', region: { x0: - 6.3, x1: 6.3, z0: - 108.3, z1: - 86.15 } }
 ];
 for ( const a of ART ) a.ao = MODELS + 'ao/' + a.url.slice( MODELS.length ).replace( '.glb', '.webp' );
 $( 'status' ).textContent = 'Loading the rooms…';
@@ -142,6 +142,7 @@ async function setTier( key ) {
 	renderScale = T.scale;
 	L.variant = T.variant;
 	if ( T.variant !== 'full' ) await loadAO( L );
+	if ( T.variant === 'low' ) await loadLightmaps( L, MODELS + 'lightmap/' );
 	L.applyVariant( T.variant );
 	applyShadow( flash, T.flashShadow );
 	flash.map = T.flashShadow > 0 ? L.cookie : null;
@@ -887,6 +888,7 @@ function frame() {
 
 	// --- lamps: slow, smooth flicker (never strobing)
 	if ( ! options.lights ) for ( const [ i, l ] of L.warmLights.entries() ) l.intensity = l.userData.base * ( 0.9 + 0.1 * noise1( t * 1.3 + i * 7 ) );
+	updateLightmaps( L ); // Low's baked light follows the lamps, the blue glows and the flashlight switch
 
 	// --- dose and Geiger
 	const rate = doseRateAt( camera.position );

@@ -9,10 +9,10 @@
 //   LABEL_<id>        where terminal <id>'s label sign goes; extras w = sign width
 //   BLOCK_<name>      an invisible box the player cannot walk through
 //   material "game:<key>" is replaced by the game's own material <key> (so lamp flicker and lights-on still work)
-//   UV map 3 (uv2)    <ROOM>_static's ambient-occlusion layout, for the room's baked AO texture (see loadAO)
+//   UV map 3 (uv2)    <ROOM>_static's bake layout, for the room's baked AO (loadAO) and light maps (loadLightmaps)
 
 import * as THREE from 'three/webgpu';
-import { texture, uv, mix, float, vec4, pow, materialColor, uniform } from 'three/tsl';
+import { texture, uv, mix, float, vec3, vec4, pow, materialColor, uniform, lights } from 'three/tsl';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const loader = new GLTFLoader();
@@ -32,7 +32,7 @@ export function registerMaterial( L, src ) {
 
 }
 
-export async function loadRoomArt( L, scene, url, { region, room, ao = null } ) {
+export async function loadRoomArt( L, scene, url, { region, room, ao = null, lamp = null } ) {
 
 	const gltf = await loader.loadAsync( url );
 	const root = gltf.scene;
@@ -74,7 +74,8 @@ export async function loadRoomArt( L, scene, url, { region, room, ao = null } ) 
 	if ( ao ) {
 
 		const meshes = statics.filter( m => m.geometry.attributes.uv2 && ! L.mats[ m.userData.matKey ].level && L.mats[ m.userData.matKey ].low !== L.mats[ m.userData.matKey ].full );
-		( L.aoRooms ??= [] ).push( { room, url: ao, meshes } );
+		// file: the name the room's bakes go by (hall, vault, ...); lamp: its ceiling lamp, whose flicker its light map follows
+		( L.aoRooms ??= [] ).push( { room, url: ao, meshes, file: ao.split( '/' ).pop().replace( '.webp', '' ), lamp: L.lights[ lamp ] || null } );
 
 	}
 
@@ -218,5 +219,78 @@ export function loadAO( L ) {
 
 	} ) );
 	return aoLoading;
+
+}
+
+// ---------------------------------------------------------------- baked light maps (Low)
+// On Low the rooms' static surfaces take the light of the ceiling lamps and the two blue glows from light maps baked
+// in Blender (art/facility.blend, lightmap.py) on the same UV map as the AO. They give what Low's real-time lamps
+// cannot: soft shadows, and light bounced off the walls. Each group of lights is one grey texture per room
+// (public/models/lightmap/<room>-<group>.webp; lightmaps.json gives each its scale, and lists only the groups that
+// reach the room). A texel holds (light / scale) ** (1/3); light is what a white surface sends back, in the game's
+// own units, so it is multiplied by the surface colour and the lights' colour and added as emission.
+// Each group still follows the game: lamp flicker and lights-on mode (the room's lmWarm, from its own ceiling lamp),
+// the corridor clock (lmHot) and the rods and the ending (lmCore); updateLightmaps sets them every frame.
+// Those surfaces then take only the flashlight and the faint hemisphere light in real time (L.lmLights). Doors,
+// pickups, terminals, the chair and the shape keep the real-time lamps. Medium and up are not affected.
+// The textures are only downloaded the first time Low is used; a room whose maps do not load keeps its lamps.
+
+export const lmHot = uniform( 1 ), lmCore = uniform( 1 );
+let lmLoading = null;
+
+export function loadLightmaps( L, base ) {
+
+	lmLoading ??= ( async () => {
+
+		await loadAO( L ); // the light maps go on the same per-room materials as the AO
+		let manifest;
+		try { manifest = await ( await fetch( base + 'lightmaps.json' ) ).json(); } catch ( e ) { console.warn( 'The light maps did not load; Low keeps its real-time lamps.', e ); return; }
+		const { flash, hemi, lampHall, blueHot } = L.lights;
+		L.lmWith = [ flash, hemi ]; L.lmWithout = [ hemi ];
+		L.lmLights = lights( L.lmWith );
+		const warm = vec3( lampHall.color.r, lampHall.color.g, lampHall.color.b );
+		const blue = vec3( blueHot.color.r, blueHot.color.g, blueHot.color.b );
+		await Promise.all( ( L.aoRooms || [] ).map( async r => {
+
+			const groups = Object.entries( manifest[ r.file ] || {} );
+			const meshes = r.meshes.filter( m => m.userData.aoKey );
+			if ( ! groups.length || ! meshes.length ) return;
+			let texs;
+			try { texs = await Promise.all( groups.map( ( [ g ] ) => aoLoader.loadAsync( `${ base }${ r.file }-${ g }.webp` ) ) ); } catch ( e ) { console.warn( `The ${ r.room } light maps did not load; that room keeps its real-time lamps.`, e ); return; }
+			r.lmWarm = uniform( 1 );
+			let light = null;
+			groups.forEach( ( [ g, scale ], i ) => {
+
+				const tex = texs[ i ];
+				tex.flipY = false; tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 4;
+				const v = texture( tex, uv( 2 ) ).r;
+				const tint = g === 'warm' ? warm.mul( r.lmWarm ) : blue.mul( g === 'hot' ? lmHot : lmCore );
+				const term = v.mul( v ).mul( v ).mul( scale ).mul( tint );
+				light = light ? light.add( term ) : term;
+
+			} );
+			const glow = materialColor.rgb.mul( light );
+			for ( const m of meshes ) {
+
+				const low = L.mats[ m.userData.aoKey ].low;
+				low.emissiveNode = glow; low.lightsNode = L.lmLights; low.needsUpdate = true;
+
+			}
+
+		} ) );
+
+	} )();
+	return lmLoading;
+
+}
+
+// every frame: the light maps follow their lamps, and the flashlight drops out of their light list when it is off
+export function updateLightmaps( L ) {
+
+	if ( ! L.lmLights ) return;
+	for ( const r of L.aoRooms ) if ( r.lmWarm && r.lamp ) r.lmWarm.value = r.lamp.intensity / r.lamp.userData.base;
+	lmHot.value = L.lights.blueHot.intensity / L.lights.blueHot.userData.base;
+	lmCore.value = L.lights.blueCore.intensity / L.lights.blueCore.userData.base;
+	L.lmLights.setLights( L.lights.flash.visible ? L.lmWith : L.lmWithout );
 
 }

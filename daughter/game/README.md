@@ -49,7 +49,7 @@ Each station is 1 point. Wrong answers cost 2 mSv once the dosimeter is live (st
 | `src/voice.js` | Plays the radio clips through an old-tape filter (radio band, hiss, wobble, clicks); the caption follows the clip's length, and a line without a clip is a caption only. The ending waits for the last line |
 | `src/stations.js` | Terminal puzzles and checks |
 | `src/level.js` | Graybox rooms, doors, terminals, lights, dose sources (the gameplay layout) |
-| `src/art.js` | Loads the Blender rooms over the graybox, and their baked ambient occlusion on Medium and Low |
+| `src/art.js` | Loads the Blender rooms over the graybox, their baked ambient occlusion on Medium and Low, and their baked light maps on Low |
 | `src/engine.js` | Renderer, tiers, post-processing (from the look test) |
 | `src/code.js` | Completion code, copied unchanged from Lewis Manor |
 | `src/main.js` | Player, interaction, dose, checkpoints, saving, title and ending |
@@ -73,7 +73,18 @@ Each glimpse happens once per run (`state.glimpse1`, `state.glimpse2`, `state.gl
 
 Ultra and High darken corners and contact points on screen (SSGI, GTAO). Medium and Low get the same darkening from ambient occlusion baked in Blender: one 2048 × 2048 greyscale texture per room in `public/models/ao/` (1.9 MB in all), mapped through each room's third UV set (`uv2`). `src/art.js` multiplies the surface colour by it (strength 0.9, contrast 1.8), so it darkens every light on the surface, as GTAO does on High. The textures are only downloaded the first time Medium or Low is used. Doors, pickups, the chair and the shape move, so they are left out of the bake and get none.
 
-To rebake after changing a room, export it from `../art/facility.blend` with `export_room('<ROOM>', '<game>/public/models/<room>.glb', ao=dict(npy_path='<art>/ao/<room>.npy', res=2048))` (text blocks `export.py` and `ao.py`; the bake runs on the GPU in a few seconds), then run `python ../art/ao/convert.py <room>`. The model and its texture must always be exported together, since the bake's UV layout is made fresh each time.
+To rebake after changing a room, export it from `../art/facility.blend` with `export_room('<ROOM>', '<game>/public/models/<room>.glb', ao=dict(npy_path='<art>/ao/<room>.npy', res=2048), lm=dict(npy_path='<art>/lightmap/<room>.npy', res=2048, samples=1024))` (text blocks `export.py`, `ao.py` and `lightmap.py`; both bakes run on the GPU in about 10 seconds), then run `python ../art/ao/convert.py <room>` and `python ../art/lightmap/convert.py <room>`. The model, its AO and its light maps must always be exported together, since the bakes' UV layout is made fresh each time.
+
+## Baked light maps (Low)
+
+On Low the rooms' static surfaces take the light of the ceiling lamps and the two blue glows from light maps baked in Blender, on the same UV set as the AO. This gives Low what its real-time lamps cannot: soft shadows, and light bounced off the walls. Low runs as fast as before (144 fps, the cap, in every room on the integrated GPU), since those surfaces now evaluate only two real-time lights instead of thirteen.
+
+- **What is baked.** The 8 ceiling lamps, the hot corridor's glow and the core's glow (with the leak under its door), with the positions and candela values from `src/level.js`. A lamp of I candela is a Blender point light of 4πI W, which gives the same light as the game (checked against a test plane).
+- **What stays real-time.** The rooms' surfaces take only the flashlight and the faint hemisphere light in real time. Doors, pickups, terminals, the chair and the shape keep all the real-time lights.
+- **Texture format.** There is one 1024 × 1024 greyscale texture per room and group of lights, in `public/models/lightmap/` (352 KB in all). A group whose light does not reach a room has no texture there, so there are 8 textures: warm lamps in all six rooms, the hot glow in the hot corridor, the core glow in the control room. `lightmaps.json` gives each texture's scale.
+- **It still follows the game.** The baked light follows lamp flicker and lights-on mode (each room follows its own ceiling lamp), the corridor clock, the rods and the ending's fade (`updateLightmaps`, every frame).
+- **Matching High.** The ceiling lamps cast no shadows in the game, so in the bake their fittings (shade, cage, bulb) cast none either; otherwise every ceiling would be dark around its lamp. The glowing parts (bulbs, the hot corridor's pellet, the glow strips) cast none for the same reason: the hot corridor's light sits inside its pellet.
+- **When it is downloaded.** The light maps are only downloaded the first time Low is used. A room whose maps fail to load keeps its real-time lamps.
 
 ## Testing (build step 7)
 
@@ -91,11 +102,9 @@ Tested on 2026-11-27, Windows 11:
 - **Weak integrated GPU (AMD Radeon, RDNA 2):** the automatic choice settles on Medium (45 to 55 fps), and Low runs at 144. Forced up to High, the in-game safety net lowers the render scale until the game holds 30 fps.
 - **Phone screen sizes:** the title and other screens scroll from their top.
 
+- **Light maps on Low (2026-11-28):** full playthrough on Low in Chrome on WebGPU and WebGL 2, with no errors. The baked light follows the flashlight switch, lights-on mode, the corridor clock, the rods and the ending, and Medium and up never download it.
+
 Still to test: Safari, an old laptop or Chromebook, and the real D2L sandbox course.
-
-## Not built yet
-
-The Low tier still lights the rooms with real-time lamps rather than light maps baked into the rooms.
 
 ## Radio voice
 

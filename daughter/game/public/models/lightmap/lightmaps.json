@@ -1,0 +1,22 @@
+{
+ "control": {
+  "warm": 4.0,
+  "core": 43.8819
+ },
+ "hall": {
+  "warm": 4.3459
+ },
+ "hot": {
+  "warm": 4.0,
+  "hot": 17.2111
+ },
+ "infirmary": {
+  "warm": 4.0
+ },
+ "monitor": {
+  "warm": 4.0
+ },
+ "vault": {
+  "warm": 4.0
+ }
+}
