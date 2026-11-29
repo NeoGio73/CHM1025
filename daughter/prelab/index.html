@@ -1013,7 +1013,7 @@
         if (p.gone) return;
         p.x += p.vx * dt; p.y += p.vy * dt;
         for (var r = 0; r < self.rods.length; r++) {
-          if (p.y < depth && Math.abs(p.x - self.rods[r]) < 7) { p.gone = true; self.abs++; self.flashes.push({ x: p.x, y: p.y, t: 0, kind: 'abs' }); return; }
+          if (p.y >= 0 && p.y < depth && Math.abs(p.x - self.rods[r]) < 7) { p.gone = true; self.abs++; self.flashes.push({ x: p.x, y: p.y, t: 0, kind: 'abs' }); return; }
         }
         if (p.x < -4 || p.x > W + 4 || p.y < -4 || p.y > H + 4) { p.gone = true; self.esc++; return; }
         for (var k = 0; k < self.nuclei.length; k++) {
