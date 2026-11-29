@@ -96,7 +96,7 @@ On Low the rooms' static surfaces take the light of the ceiling lamps and the tw
 - why short half-lives are used in the body;
 - a chain reaction with control rods.
 
-Then come "Before you go in" (points, dose, keys, what the game needs) and 15 ungraded self-check questions. On GitHub Pages it is at https://neogio73.github.io/CHM1025/daughter/prelab/, and its "Enter the facility" buttons go to `../play/`.
+Then come "Before you go in" (points, dose, keys, what the game needs) and 15 ungraded self-check questions. On GitHub Pages it is at https://neogio73.github.io/CHM1025/daughter/prelab/, and its "Enter the facility" buttons go to `../play/`. The game's title screen links to it (`#prelabLink` in `index.html`, opening in a new tab so the game stays open; on the dev server the link has nowhere to go).
 
 - **Framing.** It is the facility's radiation-worker orientation, with a short memo from Kessler and a plain out-of-story note. It gives nothing of the story away.
 - **Facts.** Every fact is cited to a public source (NRC glossary, EPA, eCFR, DOE, NIH, World Nuclear Association), numbered on the page in order of first use. Nothing comes from the slides.
@@ -121,7 +121,7 @@ Tested on 2026-11-27, Windows 11:
 
 - **Light maps on Low (2026-11-28):** full playthrough on Low in Chrome on WebGPU and WebGL 2, with no errors. The baked light follows the flashlight switch, lights-on mode, the corridor clock, the rods and the ending, and Medium and up never download it.
 
-- **Pre-game review page (2026-11-29):** `../art/devtest/run-prelab.mjs` serves the repository as GitHub Pages would and checks every explorer, the citations and the self-check in Chrome on a desktop, on a 375 px phone and with reduced motion. No errors, and no sideways scrolling on the phone.
+- **Pre-game review page (2026-11-29):** `../art/devtest/run-prelab.mjs` serves the repository as GitHub Pages would and checks every explorer, the citations and the self-check in Chrome on a desktop, on a 375 px phone and with reduced motion. No errors, and no sideways scrolling on the phone. `../art/devtest/run-title-link.mjs` checks the title screen's link to it on a desktop and a phone.
 
 Still to test: Safari, an old laptop or Chromebook, and the real D2L sandbox course.
 

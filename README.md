@@ -15,6 +15,7 @@ Games and activities for a college-level introductory chemistry course. Everythi
 | Key terms from Chapters 1–12 and 14 | [Robo-Lab](https://neogio73.github.io/CHM1025/robo-lab/) | Opens Periodic Panic at stage 1 (the old link still works) |
 | Key terms from Chapters 1–12 and 14 | [Mole Hole](https://neogio73.github.io/CHM1025/mole-hole/) | Opens Periodic Panic at stage 2 (the old link still works) |
 | Acids and bases (Ch. 14) | [Spring to Sea](https://neogio73.github.io/CHM1025/spring-to-sea/) | Game (3D, WebGL) — in progress |
+| Nuclear chemistry: radiation, nuclear equations, units, half-life, medical isotopes, fission and fusion (Ch. 16) | [Daughter](https://neogio73.github.io/CHM1025/daughter/play/) | Game (3D horror, 6 points extra credit), with a [pre-game review](https://neogio73.github.io/CHM1025/daughter/prelab/) |
 | Atomic size of atoms and ions, electron configurations, and the periodic table | [3D Periodic Table](https://neogio73.github.io/CHM1025/periodic-table/) | Reference (3D, every value sourced) — Stage 1 of 6 |
 
 ## Smaller Than Small
@@ -234,6 +235,28 @@ A reference table for the shapes of molecules with two, three, or four electron 
 
 Nothing on the page is graded or recorded. The models need a browser with WebGL.
 
+## Daughter
+
+A first-person 3D game for Chapter 16, Nuclear Chemistry. You are a radiation safety technician sent alone into a sealed research reactor facility, with the facility's health physicist on the radio. Six stations, one for each section of the chapter, open the way through the building.
+
+| Station | Section | What it practices |
+| --- | --- | --- |
+| Entry hall | 16.1 | Radiation symbols, and the lightest protection that stops alpha, beta, and gamma |
+| Records vault | 16.2 | Balancing alpha, beta, and positron equations, then a gamma or bombardment equation |
+| Monitoring station | 16.3 | The Geiger counter and dosimeter, units of activity, absorbed dose, and biological damage, and one conversion |
+| Hot corridor | 16.4 | Half-lives: how long until a source is down to a safe level |
+| Infirmary | 16.5 | The right radioisotope for three patients, and why short half-lives are used in the body |
+| Control room | 16.6 | Fission and fusion, the U-235 fission equation, control rods, and one more set of nuclear equations |
+
+**Pre-game review:** https://neogio73.github.io/CHM1025/daughter/prelab/ is the facility's radiation-worker orientation, to read before playing. Each section of the chapter has an explorer: what stops alpha, beta, and gamma; what a decay turns a nucleus into; a unit converter; a decay clock; why short half-lives are used in the body; and a chain reaction with control rods. It ends with 15 ungraded self-check questions. Every fact on it is cited to a public source (NRC, EPA, DOE, NIH, World Nuclear Association). The game's title screen links to it.
+
+- **Move** with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> and look with the mouse. <kbd>E</kbd> uses a terminal or picks something up, <kbd>F</kbd> switches the flashlight, and <kbd>Esc</kbd> pauses.
+- **Scoring:** each station is 1 point, 6 in all. From station 3 on, a wrong answer costs 2 mSv of dose, never points. At 50 mSv the player is evacuated and starts again at the last checkpoint.
+- **Options:** lights-on mode (brighter, fewer scares, the same 6 points), captions for the radio, reduced motion, and four graphics levels, chosen automatically.
+- **Nothing is sent anywhere.** Progress is saved in the browser. At the end the student enters their D2L username and gets a completion code.
+
+Content note: dark and tense, with no gore. The game needs a keyboard and mouse and a browser with WebGPU or WebGL 2 (Chrome, Edge, or Firefox), and the first load downloads about 15 MB.
+
 ## Games in the paper and games added since
 
 **Described in the paper.** Five games are described in the preprint (see [For instructors](#for-instructors)): Smaller Than Small, Retro Reactions, Escape from Lewis Manor, Beaker Catch, and Periodic Panic. The release `games-paper-preprint-v1` keeps them exactly as the paper describes them.
@@ -245,7 +268,7 @@ Nothing on the page is graded or recorded. The models need a browser with WebGL.
 | Spring to Sea | In progress |
 | 3D Periodic Table | Stage 1 of 6 |
 | VSEPR Geometry Explorer | Available |
-| Daughter (Ch. 16, nuclear chemistry) | In development. It is not linked for students yet. A test build is in [`daughter/play/`](daughter/play/), and its source is in [`daughter/`](daughter/). |
+| Daughter (Ch. 16, nuclear chemistry) | Available, with its pre-game review. Tested in Chrome, Edge, and Firefox; not yet on Safari. |
 | Sublevel (Ch. 5, electron configurations) | In development. It is not linked for students yet. A test build is in [`sublevel/play/`](sublevel/play/), and its source is in [`sublevel/`](sublevel/); [`sublevel/game/README.md`](sublevel/game/README.md) says how to run it, and [`sublevel/CREDITS.md`](sublevel/CREDITS.md) lists its CC0 assets. |
 
 ## For instructors
@@ -283,6 +306,8 @@ The VSEPR Geometry Explorer is a single file, [`vsepr-explorer/index.html`](vsep
 
 Spring to Sea, in [`spring-to-sea/`](spring-to-sea/), is built the same way: a Unity WebGL build from a project kept outside this repository, replaced as a whole when the game changes. Its completion codes are checked with the instructor's private checker, like the others.
 
+Daughter is built in this repository with three.js and Vite. Its source is in [`daughter/game/`](daughter/game/), whose [README](daughter/game/README.md) says how to run and rebuild it, and the published copy is [`daughter/play/`](daughter/play/). Its pre-game review is the single file [`daughter/prelab/index.html`](daughter/prelab/index.html). Inside a D2L iframe the title screen adds an **Open in a new tab** button, since the mouse may not stay captured there. Its completion codes are checked with the instructor's private checker, like the others.
+
 ## Credits
 
 - Sound effects are from Kenney's [Interface Sounds](https://opengameart.org/content/interface-sounds) and [Sci-Fi Sounds](https://opengameart.org/content/sci-fi-sounds) (CC0, www.kenney.nl).
@@ -291,6 +316,7 @@ Spring to Sea, in [`spring-to-sea/`](spring-to-sea/), is built the same way: a U
 - In Spring to Sea, the paddleboard is "Colorfull sup board with fin" by Ernest Szarek ([BlendKit](https://blendkit.art/), royalty free); the paddler and the base paddling motion are from [Mixamo](https://www.mixamo.com/); the water, river, and grass rendering use [Stylized Water 3](https://assetstore.unity.com/packages/vfx/shaders/stylized-water-3-287769) and the [Stylized Grass Shader](https://assetstore.unity.com/packages/vfx/shaders/stylized-grass-shader-143830) by Staggart Creations from the Unity Asset Store. The wildlife and bank vegetation come from [Poly Pizza](https://poly.pizza/): ["Oak Tree"](https://poly.pizza/m/56cDueZB7TR) by Esdras Paravizo (CC-BY 3.0), ["Manatee"](https://poly.pizza/m/7nDfJjW0Csq) and ["Dolphin"](https://poly.pizza/m/1y2iPj1CFg7) by Poly by Google (CC-BY 3.0), and public-domain (CC0) trees, bushes, fish, and shark by Quaternius and Kenney. Alastair is a real dog.
 - Periodic Panic embeds two fonts in its page so it loads nothing from outside: [VT323](https://fonts.google.com/specimen/VT323) by Peter Hull and [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by CodeMan38, both under the [SIL Open Font License 1.1](https://openfontlicense.org/), which permits embedding. Its art, music, and sound effects are made in code.
 - The VSEPR Geometry Explorer uses [three.js](https://threejs.org/) (MIT License).
+- Daughter uses [three.js](https://threejs.org/) (MIT License). Its concrete, tile, and metal textures and a few props are CC0 assets from [Poly Haven](https://polyhaven.com/); everything else in it was modelled, drawn, or synthesized for the game. Dr. Kessler's radio lines are AI-generated with [Fish Audio](https://fish.audio/) (licensed voice "Luminous Expressive Female") and used under Fish Audio's terms. Every asset is listed with its source and license in [`daughter/CREDITS.md`](daughter/CREDITS.md).
 - The 3D Periodic Table's data come from the NIST Atomic Spectra Database (NIST Standard Reference Data; copyright on the compilation is held by the U.S. Secretary of Commerce under 15 U.S.C. § 290e, and only the individual values used are reproduced), IUPAC CIAAW, Cordero et al. (2008), Shannon (1976), Alvarez (2013), Vogt & Alvarez (2014), Mann, Meek & Allen (2000), and PubChem, with machine-readable copies from [mendeleev](https://github.com/lmmentel/mendeleev) (MIT License). Full citations are in [`periodic-table/pipeline/SOURCES.md`](periodic-table/pipeline/SOURCES.md). It uses [three.js](https://threejs.org/) (MIT License). Space Alastair, who floats past now and then in a glass helmet, uses walk-cycle frames from the author's Dog Desktop Pet project.
 - Retro Reactions is an original game in the spirit of 1980s arcade genres; its characters, artwork, sound, and intro clips were made for it. The people whose likenesses appear in the Reaction Gang gave their permission, and those likenesses are not licensed for reuse outside the game. Lord Barkium is the author's dog, Alastair. It uses the fonts Oxanium, Silkscreen, and Atkinson Hyperlegible from Google Fonts (SIL Open Font License).
 
@@ -299,5 +325,5 @@ Spring to Sea, in [`spring-to-sea/`](spring-to-sea/), is built the same way: a U
 Code and content in this repository are released under the [MIT License](LICENSE), with these exceptions:
 
 - The likenesses of real people and of Alastair the dog (the Reaction Gang and Lord Barkium in Retro Reactions; the author and Alastair in Escape from Lewis Manor; space Alastair in the 3D Periodic Table, including `periodic-table/site/assets/alastair-walk.webp`) are not licensed for reuse outside these games.
-- Third-party assets listed under Credits keep their own licenses (Unity Asset Store packages, Mixamo, CC0 and CC-BY models, SIL Open Font License fonts); they are redistributed here only as part of the built games.
+- Third-party assets listed under Credits keep their own licenses (Unity Asset Store packages, Mixamo, CC0 and CC-BY models, SIL Open Font License fonts, and Daughter's Fish Audio voice recordings); they are redistributed here only as part of the built games.
 - Data values in the 3D Periodic Table belong to their cited sources and keep their terms (see Credits); the MIT License covers the code and text written for it.
