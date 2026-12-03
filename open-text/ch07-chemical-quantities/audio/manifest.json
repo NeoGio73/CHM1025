@@ -1,0 +1,188 @@
+{
+ "s01": {
+  "hash": "3902e5ace6abeb7b",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Chemists count atoms and molecules by the mole. One mole of anything is 6.022 times ten to the twenty-third particles, a number called Avogadro's number. Think of it like a dozen, only much, much bigger."
+ },
+ "s02": {
+  "hash": "7805e83d8227dc0e",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "The mass of one mole of a substance is its molar mass, in grams per mole. For a compound, add up the atomic masses using the subscripts as counts. Water is two times 1.008 plus 16.00, which is 18.02 grams per mole."
+ },
+ "s03": {
+  "hash": "86c4ff0cb8dd08b7",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Here is the road map for the whole chapter. Molar mass connects grams and moles. Avogadro's number connects moles and particles. There's no shortcut from grams to particles: you always pass through moles."
+ },
+ "s04": {
+  "hash": "6175cfabf8d5641f",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Set up every conversion so the units cancel. Twenty-five grams of sodium chloride times one mole over 58.44 grams gives 0.428 moles. If your units come out strange, like grams squared per mole, you flipped a conversion factor."
+ },
+ "s05": {
+  "hash": "61f5da6ec1933051",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "The subscripts in a formula count in moles. One mole of water contains two moles of hydrogen atoms and one mole of oxygen atoms. So half a mole of water holds one mole of hydrogen atoms."
+ },
+ "s06": {
+  "hash": "35c07fdb0d281441",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "To go from grams to molecules, take two steps: grams to moles with the molar mass, then moles to molecules with Avogadro's number. A 325 milligram aspirin tablet is 1.80 times ten to the minus three moles, which is 1.09 times ten to the twenty-first molecules."
+ },
+ "s07": {
+  "hash": "a6c6cba96b21c253",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Report each answer with the same number of significant figures as the measured value you started with. Twenty-five point zero grams has three significant figures, so the answer is reported as 0.428 moles. Molar masses and Avogadro's number don't limit you here, because we carry them with more digits."
+ },
+ "s08": {
+  "hash": "551d184338a89c86",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "The subscripts in a formula are a parts list that works in moles. One mole of ammonium carbonate contains eight moles of hydrogen atoms, and one mole of magnesium hydroxide contains two moles of hydroxide ions. To work backwards from atoms of an element to the compound, flip the factor so the compound is on top."
+ },
+ "d01": {
+  "hash": "336b91fcf4487e8c",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Quick question to start. Which is heavier, a mole of water or a mole of sugar?"
+ },
+ "d02": {
+  "hash": "439b204c6e1f2d03",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Aren't they the same? A mole is a mole."
+ },
+ "d03": {
+  "hash": "baa65f956c32cf29",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "They're the same number of molecules, 6.022 times ten to the twenty-third. But a sugar molecule is much heavier than a water molecule, so a mole of sugar weighs about ten times as much."
+ },
+ "d04": {
+  "hash": "b4988f14707b32a3",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Oh. So a mole is a count, not a weight."
+ },
+ "d05": {
+  "hash": "dd3a558c0c337ad5",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Exactly. Like a dozen. A dozen eggs and a dozen bowling balls are both twelve, but you'd notice the difference carrying them."
+ },
+ "d06": {
+  "hash": "6b28fe382702c146",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "So where does the weight come in?"
+ },
+ "d07": {
+  "hash": "41208ea0656d97f9",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "That's the molar mass. Read the atomic masses off the periodic table, add them up using the subscripts, and you get grams per mole. Water is 18.02 grams per mole."
+ },
+ "d08": {
+  "hash": "141f353b5d977744",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "When I convert grams to moles, do I multiply or divide by that?"
+ },
+ "d09": {
+  "hash": "656da234d2e8effb",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Let the units decide. Write it as grams times one mole over 18.02 grams. The grams cancel and you're left with moles. If you ever end up with grams squared, flip it."
+ },
+ "d10": {
+  "hash": "29453a6d6affe14c",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "OK. And to get the number of molecules, I multiply the moles by Avogadro's number."
+ },
+ "d11": {
+  "hash": "b2194e1d904782c7",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Right. Grams to moles to particles. Never skip the middle stop."
+ },
+ "d12": {
+  "hash": "54e6dcdab88b2f08",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "What about when the problem asks for atoms, like hydrogen atoms in some water?"
+ },
+ "d13": {
+  "hash": "d598e4c9d5b8d125",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Then there's one more step. Get the moles of water first, multiply by the subscript to get moles of hydrogen, and then use Avogadro's number."
+ },
+ "d14": {
+  "hash": "32ef20eedb21d9e6",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "So in half a mole of water there's a whole mole of hydrogen atoms."
+ },
+ "d15": {
+  "hash": "bc45c68ca4f18ce8",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Exactly, because every water molecule carries two of them."
+ },
+ "d16": {
+  "hash": "14957fa562355184",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "And if a problem gives milligrams?"
+ },
+ "d17": {
+  "hash": "7336d5c2861c0d64",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Change milligrams to grams first. A 325 milligram tablet is 0.325 grams. Molar mass is in grams per mole, so the units have to match."
+ },
+ "d18": {
+  "hash": "72b5d4150e364f89",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "OK. Grams, then moles, then particles. And watch the subscripts and the units."
+ },
+ "d19": {
+  "hash": "72246d33d8f9acbd",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Can I go backwards? Like, how much water has a certain number of hydrogen atoms?"
+ },
+ "d20": {
+  "hash": "f2c07ffed017533d",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Sure. Same factors, just flipped. Atoms of hydrogen to moles of hydrogen, then one mole of water over two moles of hydrogen, then grams of water."
+ },
+ "d21": {
+  "hash": "25fdd291160f587a",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "And for ionic compounds I count ions instead of molecules?"
+ },
+ "d22": {
+  "hash": "ed0acc2cd0dd2a5a",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Right. Magnesium hydroxide gives two hydroxide ions per formula unit, so the factor is two moles of hydroxide over one mole of magnesium hydroxide."
+ },
+ "d23": {
+  "hash": "97d933256a5f1db2",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "You've got it. Try the practice problems; they never run out, and each one shows the steps if you get stuck."
+ }
+}
