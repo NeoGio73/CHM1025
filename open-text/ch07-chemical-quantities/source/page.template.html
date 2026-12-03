@@ -480,7 +480,15 @@ footer.ly-credit a { color: var(--accent); }
     ["H2O", "molecules"], ["CO2", "molecules"], ["NH3", "molecules"], ["CH4", "molecules"], ["O2", "molecules"],
     ["C6H12O6", "molecules"], ["C8H10N4O2", "molecules"], ["C9H8O4", "molecules"], ["H2SO4", "molecules"],
     ["NaCl", "formula units"], ["CaCO3", "formula units"], ["NaHCO3", "formula units"], ["Mg(OH)2", "formula units"],
-    ["Fe", "atoms"], ["Cu", "atoms"], ["Al", "atoms"]
+    ["Fe", "atoms"], ["Cu", "atoms"], ["Al", "atoms"],
+    ["(NH4)2SO4", "formula units"], ["(NH4)2CO3", "formula units"], ["H3PO4", "molecules"], ["CCl4", "molecules"], ["SF6", "molecules"],
+    ["PH3", "molecules"], ["CS2", "molecules"], ["CHCl3", "molecules"], ["CH4O", "molecules"], ["CaS", "formula units"],
+    ["Co(NO3)2", "formula units"], ["PBr5", "molecules"], ["SO2", "molecules"]
+  ];
+  var IONIC = [
+    ["CaCO3", [["Ca²⁺", 1], ["CO₃²⁻", 1]]], ["Mg(OH)2", [["Mg²⁺", 1], ["OH⁻", 2]]], ["NaCl", [["Na⁺", 1], ["Cl⁻", 1]]],
+    ["CaCl2", [["Ca²⁺", 1], ["Cl⁻", 2]]], ["(NH4)2SO4", [["NH₄⁺", 2], ["SO₄²⁻", 1]]], ["Na2CO3", [["Na⁺", 2], ["CO₃²⁻", 1]]],
+    ["Al2(SO4)3", [["Al³⁺", 2], ["SO₄²⁻", 3]]], ["K3PO4", [["K⁺", 3], ["PO₄³⁻", 1]]], ["Mg3(PO4)2", [["Mg²⁺", 3], ["PO₄³⁻", 2]]]
   ];
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function rand3(lo, hi) { var x = lo * Math.pow(hi / lo, Math.random()); return x.toPrecision(3); }
@@ -514,7 +522,8 @@ footer.ly-credit a { color: var(--accent); }
   var AV = "6.022 × 10²³";
   function makeProblem(kind) {
     var row = pick(POOL), f, word, F, mm, M, Ms;
-    if (kind === "elmol" || kind === "gel") row = pick(POOL.filter(function (r) { return parseFormula(r[0]).order.length > 1; }));
+    var ELK = { elmol: 1, gel: 1, elmoles: 1, elatoms: 1, elmass: 1, revmol: 1, revg: 1 };
+    if (ELK[kind]) row = pick(POOL.filter(function (r) { return parseFormula(r[0]).order.length > 1; }));
     f = row[0]; word = row[1]; F = pretty(f); mm = molarMass(f); M = mm.m; Ms = M.toFixed(2);
     var P = word === "atoms" ? F + " atoms" : F + " " + word;   // e.g. "H2O molecules", "NaCl formula units", "Fe atoms"
     var n, g, N, el, k, ans, unit, q, steps, flips = [];
@@ -547,6 +556,44 @@ footer.ly-credit a { color: var(--accent); }
       N = randBig(); ans = N.val / NA * M; unit = "g"; q = "What is the mass of " + N.txt + " " + word + " of " + F + "? (molar mass " + Ms + " g/mol)";
       steps = [D([N.txt, P], [[["1", "mol " + F], [AV, P]], [[Ms, "g " + F], ["1", "mol " + F]]], [fmt(ans, 3), "g " + F])];
       flips = [N.val / NA / M, N.val * NA * M];
+    } else if (kind === "elmoles") {
+      el = pick(mm.fr.order); k = mm.fr.c[el]; g = rand3(1, 250); ans = g / M * k; unit = "mol " + el;
+      q = "How many moles of " + el + " atoms are in " + g + " g of " + F + "? (molar mass " + Ms + " g/mol)";
+      steps = [D([g, "g " + F], [[["1", "mol " + F], [Ms, "g " + F]], [[k, "mol " + el], ["1", "mol " + F]]], [fmt(ans, 3), "mol " + el])];
+      flips = [g * M * k];
+    } else if (kind === "elatoms") {
+      el = pick(mm.fr.order); k = mm.fr.c[el]; var mg = rand3(10, 900); ans = mg / 1000 / M * k * NA; unit = el + " atoms";
+      q = "How many " + el + " atoms are in " + mg + " mg of " + F + "? (molar mass " + Ms + " g/mol)";
+      steps = [D([mg, "mg " + F], [[["1", "g " + F], ["1000", "mg " + F]], [["1", "mol " + F], [Ms, "g " + F]], [[k, "mol " + el], ["1", "mol " + F]], [[AV, el + " atoms"], ["1", "mol " + el]]], [fmt(ans, 3), el + " atoms"])];
+      flips = [mg / 1000 * M * k * NA];
+    } else if (kind === "elmass") {
+      el = pick(mm.fr.order); k = mm.fr.c[el]; var Me = el === "H" ? MASS[el].toFixed(3) : MASS[el].toFixed(2);
+      if (Math.random() < 0.5) {
+        n = rand3(0.1, 5); ans = n * k * MASS[el]; unit = "g " + el;
+        q = "What mass of " + el + " is contained in " + n + " mol of " + F + "?";
+        steps = [D([n, "mol " + F], [[[k, "mol " + el], ["1", "mol " + F]], [[Me, "g " + el], ["1", "mol " + el]]], [fmt(ans, 3), "g " + el])];
+      } else {
+        N = randBig(); ans = N.val / NA * k * MASS[el]; unit = "g " + el;
+        q = "What mass of " + el + " is contained in " + N.txt + " " + word + " of " + F + "?";
+        steps = [D([N.txt, P], [[["1", "mol " + F], [AV, P]], [[k, "mol " + el], ["1", "mol " + F]], [[Me, "g " + el], ["1", "mol " + el]]], [fmt(ans, 3), "g " + el])];
+      }
+      flips = [];
+    } else if (kind === "revmol") {
+      el = pick(mm.fr.order); k = mm.fr.c[el]; n = rand3(0.5, 10); ans = n / k * NA; unit = word;
+      q = "How many " + P + " can be made from " + n + " mol of " + el + " atoms?";
+      steps = [D([n, "mol " + el], [[["1", "mol " + F], [k, "mol " + el]], [[AV, P], ["1", "mol " + F]]], [fmt(ans, 3), P])];
+      flips = [n * k * NA];
+    } else if (kind === "revg") {
+      el = pick(mm.fr.order); k = mm.fr.c[el]; N = randBig(); ans = N.val / NA / k * M; unit = "g";
+      q = "How many grams of " + F + " contain " + N.txt + " " + el + " atoms? (molar mass " + Ms + " g/mol)";
+      steps = [D([N.txt, el + " atoms"], [[["1", "mol " + el], [AV, el + " atoms"]], [["1", "mol " + F], [k, "mol " + el]], [[Ms, "g " + F], ["1", "mol " + F]]], [fmt(ans, 3), "g " + F])];
+      flips = [N.val / NA * k * M];
+    } else if (kind === "ions") {
+      var ir = pick(IONIC), io = pick(ir[1]), ion = io[0]; f = ir[0]; F = pretty(f); mm = molarMass(f); M = mm.m; Ms = M.toFixed(2); k = io[1];
+      var mg2 = rand3(50, 900); ans = mg2 / 1000 / M * k * NA; unit = ion + " ions";
+      q = "How many " + ion + " ions are in " + mg2 + " mg of " + F + "? (molar mass " + Ms + " g/mol)";
+      steps = [D([mg2, "mg " + F], [[["1", "g " + F], ["1000", "mg " + F]], [["1", "mol " + F], [Ms, "g " + F]], [[k, "mol " + ion], ["1", "mol " + F]], [[AV, ion + " ions"], ["1", "mol " + ion]]], [fmt(ans, 3), ion + " ions"])];
+      flips = [mg2 / 1000 * M * k * NA];
     } else { // gel: grams of a compound to atoms of one element
       el = pick(mm.fr.order); k = mm.fr.c[el]; g = rand3(1, 250); ans = g / M * k * NA; unit = el + " atoms";
       q = "How many " + el + " atoms are in " + g + " g of " + F + "? (molar mass " + Ms + " g/mol)";
@@ -575,7 +622,7 @@ footer.ly-credit a { color: var(--accent); }
       if (ok) { fb.className = "fb ok"; fb.innerHTML = "<b>Correct.</b> To three significant figures: " + fmt(cur.ans, 3) + " " + cur.unit + "."; show(); return; }
       var why = "Check the setup: write the units on every number and make sure they cancel.";
       if (cur.flips.some(function (y) { return Math.abs(x - y) <= 0.01 * Math.abs(y); })) why = "It looks like a conversion factor is upside down (or a step is missing). Set it up so the unit you start with cancels.";
-      else if ((cur.kind === "elmol" || cur.kind === "gel") && Math.abs(x - cur.ans / cur.k) <= 0.01 * Math.abs(cur.ans / cur.k)) why = "That counts the formula units or molecules, not the atoms. Multiply by the subscript to count the atoms of that element.";
+      else if (cur.k > 1 && (Math.abs(x - cur.ans / cur.k) <= 0.01 * Math.abs(cur.ans / cur.k) || Math.abs(x - cur.ans * cur.k) <= 0.01 * Math.abs(cur.ans * cur.k))) why = "Check the subscript factor. The formula has " + cur.k + " of them per unit, so use (" + cur.k + " mol of the element or ion / 1 mol of the compound), or flip it when you work backwards to the compound.";
       else if (Math.abs(x * 1000 - cur.ans) <= 0.01 * cur.ans || Math.abs(x / 1000 - cur.ans) <= 0.01 * cur.ans) why = "Off by a factor of 1000: check your grams versus milligrams.";
       fb.className = "fb no"; fb.innerHTML = "<b>Not yet.</b> " + why;
     });

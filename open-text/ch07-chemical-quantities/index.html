@@ -507,8 +507,8 @@ footer.ly-credit a { color: var(--accent); }
    "short": "Molar mass",
    "title": "Molar mass: the mass of one mole",
    "text": {
-    "book": "<p>The mass of one mole of a substance is its <b>molar mass</b>, in grams per mole (g/mol). For an element, the molar mass is the atomic mass on the periodic table, read in grams: 1 mol of carbon atoms has a mass of 12.01 g, so carbon's molar mass is 12.01 g/mol.</p><p>For a compound, add up the molar masses of all the atoms in its formula, using the subscripts as counts:</p><p class=\"eq\">H₂O: 2 × 1.008 g/mol + 1 × 16.00 g/mol = 18.02 g/mol</p><p>A subscript outside parentheses multiplies everything inside them. Calcium phosphate, Ca₃(PO₄)₂, has 3 Ca, 2 P, and 8 O, so its molar mass is 310.18 g/mol.</p><p>One mole of every substance holds the same number of particles, but not the same mass. One mole of water is 18.02 g; one mole of glucose, C₆H₁₂O₆, is 180.16 g, because each glucose molecule is heavier. Try any formula in the calculator below, then practice with the problems under it.</p>",
-    "plain": "<p>Every element on the periodic table has an atomic mass, like 12.01 for carbon. Here is the useful part: that same number, in grams, is the mass of <b>one mole</b> of the element. So 1 mol of carbon has a mass of 12.01 g. We call this the <b>molar mass</b>, and its unit is grams per mole (<b>g/mol</b>).</p><p>For a compound, add up the masses of all its atoms. The little numbers (subscripts) tell you how many of each:</p><p class=\"eq\">H₂O = 2 H + 1 O = 2 × 1.008 g/mol + 16.00 g/mol = 18.02 g/mol</p><p>Watch for parentheses: in Ca₃(PO₄)₂, the 2 outside doubles everything inside, so there are 2 P atoms and 8 O atoms.</p><p>A mole of anything has the same <i>number</i> of particles, but bigger molecules make a heavier mole. A mole of water is 18.02 g; a mole of sugar (glucose) is 180.16 g. Type any formula into the calculator below to see how it adds up.</p>"
+    "book": "<p>The mass of one mole of a substance is its <b>molar mass</b>, in grams per mole (g/mol). For an element, the molar mass is the atomic mass on the periodic table, read in grams: 1 mol of carbon atoms has a mass of 12.01 g, so carbon's molar mass is 12.01 g/mol.</p><p>For a compound, add up the molar masses of all the atoms in its formula, using the subscripts as counts:</p><p class=\"eq\">H₂O: 2 × 1.008 g/mol + 1 × 16.00 g/mol = 18.02 g/mol</p><p>A subscript outside parentheses multiplies everything inside them. Calcium phosphate, Ca₃(PO₄)₂, has 3 Ca, 2 P, and 8 O, so its molar mass is 310.18 g/mol.</p><p>Watch the elements that exist as two-atom molecules (H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂). Nitrogen's <b>atomic mass</b> is 14.01 amu, but nitrogen gas is N₂, so its <b>molecular mass</b> is 2 × 14.01 amu = 28.02 amu and the <b>molar mass of nitrogen gas</b> is 28.02 g/mol.</p><p>One mole of every substance holds the same number of particles, but not the same mass. One mole of water is 18.02 g; one mole of glucose, C₆H₁₂O₆, is 180.16 g, because each glucose molecule is heavier. Try any formula in the calculator below, then practice with the problems under it.</p>",
+    "plain": "<p>Every element on the periodic table has an atomic mass, like 12.01 for carbon. Here is the useful part: that same number, in grams, is the mass of <b>one mole</b> of the element. So 1 mol of carbon has a mass of 12.01 g. We call this the <b>molar mass</b>, and its unit is grams per mole (<b>g/mol</b>).</p><p>For a compound, add up the masses of all its atoms. The little numbers (subscripts) tell you how many of each:</p><p class=\"eq\">H₂O = 2 H + 1 O = 2 × 1.008 g/mol + 16.00 g/mol = 18.02 g/mol</p><p>Watch for parentheses: in Ca₃(PO₄)₂, the 2 outside doubles everything inside, so there are 2 P atoms and 8 O atoms.</p><p>Careful with gases like nitrogen. One N atom has a mass of 14.01 amu, but nitrogen gas is made of N₂ molecules, two atoms stuck together. So a molecule of N₂ is 28.02 amu, and a mole of nitrogen gas is 28.02 g.</p><p>A mole of anything has the same <i>number</i> of particles, but bigger molecules make a heavier mole. A mole of water is 18.02 g; a mole of sugar (glucose) is 180.16 g. Type any formula into the calculator below to see how it adds up.</p>"
    },
    "examples": {
     "sports": "A dozen golf balls and a dozen bowling balls are the same count, but one dozen is much heavier. A mole of water (18.02 g) and a mole of glucose (180.16 g) are also the same count, 6.022 × 10²³ molecules each; glucose molecules are just heavier.",
@@ -616,6 +616,61 @@ footer.ly-credit a { color: var(--accent); }
       "t": "2.34 mol",
       "ok": false,
       "fb": "This divides the molar mass by the mass, which is upside down. Put grams on the bottom of the conversion factor so they cancel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Inside a compound",
+   "title": "Counting what is inside a compound: atoms, ions, and element masses",
+   "text": {
+    "book": "<p>A formula tells you how many atoms of each element are in one unit of a compound, and the same numbers hold in moles. One mole of ammonium carbonate, (NH₄)₂CO₃, contains <b>2 mol N, 8 mol H, 1 mol C, and 3 mol O</b>. (The 2 outside the parentheses doubles both the N and the H₄.) Each subscript becomes a conversion factor, such as 8 mol H / 1 mol (NH₄)₂CO₃.</p><p>With these factors you can answer three kinds of question:</p><ul><li><b>How many atoms of one element are in a sample?</b> Get moles of the compound, use the subscript to get moles of the element, then use Avogadro's number.</li><li><b>What mass of one element is in a sample?</b> From moles of the element, multiply by the element's molar mass. For example, the mass of nitrogen in 0.500 mol of (NH₄)₂CO₃:</li></ul><div class=\"dimslot\" data-calc=\"nmass\"></div><ul><li><b>How much compound holds a given amount of an element?</b> Run the same factors in reverse, with the compound on top. For example, the mass of water that contains 3.00 × 10²³ hydrogen atoms:</li></ul><div class=\"dimslot\" data-calc=\"rev\"></div><p>Ionic compounds are counted in <b>ions</b> the same way. Each formula unit of calcium carbonate, CaCO₃, holds one Ca²⁺ ion and one CO₃²⁻ ion; each formula unit of magnesium hydroxide, Mg(OH)₂, holds one Mg²⁺ ion and two OH⁻ ions. So 1 mol of Mg(OH)₂ contains 2 mol of OH⁻ ions.</p>",
+    "plain": "<p>A formula is a parts list. (NH₄)₂CO₃ (ammonium carbonate) has, in every unit, 2 N, 8 H, 1 C, and 3 O. Why 8 H? The 2 outside the parentheses doubles everything inside, and there are 4 H inside.</p><p>The parts list works in moles too: 1 mol of (NH₄)₂CO₃ contains 8 mol of H atoms. That gives you a conversion factor: 8 mol H / 1 mol (NH₄)₂CO₃.</p><p>Three kinds of questions use it:</p><ul><li><b>How many atoms of one element?</b> Compound → moles of compound → moles of the element (use the subscript) → atoms.</li><li><b>What mass of one element?</b> Get moles of the element, then multiply by that element's molar mass:</li></ul><div class=\"dimslot\" data-calc=\"nmass\"></div><ul><li><b>Going backwards:</b> how much compound holds a certain number of atoms? Use the same factors flipped, so the compound ends up on top:</li></ul><div class=\"dimslot\" data-calc=\"rev\"></div><p>Ionic compounds are made of ions, and you count those the same way. CaCO₃ has 1 Ca²⁺ and 1 CO₃²⁻ per unit. Mg(OH)₂ has 1 Mg²⁺ and <b>2</b> OH⁻ per unit.</p>"
+   },
+   "examples": {
+    "sports": "A lineup has 2 guards, 2 forwards, and 1 center. Five lineups need 10 guards, and 10 guards are enough for 5 lineups. Subscripts work the same way in both directions: each (NH₄)₂CO₃ unit carries 8 H atoms.",
+    "music": "A string quartet has 2 violins, 1 viola, and 1 cello. Three quartets need 6 violins, and 6 violins are enough for 3 quartets. Subscripts are a compound's \"per unit\" parts list, read in either direction.",
+    "food": "One cake takes 3 eggs, so 4 cakes take 12 eggs, and 12 eggs are enough for 4 cakes. In the same way, 1 mol of H₂O contains 2 mol of H atoms, and 2 mol of H atoms is enough for 1 mol of H₂O.",
+    "gaming": "A potion takes 2 herbs and 1 crystal to craft, so 10 herbs are enough for 5 potions. Going from atoms of an element back to the compound is the same crafting math.",
+    "health": "Antacids work through their ions. Each formula unit of magnesium hydroxide, Mg(OH)₂, contains two OH⁻ ions, and each OH⁻ neutralizes one H⁺ from stomach acid, so the subscript 2 doubles the neutralizing power per formula unit.",
+    "racing": "A car has 4 wheels and 1 engine. Building 25 cars takes 100 wheels, and 100 wheels are enough for 25 cars. A formula's subscripts are its parts list, read in either direction."
+   },
+   "visual": [
+    {
+     "type": "worked",
+     "id": "antacid"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "elmoles",
+      "elatoms",
+      "elmass",
+      "revmol",
+      "revg",
+      "ions"
+     ],
+     "title": "Practice: atoms, ions, and elements inside a compound"
+    }
+   ],
+   "check": {
+    "q": "How many moles of hydrogen atoms are in 1.00 mol of ammonium carbonate, (NH₄)₂CO₃?",
+    "options": [
+     {
+      "t": "4 mol H",
+      "ok": false,
+      "fb": "This counts only the H₄ inside the parentheses. The 2 outside doubles it."
+     },
+     {
+      "t": "8.00 mol H",
+      "ok": true,
+      "fb": "Right. (NH₄)₂ means two NH₄ groups, so 2 × 4 = 8 H atoms per unit, and 8.00 mol of H per mole."
+     },
+     {
+      "t": "10 mol H",
+      "ok": false,
+      "fb": "Only H counts here. (NH₄)₂CO₃ has 8 H atoms per unit; the other atoms are N, C, and O."
      }
     ]
    }
@@ -741,6 +796,42 @@ footer.ly-credit a { color: var(--accent); }
    "a": 2,
    "why": "Water's molar mass (18.02 g/mol) is smaller than CO₂'s (44.01 g/mol), so the same 10.0 g holds more moles of water: 0.555 mol vs 0.227 mol.",
    "part": "p3"
+  },
+  {
+   "q": "What is the molar mass of nitrogen gas, N₂?",
+   "options": [
+    "14.01 g/mol",
+    "28.02 g/mol",
+    "7.01 g/mol",
+    "42.03 g/mol"
+   ],
+   "a": 1,
+   "why": "Nitrogen gas is made of N₂ molecules, so its molar mass is 2 × 14.01 g/mol = 28.02 g/mol. 14.01 is the atomic mass of one N atom.",
+   "part": "p2"
+  },
+  {
+   "q": "How many moles of OH⁻ ions are in 0.100 mol of Mg(OH)₂?",
+   "options": [
+    "0.100 mol",
+    "0.0500 mol",
+    "0.200 mol",
+    "0.300 mol"
+   ],
+   "a": 2,
+   "why": "Each formula unit of Mg(OH)₂ holds two OH⁻ ions: 0.100 mol × (2 mol OH⁻ / 1 mol Mg(OH)₂) = 0.200 mol OH⁻.",
+   "part": "p4"
+  },
+  {
+   "q": "What mass of water contains 3.00 × 10²³ hydrogen atoms?",
+   "options": [
+    "4.49 g",
+    "8.98 g",
+    "2.24 g",
+    "9.01 g"
+   ],
+   "a": 0,
+   "why": "3.00 × 10²³ H atoms → 0.498 mol H → 0.249 mol H₂O (2 H per H₂O) → × 18.02 g/mol = 4.49 g. Forgetting the 2 gives 8.98 g.",
+   "part": "p4"
   }
  ],
  "slides": [
@@ -778,6 +869,11 @@ footer.ly-credit a { color: var(--accent); }
    "title": "Significant figures",
    "body": "Your answer gets the same number of significant figures as the {{measured|given|starting}} value. 25.0 g has {{3|three}} significant figures, so report 0.428 mol.",
    "say": "Report each answer with the same number of significant figures as the measured value you started with. Twenty-five point zero grams has three significant figures, so the answer is reported as 0.428 moles. Molar masses and Avogadro's number don't limit you here, because we carry them with more digits."
+  },
+  {
+   "title": "Inside a compound",
+   "body": "1 mol of (NH₄)₂CO₃ contains {{8}} mol of H atoms. 1 mol of Mg(OH)₂ contains {{2}} mol of OH⁻ ions. To work backwards, put the {{compound}} on top of the factor.",
+   "say": "The subscripts in a formula are a parts list that works in moles. One mole of ammonium carbonate contains eight moles of hydrogen atoms, and one mole of magnesium hydroxide contains two moles of hydroxide ions. To work backwards from atoms of an element to the compound, flip the factor so the compound is on top."
   }
  ],
  "dialogue": [
@@ -854,6 +950,22 @@ footer.ly-credit a { color: var(--accent); }
    "text": "OK. Grams, then moles, then particles. And watch the subscripts and the units."
   },
   {
+   "who": "S",
+   "text": "Can I go backwards? Like, how much water has a certain number of hydrogen atoms?"
+  },
+  {
+   "who": "T",
+   "text": "Sure. Same factors, just flipped. Atoms of hydrogen to moles of hydrogen, then one mole of water over two moles of hydrogen, then grams of water."
+  },
+  {
+   "who": "S",
+   "text": "And for ionic compounds I count ions instead of molecules?"
+  },
+  {
+   "who": "T",
+   "text": "Right. Magnesium hydroxide gives two hydroxide ions per formula unit, so the factor is two moles of hydroxide over one mole of magnesium hydroxide."
+  },
+  {
    "who": "T",
    "text": "You've got it. Try the practice problems; they never run out, and each one shows the steps if you get stuck."
   }
@@ -923,6 +1035,28 @@ footer.ly-credit a { color: var(--accent); }
       "part": "p3"
      }
     ]
+   },
+   {
+    "label": "Inside a compound",
+    "part": "p4",
+    "children": [
+     {
+      "label": "Subscripts as factors",
+      "part": "p4"
+     },
+     {
+      "label": "Mass of one element",
+      "part": "p4"
+     },
+     {
+      "label": "Backwards to the compound",
+      "part": "p4"
+     },
+     {
+      "label": "Counting ions",
+      "part": "p4"
+     }
+    ]
    }
   ]
  },
@@ -976,6 +1110,18 @@ footer.ly-credit a { color: var(--accent); }
      "calc": "aspirin"
     },
     "<b>Answer.</b> 1.09 × 10²¹ aspirin molecules, three significant figures, matching 325 mg. The path is always grams → moles → molecules, never grams straight to molecules."
+   ]
+  },
+  "antacid": {
+   "title": "Worked example: ions in an antacid",
+   "steps": [
+    "<b>Question.</b> An antacid tablet contains 500. mg of calcium carbonate, CaCO₃ (100.09 g/mol). How many Ca²⁺ ions do two tablets provide?",
+    "<b>Plan.</b> tablets → mg CaCO₃ → g CaCO₃ → mol CaCO₃ → mol Ca²⁺ → Ca²⁺ ions. Each formula unit of CaCO₃ holds one Ca²⁺ ion, so the ion factor is 1 mol Ca²⁺ / 1 mol CaCO₃.",
+    {
+     "text": "<b>The full setup.</b> Every unit but the answer's is crossed out:",
+     "calc": "ant"
+    },
+    "<b>Answer.</b> 6.02 × 10²¹ Ca²⁺ ions, three significant figures from 500. mg (the 2 tablets is a counted, exact number)."
    ]
   }
  },
@@ -1251,6 +1397,142 @@ footer.ly-credit a { color: var(--accent); }
     "6.02 × 10²³",
     "H atoms"
    ]
+  },
+  "nmass": {
+   "start": [
+    "0.500",
+    "mol (NH₄)₂CO₃"
+   ],
+   "factors": [
+    [
+     [
+      "2",
+      "mol N"
+     ],
+     [
+      "1",
+      "mol (NH₄)₂CO₃"
+     ]
+    ],
+    [
+     [
+      "14.01",
+      "g N"
+     ],
+     [
+      "1",
+      "mol N"
+     ]
+    ]
+   ],
+   "result": [
+    "14.0",
+    "g N"
+   ]
+  },
+  "rev": {
+   "start": [
+    "3.00 × 10²³",
+    "H atoms"
+   ],
+   "factors": [
+    [
+     [
+      "1",
+      "mol H"
+     ],
+     [
+      "6.022 × 10²³",
+      "H atoms"
+     ]
+    ],
+    [
+     [
+      "1",
+      "mol H₂O"
+     ],
+     [
+      "2",
+      "mol H"
+     ]
+    ],
+    [
+     [
+      "18.02",
+      "g H₂O"
+     ],
+     [
+      "1",
+      "mol H₂O"
+     ]
+    ]
+   ],
+   "result": [
+    "4.49",
+    "g H₂O"
+   ]
+  },
+  "ant": {
+   "start": [
+    "2",
+    "tablets"
+   ],
+   "factors": [
+    [
+     [
+      "500.",
+      "mg CaCO₃"
+     ],
+     [
+      "1",
+      "tablet"
+     ]
+    ],
+    [
+     [
+      "1",
+      "g CaCO₃"
+     ],
+     [
+      "1000",
+      "mg CaCO₃"
+     ]
+    ],
+    [
+     [
+      "1",
+      "mol CaCO₃"
+     ],
+     [
+      "100.09",
+      "g CaCO₃"
+     ]
+    ],
+    [
+     [
+      "1",
+      "mol Ca²⁺"
+     ],
+     [
+      "1",
+      "mol CaCO₃"
+     ]
+    ],
+    [
+     [
+      "6.022 × 10²³",
+      "Ca²⁺ ions"
+     ],
+     [
+      "1",
+      "mol Ca²⁺"
+     ]
+    ]
+   ],
+   "result": [
+    "6.02 × 10²¹",
+    "Ca²⁺ ions"
+   ]
   }
  }
 }
@@ -1475,7 +1757,15 @@ footer.ly-credit a { color: var(--accent); }
     ["H2O", "molecules"], ["CO2", "molecules"], ["NH3", "molecules"], ["CH4", "molecules"], ["O2", "molecules"],
     ["C6H12O6", "molecules"], ["C8H10N4O2", "molecules"], ["C9H8O4", "molecules"], ["H2SO4", "molecules"],
     ["NaCl", "formula units"], ["CaCO3", "formula units"], ["NaHCO3", "formula units"], ["Mg(OH)2", "formula units"],
-    ["Fe", "atoms"], ["Cu", "atoms"], ["Al", "atoms"]
+    ["Fe", "atoms"], ["Cu", "atoms"], ["Al", "atoms"],
+    ["(NH4)2SO4", "formula units"], ["(NH4)2CO3", "formula units"], ["H3PO4", "molecules"], ["CCl4", "molecules"], ["SF6", "molecules"],
+    ["PH3", "molecules"], ["CS2", "molecules"], ["CHCl3", "molecules"], ["CH4O", "molecules"], ["CaS", "formula units"],
+    ["Co(NO3)2", "formula units"], ["PBr5", "molecules"], ["SO2", "molecules"]
+  ];
+  var IONIC = [
+    ["CaCO3", [["Ca²⁺", 1], ["CO₃²⁻", 1]]], ["Mg(OH)2", [["Mg²⁺", 1], ["OH⁻", 2]]], ["NaCl", [["Na⁺", 1], ["Cl⁻", 1]]],
+    ["CaCl2", [["Ca²⁺", 1], ["Cl⁻", 2]]], ["(NH4)2SO4", [["NH₄⁺", 2], ["SO₄²⁻", 1]]], ["Na2CO3", [["Na⁺", 2], ["CO₃²⁻", 1]]],
+    ["Al2(SO4)3", [["Al³⁺", 2], ["SO₄²⁻", 3]]], ["K3PO4", [["K⁺", 3], ["PO₄³⁻", 1]]], ["Mg3(PO4)2", [["Mg²⁺", 3], ["PO₄³⁻", 2]]]
   ];
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function rand3(lo, hi) { var x = lo * Math.pow(hi / lo, Math.random()); return x.toPrecision(3); }
@@ -1509,7 +1799,8 @@ footer.ly-credit a { color: var(--accent); }
   var AV = "6.022 × 10²³";
   function makeProblem(kind) {
     var row = pick(POOL), f, word, F, mm, M, Ms;
-    if (kind === "elmol" || kind === "gel") row = pick(POOL.filter(function (r) { return parseFormula(r[0]).order.length > 1; }));
+    var ELK = { elmol: 1, gel: 1, elmoles: 1, elatoms: 1, elmass: 1, revmol: 1, revg: 1 };
+    if (ELK[kind]) row = pick(POOL.filter(function (r) { return parseFormula(r[0]).order.length > 1; }));
     f = row[0]; word = row[1]; F = pretty(f); mm = molarMass(f); M = mm.m; Ms = M.toFixed(2);
     var P = word === "atoms" ? F + " atoms" : F + " " + word;   // e.g. "H2O molecules", "NaCl formula units", "Fe atoms"
     var n, g, N, el, k, ans, unit, q, steps, flips = [];
@@ -1542,6 +1833,44 @@ footer.ly-credit a { color: var(--accent); }
       N = randBig(); ans = N.val / NA * M; unit = "g"; q = "What is the mass of " + N.txt + " " + word + " of " + F + "? (molar mass " + Ms + " g/mol)";
       steps = [D([N.txt, P], [[["1", "mol " + F], [AV, P]], [[Ms, "g " + F], ["1", "mol " + F]]], [fmt(ans, 3), "g " + F])];
       flips = [N.val / NA / M, N.val * NA * M];
+    } else if (kind === "elmoles") {
+      el = pick(mm.fr.order); k = mm.fr.c[el]; g = rand3(1, 250); ans = g / M * k; unit = "mol " + el;
+      q = "How many moles of " + el + " atoms are in " + g + " g of " + F + "? (molar mass " + Ms + " g/mol)";
+      steps = [D([g, "g " + F], [[["1", "mol " + F], [Ms, "g " + F]], [[k, "mol " + el], ["1", "mol " + F]]], [fmt(ans, 3), "mol " + el])];
+      flips = [g * M * k];
+    } else if (kind === "elatoms") {
+      el = pick(mm.fr.order); k = mm.fr.c[el]; var mg = rand3(10, 900); ans = mg / 1000 / M * k * NA; unit = el + " atoms";
+      q = "How many " + el + " atoms are in " + mg + " mg of " + F + "? (molar mass " + Ms + " g/mol)";
+      steps = [D([mg, "mg " + F], [[["1", "g " + F], ["1000", "mg " + F]], [["1", "mol " + F], [Ms, "g " + F]], [[k, "mol " + el], ["1", "mol " + F]], [[AV, el + " atoms"], ["1", "mol " + el]]], [fmt(ans, 3), el + " atoms"])];
+      flips = [mg / 1000 * M * k * NA];
+    } else if (kind === "elmass") {
+      el = pick(mm.fr.order); k = mm.fr.c[el]; var Me = el === "H" ? MASS[el].toFixed(3) : MASS[el].toFixed(2);
+      if (Math.random() < 0.5) {
+        n = rand3(0.1, 5); ans = n * k * MASS[el]; unit = "g " + el;
+        q = "What mass of " + el + " is contained in " + n + " mol of " + F + "?";
+        steps = [D([n, "mol " + F], [[[k, "mol " + el], ["1", "mol " + F]], [[Me, "g " + el], ["1", "mol " + el]]], [fmt(ans, 3), "g " + el])];
+      } else {
+        N = randBig(); ans = N.val / NA * k * MASS[el]; unit = "g " + el;
+        q = "What mass of " + el + " is contained in " + N.txt + " " + word + " of " + F + "?";
+        steps = [D([N.txt, P], [[["1", "mol " + F], [AV, P]], [[k, "mol " + el], ["1", "mol " + F]], [[Me, "g " + el], ["1", "mol " + el]]], [fmt(ans, 3), "g " + el])];
+      }
+      flips = [];
+    } else if (kind === "revmol") {
+      el = pick(mm.fr.order); k = mm.fr.c[el]; n = rand3(0.5, 10); ans = n / k * NA; unit = word;
+      q = "How many " + P + " can be made from " + n + " mol of " + el + " atoms?";
+      steps = [D([n, "mol " + el], [[["1", "mol " + F], [k, "mol " + el]], [[AV, P], ["1", "mol " + F]]], [fmt(ans, 3), P])];
+      flips = [n * k * NA];
+    } else if (kind === "revg") {
+      el = pick(mm.fr.order); k = mm.fr.c[el]; N = randBig(); ans = N.val / NA / k * M; unit = "g";
+      q = "How many grams of " + F + " contain " + N.txt + " " + el + " atoms? (molar mass " + Ms + " g/mol)";
+      steps = [D([N.txt, el + " atoms"], [[["1", "mol " + el], [AV, el + " atoms"]], [["1", "mol " + F], [k, "mol " + el]], [[Ms, "g " + F], ["1", "mol " + F]]], [fmt(ans, 3), "g " + F])];
+      flips = [N.val / NA * k * M];
+    } else if (kind === "ions") {
+      var ir = pick(IONIC), io = pick(ir[1]), ion = io[0]; f = ir[0]; F = pretty(f); mm = molarMass(f); M = mm.m; Ms = M.toFixed(2); k = io[1];
+      var mg2 = rand3(50, 900); ans = mg2 / 1000 / M * k * NA; unit = ion + " ions";
+      q = "How many " + ion + " ions are in " + mg2 + " mg of " + F + "? (molar mass " + Ms + " g/mol)";
+      steps = [D([mg2, "mg " + F], [[["1", "g " + F], ["1000", "mg " + F]], [["1", "mol " + F], [Ms, "g " + F]], [[k, "mol " + ion], ["1", "mol " + F]], [[AV, ion + " ions"], ["1", "mol " + ion]]], [fmt(ans, 3), ion + " ions"])];
+      flips = [mg2 / 1000 * M * k * NA];
     } else { // gel: grams of a compound to atoms of one element
       el = pick(mm.fr.order); k = mm.fr.c[el]; g = rand3(1, 250); ans = g / M * k * NA; unit = el + " atoms";
       q = "How many " + el + " atoms are in " + g + " g of " + F + "? (molar mass " + Ms + " g/mol)";
@@ -1570,7 +1899,7 @@ footer.ly-credit a { color: var(--accent); }
       if (ok) { fb.className = "fb ok"; fb.innerHTML = "<b>Correct.</b> To three significant figures: " + fmt(cur.ans, 3) + " " + cur.unit + "."; show(); return; }
       var why = "Check the setup: write the units on every number and make sure they cancel.";
       if (cur.flips.some(function (y) { return Math.abs(x - y) <= 0.01 * Math.abs(y); })) why = "It looks like a conversion factor is upside down (or a step is missing). Set it up so the unit you start with cancels.";
-      else if ((cur.kind === "elmol" || cur.kind === "gel") && Math.abs(x - cur.ans / cur.k) <= 0.01 * Math.abs(cur.ans / cur.k)) why = "That counts the formula units or molecules, not the atoms. Multiply by the subscript to count the atoms of that element.";
+      else if (cur.k > 1 && (Math.abs(x - cur.ans / cur.k) <= 0.01 * Math.abs(cur.ans / cur.k) || Math.abs(x - cur.ans * cur.k) <= 0.01 * Math.abs(cur.ans * cur.k))) why = "Check the subscript factor. The formula has " + cur.k + " of them per unit, so use (" + cur.k + " mol of the element or ion / 1 mol of the compound), or flip it when you work backwards to the compound.";
       else if (Math.abs(x * 1000 - cur.ans) <= 0.01 * cur.ans || Math.abs(x / 1000 - cur.ans) <= 0.01 * cur.ans) why = "Off by a factor of 1000: check your grams versus milligrams.";
       fb.className = "fb no"; fb.innerHTML = "<b>Not yet.</b> " + why;
     });

@@ -114,6 +114,12 @@ expect = {
     "aspirin x": page_sci(325*mmr('C9H8O4'), 3) + " mol", "aspirin inv": f"{mm('C9H8O4')/325:.3f} mol",
     "O atoms, forgot x2": page_sci(2.00*NA, 3), "O atoms, x4": page_sci(2.00*4*NA, 3),
     "CO2 mass x": page_sci(3.01e23*mmr('CO2'), 3) + " g",
+    # Part 4 and the N2 question
+    "N2": f"{2*M['N']:.2f} g/mol", "N/2": f"{r(M['N']/2, 2):.2f} g/mol", "3N": f"{3*M['N']:.2f} g/mol",
+    "M (NH4)2CO3 H count": "8.00 mol H", "OH- in 0.100 mol": f"{0.100*2:.3f} mol",
+    "water from H atoms": f"{3.00e23/NA/2*mm('H2O'):.2f} g", "forgot the 2": f"{3.00e23/NA*mmr('H2O'):.2f} g",
+    "halved twice": f"{3.00e23/NA/4*mm('H2O'):.2f} g", "half molar mass": f"{mmr('H2O')/2:.2f} g",
+    "antacid ions": page_sci(2*0.500/mm('CaCO3')*NA, 3), "M CaCO3": f"{mm('CaCO3'):.2f}",
 }
 bad = [f"{k}: {v}" for k, v in expect.items() if v is not None and v not in content]
 # the fraction setups: check every result against a fresh calculation
