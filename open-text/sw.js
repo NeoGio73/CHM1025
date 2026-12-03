@@ -1,5 +1,5 @@
 // Keeps the CHM 1025 open text on the device so it works offline. Built by build_book.py.
-const CACHE = "chm1025-open-text-c45da7c6064f";
+const CACHE = "chm1025-open-text-5260e8cb1cb5";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "ch07-chemical-quantities/", "ch07-chemical-quantities/index.html"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

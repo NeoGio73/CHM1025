@@ -1,12 +1,14 @@
 """Build the CHM 1025 open text's offline pieces.
 
-Run after building each chapter (python3 <chapter>/source/build.py):
+Run after building each chapter (python3 <chapter>/source/build.py), and after
+recording narration with narrate.py:
     python3 open-text/build_book.py
 
 Writes, in open-text/:
   index.html               contents page: chapters, install-as-app, whole-book download
   manifest.webmanifest     lets students install the book as an app
   sw.js                    service worker: keeps the book on the device for offline use
+  (recorded narration: see NARRATION.md and narrate.py)
   icons/                   app icons
   download/CHM1025-open-text.zip   the whole book, to unzip and open offline
 """
@@ -139,10 +141,13 @@ footer a, .box a:not(.btn) {{ color: var(--accent); }}
 
 # ---- service worker ----
 assets = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"]
+audio_files = []
 for c in chapters:
     assets += [f"{c['dir']}/", f"{c['dir']}/index.html"]
+    audio_files += [f"{c['dir']}/audio/{p.name}" for p in sorted((ROOT / c["dir"] / "audio").glob("*.mp3"))]
+assets += audio_files
 h = hashlib.sha256()
-for f in ["index.html", "manifest.webmanifest"] + [f"{c['dir']}/index.html" for c in chapters]:
+for f in ["index.html", "manifest.webmanifest"] + [f"{c['dir']}/index.html" for c in chapters] + audio_files:
     h.update((ROOT / f).read_bytes())
 version = h.hexdigest()[:12]
 sw = f"""// Keeps the CHM 1025 open text on the device so it works offline. Built by build_book.py.
@@ -181,7 +186,7 @@ with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
                "CHM 1025 Open Text, for offline use\n\nOpen index.html in any web browser (double-click it).\n"
                "Everything works without internet. Fonts fall back to your computer's own fonts offline.\n"
                "For the newest version, visit https://neogio73.github.io/CHM1025/open-text/\n")
-    for f in ["index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"] + [f"{c['dir']}/index.html" for c in chapters]:
+    for f in ["index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"] + [f"{c['dir']}/index.html" for c in chapters] + audio_files:
         z.write(ROOT / f, f"CHM1025-open-text/{f}")
 print(f"built contents page, manifest, sw.js (cache {version}), icons, and {zpath.name} "
       f"({zpath.stat().st_size / 1024:.0f} KB) for {len(chapters)} chapter(s)")

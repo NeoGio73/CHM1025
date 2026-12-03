@@ -402,7 +402,7 @@ footer.ly-credit a { color: var(--accent); }
       <button class="btn ghost" id="sshow">Show answers</button>
       <button class="btn ghost" id="ssay">&#9654; Narrate</button>
     </div>
-    <p class="bar note" style="margin:0">Fill in the blanks, then check. Narration uses your device's built-in voice.</p>
+    <p class="bar note" style="margin:0" id="snote">Fill in the blanks, then check.</p>
   </section>
 
   <section class="ly-view" id="view-listen" role="tabpanel" aria-label="Listen">
@@ -1565,6 +1565,7 @@ footer.ly-credit a { color: var(--accent); }
 }
 </script>
 <script id="masses" type="application/json">{"masses": {"H": 1.008, "He": 4.0, "Li": 6.94, "Be": 9.01, "B": 10.81, "C": 12.01, "N": 14.01, "O": 16.0, "F": 19.0, "Ne": 20.18, "Na": 22.99, "Mg": 24.31, "Al": 26.98, "Si": 28.09, "P": 30.97, "S": 32.06, "Cl": 35.45, "Ar": 39.95, "K": 39.1, "Ca": 40.08, "Sc": 44.96, "Ti": 47.87, "V": 50.94, "Cr": 52.0, "Mn": 54.94, "Fe": 55.85, "Co": 58.93, "Ni": 58.69, "Cu": 63.55, "Zn": 65.38, "Ga": 69.72, "Ge": 72.63, "As": 74.92, "Se": 78.97, "Br": 79.9, "Kr": 83.8, "Rb": 85.47, "Sr": 87.62, "Ag": 107.87, "Sn": 118.71, "I": 126.9, "Xe": 131.29, "Cs": 132.91, "Ba": 137.33, "Pt": 195.08, "Au": 196.97, "Hg": 200.59, "Pb": 207.2, "U": 238.03}, "avogadro": 6.022e+23}</script>
+<script id="audio-ok" type="application/json">{}</script>
 <script>
 /* When a figure is shown inside another page, tell that page how tall the figure is,
    so the frame can fit it exactly. Harmless when the figure is opened by itself. */
@@ -1999,7 +2000,22 @@ footer.ly-credit a { color: var(--accent); }
     u.onend = function () { if (done) done(); };
     synth.speak(u);
   }
-  if (!synth) { $("ssay").disabled = true; $("lplay").disabled = true; $("lnote").textContent = "This browser has no built-in voice, so read the conversation below."; }
+  var AUDIO = JSON.parse(document.getElementById("audio-ok").textContent), clip = null, haveAudio = Object.keys(AUDIO).length > 0;
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function playClip(id, text, who, done) {
+    if (AUDIO[id]) {   // a recording that matches the current text
+      var a = new Audio("audio/" + id + ".mp3"), fell = false;
+      var fallback = function () { if (fell) return; fell = true; speak(text, who, done); };
+      a.addEventListener("ended", function () { if (clip === a) clip = null; if (done) done(); });
+      a.addEventListener("error", fallback);
+      clip = a;
+      var pr = a.play(); if (pr && pr.catch) pr.catch(fallback);
+      return;
+    }
+    speak(text, who, done);
+  }
+  $("snote").textContent = "Fill in the blanks, then check. " + (haveAudio ? "Narration is recorded; if a recording can't load, your device's voice reads instead." : "Narration uses your device's built-in voice.");
+  if (!synth && !haveAudio) { $("ssay").disabled = true; $("lplay").disabled = true; $("lnote").textContent = "This browser has no built-in voice, so read the conversation below."; }
 
   // ---------- slides ----------
   var si = 0;
@@ -2022,7 +2038,7 @@ footer.ly-credit a { color: var(--accent); }
   $("sshow").addEventListener("click", function () {
     Array.prototype.forEach.call($("slide").querySelectorAll(".blank"), function (b) { b.value = b.getAttribute("data-ans").split("|")[0]; b.classList.add("good"); b.classList.remove("bad"); });
   });
-  $("ssay").addEventListener("click", function () { stopAudio(); speak(L.slides[si].say, "T"); });
+  $("ssay").addEventListener("click", function () { stopAudio(); playClip("s" + pad(si + 1), L.slides[si].say, "T"); });
 
   // ---------- listen ----------
   var tr = $("transcript"), playing = false;
@@ -2038,14 +2054,14 @@ footer.ly-credit a { color: var(--accent); }
     var cur = tr.querySelector(".line.now"); if (cur) cur.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
   function playFrom(i) {
-    if (!synth) return;
+    if (!synth && !haveAudio) return;
     stopAudio(); playing = true;
     (function go(k) {
       if (!playing || k >= L.dialogue.length) { playing = false; mark(-1); return; }
-      mark(k); speak(L.dialogue[k].text, L.dialogue[k].who, function () { go(k + 1); });
+      mark(k); playClip("d" + pad(k + 1), L.dialogue[k].text, L.dialogue[k].who, function () { go(k + 1); });
     })(i);
   }
-  stopAudio = function () { playing = false; if (synth) synth.cancel(); mark(-1); };
+  stopAudio = function () { playing = false; if (clip) { clip.pause(); clip = null; } if (synth) synth.cancel(); mark(-1); };
   $("lplay").addEventListener("click", function () { playFrom(0); });
   $("lstop").addEventListener("click", function () { stopAudio(); });
 
