@@ -17,6 +17,7 @@ Games and activities for a college-level introductory chemistry course. Everythi
 | Acids and bases (Ch. 14) | [Spring to Sea](https://neogio73.github.io/CHM1025/spring-to-sea/) | Game (3D, WebGL) — in progress |
 | Nuclear chemistry: radiation, nuclear equations, units, half-life, medical isotopes, fission and fusion (Ch. 16) | [Daughter](https://neogio73.github.io/CHM1025/daughter/play/) | Game (3D horror, 6 points extra credit), with a [pre-game review](https://neogio73.github.io/CHM1025/daughter/prelab/) |
 | Atomic size of atoms and ions, electron configurations, and the periodic table | [3D Periodic Table](https://neogio73.github.io/CHM1025/periodic-table/) | Reference (3D, every value sourced) — Stage 1 of 6 |
+| The mole, molar mass, conversions, percent composition, empirical and molecular formulas (Ch. 7) | [Chapter 7: Chemical Quantities](https://neogio73.github.io/CHM1025/open-text/ch07-chemical-quantities/) | Open textbook chapter (pilot): adapted from OpenStax *Chemistry 2e*, with two reading styles, interest-matched examples, a molar mass calculator, slides, an audio conversation, a mind map, and a quiz; one file that also works offline |
 
 ## Smaller Than Small
 
@@ -327,3 +328,4 @@ Code and content in this repository are released under the [MIT License](LICENSE
 - The likenesses of real people and of Alastair the dog (the Reaction Gang and Lord Barkium in Retro Reactions; the author and Alastair in Escape from Lewis Manor; space Alastair in the 3D Periodic Table, including `periodic-table/site/assets/alastair-walk.webp`) are not licensed for reuse outside these games.
 - Third-party assets listed under Credits keep their own licenses (Unity Asset Store packages, Mixamo, CC0 and CC-BY models, SIL Open Font License fonts, and Daughter's Fish Audio voice recordings); they are redistributed here only as part of the built games.
 - Data values in the 3D Periodic Table belong to their cited sources and keep their terms (see Credits); the MIT License covers the code and text written for it.
+- The open textbook chapters in `open-text/` adapt text from *Chemistry 2e* by Paul Flowers, Klaus Theopold, Richard Langley, and William R. Robinson, © OpenStax (Rice University), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (access for free at https://openstax.org/books/chemistry-2e/pages/1-introduction). Their text and content (each chapter's `source/content.json`) are shared under CC BY 4.0, written with the help of generative AI; their code is MIT. They are not affiliated with or endorsed by OpenStax.

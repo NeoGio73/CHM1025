@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7 Chemical Quantities: Study It Your Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Shared styles for every live figure. Layout idea: one textbook figure. A 3D stage
+   on the left, a narrow column of controls and a plain-language readout on the right,
+   caption underneath. Stacks to a single column on a phone. */
+:root {
+  --bg: #f3f6f7;
+  --panel: #ffffff;
+  --stage: #e8eef0;
+  --ink: #17232a;
+  --muted: #55676f;
+  --line: #d3dce0;
+  --accent: #0d6e77;
+  --accent-ink: #ffffff;
+  --phase-a: #1c8a94;   /* orbital phase + */
+  --phase-b: #dd962a;   /* orbital phase - */
+  --spin-a: #b23a92;    /* unpaired-electron spin */
+  --spin-b: #5c9f4b;    /* opposite spin */
+  --atom-c: #38444a;
+  --atom-h: #fbfcfc;
+  --bond: #8d9aa0;
+  --font-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-read: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+    --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+    --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+    --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1518; --panel: #161f24; --stage: #0a1013; --ink: #e4ecef; --muted: #9bafb7;
+  --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e;
+  --phase-a: #37b3bd; --phase-b: #f0ad45; --spin-a: #d75fb6; --spin-b: #7fc46c;
+  --atom-c: #8b989e; --atom-h: #eef2f3; --bond: #5d6c73;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 15px; line-height: 1.5;
+  padding: 20px 16px 28px;
+}
+.figure { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.head h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+.head .where { color: var(--muted); font-size: 13px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.stagewrap {
+  position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; min-height: 320px; aspect-ratio: 4 / 3; align-self: start; width: 100%;
+}
+.stagewrap canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stagewrap canvas:active { cursor: grabbing; }
+.atomlabel {
+  position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--font-num); font-size: 12px; font-weight: 500; color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 82%, transparent); border: 1px solid var(--line);
+  padding: 1px 6px; border-radius: 999px; transform: translate(-50%, -50%);
+}
+.atomlabel.spin-pos { border-color: var(--spin-a); }
+.atomlabel.spin-neg { border-color: var(--spin-b); }
+.stagetools { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; }
+.stagetools button, .hint {
+  font: 500 12px var(--font-ui); color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 7px;
+}
+.stagetools button { min-width: 32px; height: 30px; padding: 0 9px; cursor: pointer; }
+.stagetools button:hover { border-color: var(--accent); }
+.hint { position: absolute; left: 8px; bottom: 8px; padding: 5px 9px; color: var(--muted); font-weight: 400; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tabs button {
+  font: 500 13.5px var(--font-ui); color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 8px; cursor: pointer; text-align: left;
+}
+.tabs button .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-size: 12px; }
+.tabs button:hover { border-color: var(--accent); }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tabs button[aria-pressed="true"] .n { color: var(--accent-ink); opacity: .8; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pane { display: none; flex-direction: column; gap: 12px; }
+.pane.on { display: flex; }
+.pane p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 65ch; }
+.pane h2 { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: .93em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; }
+.check input { margin-top: 3px; accent-color: var(--accent); }
+table.pop { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+table.pop th, table.pop td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+table.pop th { font-weight: 500; color: var(--muted); font-size: 12px; }
+table.pop td.num { text-align: right; }
+table.pop th:last-child { text-align: right; }
+.caption { font-family: var(--font-read); font-size: 14.5px; color: var(--ink); max-width: 78ch; margin: 0; }
+.caption b { font-family: var(--font-ui); font-weight: 600; }
+details { font-size: 13px; color: var(--muted); max-width: 78ch; }
+details summary { cursor: pointer; color: var(--ink); font-weight: 500; width: fit-content; }
+details p { margin: 6px 0 0; }
+.credit { font-size: 12.5px; color: var(--muted); max-width: 78ch; margin: 0; }
+.credit a { color: var(--accent); }
+.nogl { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); }
+@media (max-width: 760px) {
+  .body { grid-template-columns: minmax(0, 1fr); }
+  .stagewrap { aspect-ratio: 1 / 1; min-height: 280px; }
+}
+
+/* ---- additions shared by the charge-map figures ---- */
+.tabs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tabs.four button, .tabs.center button { text-align: center; }
+.tabs button small { display: block; font-weight: 400; font-size: 11.5px; opacity: .8; }
+.readout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.readout > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.readout .k { font-size: 12px; color: var(--muted); }
+.readout .v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 19px; }
+.readout .s { font-size: 12px; color: var(--muted); }
+.scale { display: flex; flex-direction: column; gap: 4px; }
+.scale .bar { height: 12px; border-radius: 6px; border: 1px solid var(--line);
+  background: linear-gradient(90deg, rgb(199,41,33), rgb(242,240,230), rgb(33,84,204)); }
+.scale .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+.scale .ends span:last-child { text-align: right; }
+.wide { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px 10px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
+table.cmp caption { text-align: left; font-weight: 600; font-size: 13.5px; padding: 6px 0 4px; }
+table.cmp th, table.cmp td { text-align: right; padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); }
+table.cmp th { font-weight: 500; color: var(--muted); font-size: 12px; vertical-align: bottom; }
+table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+table.cmp td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+table.cmp td:first-child { font-family: var(--font-ui); }
+table.cmp tr.sel td { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+table.cmp tr:last-child td { border-bottom: 0; }
+.moltag { font-family: var(--font-ui); }
+
+
+/* ---- Section page ("study it your way") ---- */
+.ly { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.ly-top h1 { font-size: 22px; font-weight: 600; margin: 2px 0 0; text-wrap: balance; }
+.ly-top .kicker { font-size: 13px; color: var(--muted); }
+.ly-top .kicker a { color: var(--accent); }
+.ly-prefs { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 10px; }
+.ly-prefs .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ly-prefs .lab { font-size: 13px; color: var(--muted); min-width: 172px; }
+#interests { flex: 1 1 320px; }
+.chip { font: 500 13px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ly-modes { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.ly-modes button { font: 500 14px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.ly-modes button:hover { border-color: var(--line); }
+.ly-modes button[aria-selected="true"] { background: var(--panel); border-color: var(--accent); color: var(--accent); }
+.ly-view { display: none; flex-direction: column; gap: 16px; }
+.ly-view.on { display: flex; }
+.ly-toc { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.ly-toc a { color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--panel); }
+.ly-toc a:hover { border-color: var(--accent); }
+.part { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 12px; }
+.part h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.part h2 .pn { font-family: var(--font-num); color: var(--muted); font-size: 13px; font-weight: 500; margin-right: 8px; }
+.prose p, .prose li { font-family: var(--font-read); font-size: 16px; line-height: 1.6; max-width: 68ch; }
+.prose p { margin: 0 0 10px; }
+.prose ul { margin: 0 0 10px; padding-left: 22px; }
+.prose li { margin-bottom: 4px; }
+.example { border-left: 4px solid var(--spin-a); background: color-mix(in srgb, var(--spin-a) 7%, var(--panel)); border-radius: 0 8px 8px 0; padding: 10px 14px; }
+.example .tag { font: 600 12px var(--font-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--spin-a); margin-bottom: 3px; }
+.example p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; }
+.figframe { width: 100%; border: 0; border-radius: 10px; display: block; min-height: 560px; background: var(--bg); }
+.figcap { font-size: 13.5px; color: var(--muted); margin: -4px 0 0; }
+.goto { align-self: flex-start; font: 500 13.5px var(--font-ui); color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.goto:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.gotos { display: flex; flex-wrap: wrap; gap: 8px; }
+.res svg { width: 100%; max-width: 640px; height: auto; display: block; }
+.res .b { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; fill: none; }
+.res .d { stroke-dasharray: 4 5; }
+.res .dot { fill: var(--spin-a); }
+.res .half { fill: var(--spin-a); opacity: .55; }
+.res text { font-family: var(--font-ui); fill: var(--muted); font-size: 13px; }
+.res .num { font-family: var(--font-num); font-size: 11px; fill: var(--muted); }
+.res .hf { font-family: var(--font-ui); font-size: 16px; font-weight: 600; fill: var(--spin-a); }
+.res .big { fill: var(--ink); font-size: 14px; font-weight: 500; }
+.scheme { display: flex; flex-direction: column; gap: 6px; }
+.scheme .st { font-size: 13px; color: var(--muted); font-weight: 500; }
+.scheme .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--ink); }
+.mol { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.mol svg { width: auto; height: auto; max-width: 100%; transform-origin: center; }
+.mol .nm { font-size: 12.5px; color: var(--muted); text-align: center; max-width: 220px; }
+.mol .nm b { color: var(--ink); font-weight: 500; }
+.arrow { font: 500 13px var(--font-ui); color: var(--muted); white-space: nowrap; }
+.check { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.check .q { font-weight: 600; font-size: 14.5px; }
+.check .q::before { content: "Check yourself  "; color: var(--accent); font-weight: 600; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-right: 6px; }
+.opt { text-align: left; font: 400 14.5px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.opt.right { border-color: #2f8f46; background: color-mix(in srgb, #2f8f46 12%, transparent); }
+.opt.wrong { border-color: #c0453a; background: color-mix(in srgb, #c0453a 10%, transparent); }
+.fb { font-size: 14px; font-family: var(--font-read); }
+.fb.ok b { color: #2f8f46; } .fb.no b { color: #c0453a; }
+.stepper { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.stepper .mols { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; min-height: 140px; }
+.stepper .stxt { font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 68ch; margin: 0; }
+.stepper .nav { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.btn { font: 500 13.5px var(--font-ui); color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 13px; cursor: pointer; }
+.btn.ghost { color: var(--accent); background: transparent; }
+.btn:disabled { opacity: .45; cursor: default; }
+.tryit { border: 1px dashed var(--accent); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.tryit .q { font-weight: 600; }
+.tryit .q::before { content: "Try it  "; color: var(--accent); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-right: 6px; }
+.tryit .ans { font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; }
+/* slides */
+.slide { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; aspect-ratio: 16 / 9; padding: 6% 7%; display: flex; flex-direction: column; justify-content: center; gap: 18px; position: relative; }
+.slide h3 { margin: 0; font-size: clamp(20px, 3.4vw, 32px); font-weight: 600; }
+.slide .sb { font-family: var(--font-read); font-size: clamp(16px, 2.4vw, 23px); line-height: 1.55; }
+.slide .count { position: absolute; right: 16px; bottom: 12px; font: 400 12px var(--font-num); color: var(--muted); }
+.blank { font: inherit; font-family: var(--font-ui); font-size: .9em; width: 8.5em; border: 0; border-bottom: 2px solid var(--accent); background: transparent; color: var(--ink); text-align: center; padding: 0 2px; }
+.blank.good { border-color: #2f8f46; color: #2f8f46; } .blank.bad { border-color: #c0453a; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar .note { font-size: 13px; color: var(--muted); }
+/* listen */
+.transcript { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; max-height: 520px; overflow: auto; }
+.line { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 7px 9px; border-radius: 8px; cursor: pointer; }
+.line:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.line .who { font: 600 12.5px var(--font-ui); color: var(--accent); padding-top: 2px; }
+.line.S .who { color: var(--spin-a); }
+.line .say { font-family: var(--font-read); font-size: 15.5px; line-height: 1.5; }
+.line.now { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+/* mind map */
+.mapwrap { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; height: 600px; overflow: hidden; position: relative; touch-action: none; cursor: grab; }
+.mapwrap:active { cursor: grabbing; }
+.mapwrap svg { width: 100%; height: 100%; display: block; }
+.mapwrap .tools { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; }
+.mapwrap .tools button { min-width: 32px; height: 30px; font: 500 13px var(--font-ui); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
+.node rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.2; }
+.node.cat rect { stroke: var(--accent); stroke-width: 1.6; }
+.node.root rect { fill: var(--accent); stroke: var(--accent); }
+.node.root text { fill: var(--accent-ink); font-weight: 600; }
+.node text { font: 500 14px var(--font-ui); fill: var(--ink); pointer-events: none; }
+.node { cursor: pointer; }
+.node:hover rect { stroke: var(--accent); }
+.link { fill: none; stroke: var(--line); stroke-width: 1.6; }
+/* quiz */
+.qcard { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.qcard .qq { font-weight: 600; font-size: 15px; }
+.qcard .qq .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-weight: 500; }
+.score { font-size: 15px; font-weight: 500; }
+.review { font: 500 13px var(--font-ui); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+footer.ly-credit { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+footer.ly-credit p { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 90ch; overflow-wrap: anywhere; }
+footer.ly-credit a { color: var(--accent); }
+.sr { position: absolute; left: -9999px; }
+@media (max-width: 640px) {
+  .ly-prefs .lab { min-width: 0; width: 100%; }
+  .part { padding: 14px; }
+  .line { grid-template-columns: 1fr; gap: 2px; }
+  .slide { aspect-ratio: auto; min-height: 300px; }
+}
+/* ---- Chapter 7 additions ---- */
+.prose .eq, .eq { font-family: var(--font-num); font-size: 14.5px; background: color-mix(in srgb, var(--accent) 7%, var(--panel)); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; max-width: 68ch; overflow-x: auto; }
+.prose ol { margin: 0 0 10px; padding-left: 22px; }
+.prose ol li { font-family: var(--font-read); font-size: 16px; line-height: 1.6; margin-bottom: 4px; }
+.calc { border: 1px solid var(--accent); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 16px; }
+.calc h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--accent); }
+.calc .inputs { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
+.calc label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.calc input { font: 500 17px var(--font-num); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 12em; }
+.calc input.g { width: 7em; }
+.calc .unit { font: 400 14px var(--font-ui); color: var(--muted); margin-left: 6px; }
+.calc .presets { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--muted); align-items: center; }
+.calc .presets button { font: 500 12.5px var(--font-num); background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.calc .presets button:hover { border-color: var(--accent); }
+.calc .err { color: #c0453a; font-size: 14px; }
+.calc table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.calc th { text-align: right; font-weight: 500; font-size: 12px; color: var(--muted); padding: 4px 8px; border-bottom: 1px solid var(--line); }
+.calc th:first-child, .calc td:first-child { text-align: left; }
+.calc td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--line); font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc tr.total td { font-weight: 600; border-bottom: 0; }
+.calc .pct { display: inline-block; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-left: 6px; opacity: .75; }
+.calc .steps { display: flex; flex-direction: column; gap: 6px; }
+.calc .steps div { font-family: var(--font-num); font-size: 14px; overflow-x: auto; }
+.calc .note { font-size: 12.5px; color: var(--muted); margin: 0; }
+.tablewrap { overflow-x: auto; }
+.roadmap { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; max-width: 720px; }
+.roadmap .box { border: 2px solid var(--accent); border-radius: 10px; padding: 12px 8px; text-align: center; font-weight: 600; font-size: 16px; background: var(--panel); }
+.roadmap .box small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.roadmap .link { display: flex; flex-direction: column; align-items: center; gap: 2px; font: 400 12px var(--font-num); color: var(--muted); text-align: center; }
+.roadmap .link .ar { font-size: 20px; color: var(--ink); line-height: 1; }
+@media (max-width: 640px) { .roadmap { grid-template-columns: 1fr; } .roadmap .link { flex-direction: row; gap: 8px; justify-content: center; } }
+.worked { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.worked h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.worked .step { font-family: var(--font-read); font-size: 15.5px; line-height: 1.6; border-left: 3px solid var(--accent); padding-left: 10px; }
+.worked .step[hidden] { display: none; }
+.worked .nav { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
+@media print {
+  body { background: #fff; color: #000; padding: 0; }
+  .ly-prefs, .ly-modes, .ly-toc, .gotos, .goto, .btn, .worked .nav, .calc, #view-slides, #view-listen, #view-map, #view-quiz { display: none !important; }
+  #view-read { display: flex !important; }
+  .worked .step[hidden] { display: block !important; }
+  .part { break-inside: avoid-page; border-color: #999; }
+  .check .opt { border-color: #999; }
+}
+</style>
+</head>
+<body>
+<main class="ly">
+  <header class="ly-top">
+    <div class="kicker" id="kicker"></div>
+    <h1 id="title"></h1>
+  </header>
+
+  <section class="ly-prefs" aria-label="Make it yours">
+    <div class="row" role="group" aria-labelledby="lab-int">
+      <span class="lab" id="lab-int">Explain it with examples from</span>
+      <span id="interests" class="row"></span>
+    </div>
+    <div class="row" role="group" aria-labelledby="lab-lvl">
+      <span class="lab" id="lab-lvl">Reading style</span>
+      <button class="chip" data-level="book" aria-pressed="true">Textbook</button>
+      <button class="chip" data-level="plain" aria-pressed="false">Plain language</button>
+    </div>
+  </section>
+
+  <nav class="ly-modes" role="tablist" aria-label="Ways to study this chapter">
+    <button role="tab" data-mode="read" aria-selected="true">Read</button>
+    <button role="tab" data-mode="slides" aria-selected="false">Slides</button>
+    <button role="tab" data-mode="listen" aria-selected="false">Listen</button>
+    <button role="tab" data-mode="map" aria-selected="false">Mind map</button>
+    <button role="tab" data-mode="quiz" aria-selected="false">Quiz</button>
+  </nav>
+
+  <section class="ly-view on" id="view-read" role="tabpanel" aria-label="Read">
+    <div class="ly-toc" id="toc"></div>
+    <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
+  </section>
+
+  <section class="ly-view" id="view-slides" role="tabpanel" aria-label="Slides">
+    <div class="slide" id="slide" aria-live="polite"></div>
+    <div class="bar">
+      <button class="btn ghost" id="sprev">&larr; Back</button>
+      <button class="btn ghost" id="snext">Next &rarr;</button>
+      <button class="btn" id="scheck">Check my blanks</button>
+      <button class="btn ghost" id="sshow">Show answers</button>
+      <button class="btn ghost" id="ssay">&#9654; Narrate</button>
+    </div>
+    <p class="bar note" style="margin:0">Fill in the blanks, then check. Narration uses your device's built-in voice.</p>
+  </section>
+
+  <section class="ly-view" id="view-listen" role="tabpanel" aria-label="Listen">
+    <div class="bar">
+      <button class="btn" id="lplay">&#9654; Play the conversation</button>
+      <button class="btn ghost" id="lstop">Stop</button>
+      <span class="note" id="lnote">A professor and a student talk through this chapter, including the most common mistakes. Click any line to start there.</span>
+    </div>
+    <div class="transcript" id="transcript"></div>
+  </section>
+
+  <section class="ly-view" id="view-map" role="tabpanel" aria-label="Mind map">
+    <p class="bar note" style="margin:0">Click a topic to fold or unfold it. Click a detail to jump to that part of the reading. Drag to move; use + and &minus; to zoom.</p>
+    <div class="mapwrap" id="mapwrap">
+      <svg id="map" aria-label="Mind map of this chapter"><g id="mapg"></g></svg>
+      <div class="tools"><button id="mzin" aria-label="Zoom in">+</button><button id="mzout" aria-label="Zoom out">&minus;</button><button id="mfit">Fit</button></div>
+    </div>
+  </section>
+
+  <section class="ly-view" id="view-quiz" role="tabpanel" aria-label="Quiz">
+    <div class="score" id="score" aria-live="polite"></div>
+    <div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="bar"><button class="btn ghost" id="qreset">Start over</button></div>
+  </section>
+
+  <footer class="ly-credit">
+    <p><b>Text adapted from</b> <i>Chemistry 2e</i> by Paul Flowers, Klaus Theopold, Richard Langley, and William R. Robinson, Sections <a href="https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept">3.1</a> and <a href="https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas">3.2</a>, © OpenStax (Rice University), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Access for free at <a href="https://openstax.org/books/chemistry-2e/pages/1-introduction">https://openstax.org/books/chemistry-2e/pages/1-introduction</a>.</p>
+    <p><b>Changes made:</b> the text was rewritten for an introductory course at two reading levels and arranged in this course's chapter order, with new worked examples, examples matched to student interests, a molar mass calculator, practice questions, slides, an audio conversation, a mind map, and a quiz. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted chapter is shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; its code is MIT-licensed.</p>
+    <p><b>Values:</b> atomic masses are IUPAC standard atomic weights rounded to two decimal places (hydrogen to three); your periodic table may differ in the last digit. Every number on this page is computed by <a href="https://github.com/NeoGio73/CHM1025/tree/main/open-text/ch07-chemical-quantities/source">source/compute_values.py</a>. Not affiliated with or endorsed by OpenStax.</p>
+  </footer>
+</main>
+<script id="lesson" type="application/json">{
+"title": "Chemical Quantities",
+"chapter": "Chapter 7",
+"course": "CHM 1025 Introduction to Chemistry",
+"sources": [
+  {"label": "3.1 Formula Mass and the Mole Concept", "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"},
+  {"label": "3.2 Determining Empirical and Molecular Formulas", "url": "https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas"}
+],
+
+"interests": [
+  {"id": "book", "label": "Textbook examples"},
+  {"id": "sports", "label": "Sports"},
+  {"id": "music", "label": "Music"},
+  {"id": "food", "label": "Food"},
+  {"id": "gaming", "label": "Gaming"},
+  {"id": "health", "label": "Health & medicine"},
+  {"id": "racing", "label": "Cars & racing"}
+],
+
+"parts": [
+{
+  "id": "p1",
+  "short": "The mole",
+  "title": "Counting by weighing: the mole",
+  "text": {
+    "book": "<p>Atoms and molecules are far too small to count one at a time, so chemists count them in groups, the way a baker counts eggs by the dozen. Chemistry's counting unit is the <b>mole</b> (symbol <b>mol</b>). One mole of anything contains <b>6.022 × 10²³</b> particles, a number called <b>Avogadro's number</b>. The particles can be atoms (in an element such as iron), molecules (in a compound such as water), or formula units (in an ionic compound such as sodium chloride).</p><p>Avogadro's number works as a conversion factor between moles and particles:</p><p class=\"eq\">6.022 × 10²³ particles / 1 mol &nbsp;or&nbsp; 1 mol / 6.022 × 10²³ particles</p><p>For example, 0.500 mol of water contains 0.500 mol × 6.022 × 10²³ molecules/mol = <b>3.01 × 10²³ molecules</b>. Going the other way, 1.20 × 10²⁴ iron atoms is 1.20 × 10²⁴ atoms × 1 mol / 6.022 × 10²³ atoms = <b>1.99 mol Fe</b>.</p><p>The subscripts in a formula also count in moles. Each H₂O molecule has 2 H atoms and 1 O atom, so 1 mol of H₂O contains 2 mol of H atoms and 1 mol of O atoms. That makes 0.500 mol of water hold 1.00 mol of H atoms, which is 6.02 × 10²³ H atoms.</p>",
+    "plain": "<p>Atoms are so tiny that a single drop of water holds more molecules than there are people on Earth. Nobody can count that high one at a time, so chemists count in big groups, like eggs by the dozen.</p><p>Chemistry's group is called a <b>mole</b> (written <b>mol</b>). One mole is <b>6.022 × 10²³</b> things. That number is called <b>Avogadro's number</b>. A dozen eggs is always 12 eggs; a mole of water is always 6.022 × 10²³ water molecules.</p><p>To change moles into a number of particles, multiply by 6.022 × 10²³:</p><p class=\"eq\">0.500 mol × 6.022 × 10²³ molecules/mol = 3.01 × 10²³ molecules</p><p>To change particles into moles, divide by 6.022 × 10²³. So 1.20 × 10²⁴ iron atoms is 1.99 mol of iron.</p><p>One more idea: the little numbers in a formula count in moles too. H₂O has 2 H and 1 O, so 1 mol of water holds 2 mol of H atoms and 1 mol of O atoms.</p>"
+  },
+  "examples": {
+    "sports": "A stadium manager might talk about sections instead of single seats. If every section held exactly 600 seats, 20 sections would mean 12,000 seats. The mole is chemistry's section, except one \"section\" holds 6.022 × 10²³ particles.",
+    "music": "Record sales are counted in big units: a platinum record in the US means 1,000,000 copies sold. The mole is the same kind of counting unit for particles, just far bigger: 1 mol means 6.022 × 10²³ of them.",
+    "food": "Eggs come by the dozen, so a recipe that calls for 2 dozen eggs means 24 eggs. A mole works the same way: 2 mol of water means 2 × 6.022 × 10²³ = 1.204 × 10²⁴ water molecules.",
+    "gaming": "Games shorten huge numbers with suffixes: 3.5M gold means 3,500,000 gold. The mole is chemistry's suffix for particles, and a much bigger one: 1 mol means 6.022 × 10²³.",
+    "health": "Outside the US, many lab results, such as blood glucose, are reported in millimoles per liter (mmol/L). That unit counts glucose molecules in moles instead of weighing them in milligrams.",
+    "racing": "Pit crews count tires in sets of four, so 3 sets means 12 tires. A mole is a set too, just a much bigger one: 6.022 × 10²³ particles."
+  },
+  "visual": [],
+  "check": {
+    "q": "How many hydrogen atoms are in 1.000 mol of water, H₂O?",
+    "options": [
+      {"t": "6.022 × 10²³ H atoms", "ok": false, "fb": "That is the number of water molecules. Each molecule has 2 H atoms, so there are twice as many H atoms."},
+      {"t": "1.204 × 10²⁴ H atoms", "ok": true, "fb": "Right. 1 mol of H₂O holds 2 mol of H atoms: 2 × 6.022 × 10²³ = 1.204 × 10²⁴ H atoms."},
+      {"t": "3.011 × 10²³ H atoms", "ok": false, "fb": "This divides by 2 instead of multiplying. Each H₂O has 2 H atoms, so the H atoms outnumber the molecules."}
+    ]
+  }
+},
+{
+  "id": "p2",
+  "short": "Molar mass",
+  "title": "Molar mass: the mass of one mole",
+  "text": {
+    "book": "<p>The mass of one mole of a substance is its <b>molar mass</b>, in grams per mole (g/mol). For an element, the molar mass is the atomic mass on the periodic table, read in grams: 1 mol of carbon atoms has a mass of 12.01 g, so carbon's molar mass is 12.01 g/mol.</p><p>For a compound, add up the molar masses of all the atoms in its formula, using the subscripts as counts:</p><p class=\"eq\">H₂O: 2 × 1.008 g/mol + 1 × 16.00 g/mol = 18.02 g/mol</p><p>A subscript outside parentheses multiplies everything inside them. Calcium phosphate, Ca₃(PO₄)₂, has 3 Ca, 2 P, and 8 O, so its molar mass is 310.18 g/mol.</p><p>One mole of every substance holds the same number of particles, but not the same mass. One mole of water is 18.02 g; one mole of glucose, C₆H₁₂O₆, is 180.16 g, because each glucose molecule is heavier. Try any formula in the calculator below.</p>",
+    "plain": "<p>Every element on the periodic table has an atomic mass, like 12.01 for carbon. Here is the useful part: that same number, in grams, is the mass of <b>one mole</b> of the element. So 1 mol of carbon has a mass of 12.01 g. We call this the <b>molar mass</b>, and its unit is grams per mole (<b>g/mol</b>).</p><p>For a compound, add up the masses of all its atoms. The little numbers (subscripts) tell you how many of each:</p><p class=\"eq\">H₂O = 2 H + 1 O = 2 × 1.008 g/mol + 16.00 g/mol = 18.02 g/mol</p><p>Watch for parentheses: in Ca₃(PO₄)₂, the 2 outside doubles everything inside, so there are 2 P atoms and 8 O atoms.</p><p>A mole of anything has the same <i>number</i> of particles, but bigger molecules make a heavier mole. A mole of water is 18.02 g; a mole of sugar (glucose) is 180.16 g. Type any formula into the calculator below to see how it adds up.</p>"
+  },
+  "examples": {
+    "sports": "A dozen golf balls and a dozen bowling balls are the same count, but one dozen is much heavier. A mole of water (18.02 g) and a mole of glucose (180.16 g) are also the same count, 6.022 × 10²³ molecules each; glucose molecules are just heavier.",
+    "music": "A box of 100 guitar picks weighs far less than a box of 100 drumsticks: same count, different mass per item. Molar mass is the mass of one \"box\" of 6.022 × 10²³ particles: 18.02 g/mol for water, 44.01 g/mol for carbon dioxide.",
+    "food": "Baking soda is NaHCO₃. Its molar mass adds up like an ingredient list: 22.99 g/mol (Na) + 1.008 g/mol (H) + 12.01 g/mol (C) + 3 × 16.00 g/mol (O) = 84.01 g/mol.",
+    "gaming": "In a game with an inventory weight limit, your total load is the sum of every item's weight. Molar mass is the same kind of sum: caffeine, C₈H₁₀N₄O₂, adds up to 194.20 g/mol.",
+    "health": "Caffeine, C₈H₁₀N₄O₂, has a molar mass of 194.20 g/mol. Pharmacists use molar masses to connect the milligrams printed on a label with the number of molecules that actually act in the body.",
+    "racing": "A race team knows the weight of every part, and the car's weight is the sum of them. A molecule's molar mass is the same kind of sum: carbon dioxide from burned fuel, CO₂, is 12.01 g/mol + 2 × 16.00 g/mol = 44.01 g/mol."
+  },
+  "visual": [{"type": "calc", "formula": "H2O", "grams": "10.0"}],
+  "check": {
+    "q": "What is the molar mass of carbon dioxide, CO₂?",
+    "options": [
+      {"t": "28.01 g/mol", "ok": false, "fb": "This counts only one O. The subscript 2 means two O atoms: 12.01 g/mol + 2 × 16.00 g/mol."},
+      {"t": "44.01 g/mol", "ok": true, "fb": "Right. 12.01 g/mol + 2 × 16.00 g/mol = 44.01 g/mol."},
+      {"t": "56.02 g/mol", "ok": false, "fb": "This doubles the carbon too. The 2 belongs only to O, so there is one C and two O."}
+    ]
+  }
+},
+{
+  "id": "p3",
+  "short": "Grams, moles, particles",
+  "title": "Converting grams, moles, and particles",
+  "text": {
+    "book": "<p>Molar mass and Avogadro's number are the two conversion factors that connect everything in this chapter. Molar mass links <b>grams</b> and <b>moles</b>; Avogadro's number links <b>moles</b> and <b>particles</b>. There is no direct step from grams to particles: you always pass through moles.</p><p>Set up each step so the units cancel:</p><p class=\"eq\">25.0 g NaCl × (1 mol NaCl / 58.44 g NaCl) = 0.428 mol NaCl</p><p class=\"eq\">0.250 mol CO₂ × (44.01 g CO₂ / 1 mol CO₂) = 11.0 g CO₂</p><p>A two-step example: a 325 mg aspirin tablet (C₉H₈O₄, 180.15 g/mol) contains 0.325 g × (1 mol / 180.15 g) = 1.80 × 10⁻³ mol of aspirin, which is 1.80 × 10⁻³ mol × 6.022 × 10²³ molecules/mol = <b>1.09 × 10²¹ molecules</b>.</p><p>Report each answer with the same number of significant figures as the measured value you started with.</p>",
+    "plain": "<p>Everything in this chapter comes down to one road map: <b>grams ⇄ moles ⇄ particles</b>.</p><ul><li>To go between grams and moles, use the <b>molar mass</b> (g/mol).</li><li>To go between moles and particles, use <b>Avogadro's number</b> (6.022 × 10²³ per mol).</li></ul><p>There is no shortcut from grams straight to particles. You always stop at moles in the middle.</p><p>Write each step so the units cancel, like this:</p><p class=\"eq\">25.0 g NaCl × (1 mol / 58.44 g) = 0.428 mol NaCl</p><p>If the units you want are left over at the end, the setup is right. If you get something like g²/mol, you flipped a factor.</p><p>Example: a 325 mg aspirin tablet. First change mg to g (0.325 g). Then grams to moles: 0.325 g ÷ 180.15 g/mol = 1.80 × 10⁻³ mol. Then moles to molecules: × 6.022 × 10²³ = 1.09 × 10²¹ molecules.</p>"
+  },
+  "examples": {
+    "sports": "A marathon is 26.2 miles. With 1.609 km in each mile, that is 26.2 mi × (1.609 km / 1 mi) = 42.2 km. The miles cancel, just as grams cancel when you multiply by (1 mol / molar mass).",
+    "music": "A song at 120 beats per minute that lasts 3.00 minutes has 120 beats/min × 3.00 min = 360 beats. The minutes cancel, leaving beats, the same way moles cancel when you multiply by Avogadro's number to get molecules.",
+    "food": "If one cup of flour weighs 125 g, then 375 g of flour is 375 g × (1 cup / 125 g) = 3.00 cups. Molar mass does the same job for chemicals: it converts grams into moles.",
+    "gaming": "If a shop trades 1 gem for 250 coins, then 1,000 coins buys 1,000 coins × (1 gem / 250 coins) = 4 gems. Molar mass is the exchange rate between grams and moles.",
+    "health": "A 325 mg aspirin tablet holds 1.80 × 10⁻³ mol of aspirin, or 1.09 × 10²¹ molecules. Doses are labeled in milligrams, but the body responds to the number of molecules, which is why chemists convert through moles.",
+    "racing": "If a car gets 5.0 miles per gallon, a 500-mile race needs 500 mi × (1 gal / 5.0 mi) = 1.0 × 10² gal of fuel. The miles cancel, the same way grams cancel when you divide by molar mass."
+  },
+  "visual": [{"type": "roadmap"}, {"type": "goto", "label": "Try 0.325 g of aspirin in the calculator", "formula": "C9H8O4", "grams": "0.325"}],
+  "check": {
+    "q": "How many moles are in 25.0 g of NaCl (58.44 g/mol)?",
+    "options": [
+      {"t": "0.428 mol", "ok": true, "fb": "Right. 25.0 g × (1 mol / 58.44 g) = 0.428 mol. The grams cancel."},
+      {"t": "1.46 × 10³ mol", "ok": false, "fb": "This multiplies by the molar mass, which leaves g²/mol. To go from grams to moles, divide by the molar mass."},
+      {"t": "2.34 mol", "ok": false, "fb": "This divides the molar mass by the mass, which is upside down. Put grams on the bottom of the conversion factor so they cancel."}
+    ]
+  }
+},
+{
+  "id": "p4",
+  "short": "Percent composition",
+  "title": "Percent composition by mass",
+  "text": {
+    "book": "<p>The <b>percent composition</b> of a compound gives each element's share of the total mass:</p><p class=\"eq\">mass % of element = (mass of element / mass of compound) × 100 %</p><p>From measured masses: if a 3.00 g sample contains 2.40 g of carbon, it is 2.40 g / 3.00 g × 100 % = <b>80.0 % carbon</b>.</p><p>From a formula: use one mole of the compound. In one mole of water (18.02 g) there are 2 × 1.008 g = 2.016 g of hydrogen and 16.00 g of oxygen, so water is <b>11.19 % H</b> and <b>88.81 % O</b> by mass. Notice that water has twice as many H atoms as O atoms, yet it is mostly oxygen by mass, because each O atom is about 16 times heavier than an H atom.</p><p>Percent composition is useful wherever one element matters, such as nitrogen in fertilizer. Ammonium nitrate, NH₄NO₃, is <b>35.00 % nitrogen</b> by mass. The calculator shows the percent of every element in any formula.</p>",
+    "plain": "<p><b>Percent composition</b> answers the question: how much of this compound's mass comes from each element?</p><p class=\"eq\">% of an element = (grams of that element ÷ grams of compound) × 100 %</p><p>Example with lab data: a 3.00 g sample has 2.40 g of carbon. 2.40 ÷ 3.00 × 100 % = 80.0 % carbon.</p><p>Example with a formula: pretend you have exactly one mole. One mole of water is 18.02 g. Of that, the two H atoms give 2.016 g and the O gives 16.00 g. So water is 11.19 % hydrogen and 88.81 % oxygen.</p><p>Surprised? Water has more H atoms than O atoms, but each O is about 16 times heavier, so oxygen wins by mass. <b>Percent by mass is not the same as percent by atoms.</b></p><p>The calculator above shows the percent of each element for any formula you type.</p>"
+  },
+  "examples": {
+    "sports": "If one player scores 24 of the team's 96 points, that player scored 24 / 96 × 100 % = 25.0 % of the points. Percent composition splits a compound's mass the same way, element by element.",
+    "music": "A 60.0-minute playlist with 15.0 minutes of one artist is 15.0 / 60.0 × 100 % = 25.0 % that artist. Percent composition asks the same question about mass: how much of the compound is this element?",
+    "food": "Baking soda, NaHCO₃, is 27.37 % sodium by mass. That is why recipes that use a lot of baking soda add sodium to the food.",
+    "gaming": "If your armor is 30 of the 120 weight units you are carrying, armor is 30 / 120 × 100 % = 25 % of your load. Percent composition is the same split, done for each element's share of a compound's mass.",
+    "health": "Your body is mostly water, and water is 88.81 % oxygen by mass even though it has twice as many hydrogen atoms as oxygen atoms. Oxygen atoms are about 16 times heavier, so they carry most of the mass.",
+    "racing": "A car's weight distribution, such as 52 % on the front wheels and 48 % on the rear, is a percent composition by mass for the car. Chemists split a compound's mass among its elements the same way."
+  },
+  "visual": [{"type": "goto", "label": "See the percents for ammonium nitrate in the calculator", "formula": "NH4NO3", "grams": "10.0"}],
+  "check": {
+    "q": "What is the mass percent of nitrogen in ammonium nitrate, NH₄NO₃ (80.05 g/mol)?",
+    "options": [
+      {"t": "17.50 %", "ok": false, "fb": "This counts only one N. NH₄NO₃ has two N atoms, one in NH₄ and one in NO₃."},
+      {"t": "35.00 %", "ok": true, "fb": "Right. 2 × 14.01 g = 28.02 g of N in 80.05 g: 28.02 / 80.05 × 100 % = 35.00 %."},
+      {"t": "22.2 %", "ok": false, "fb": "This is 2 N out of 9 atoms, a percent by atoms. Percent composition is by mass, so use the masses of the atoms."}
+    ]
+  }
+},
+{
+  "id": "p5",
+  "short": "Empirical formulas",
+  "title": "Empirical formulas from percent composition",
+  "text": {
+    "book": "<p>An <b>empirical formula</b> gives the simplest whole-number ratio of atoms in a compound. Because a formula counts atoms, not grams, mass data must be converted to moles first. The procedure:</p><ol><li>If you are given percents, assume a 100 g sample, so each percent becomes grams.</li><li>Convert each element's mass to moles using its molar mass.</li><li>Divide every mole value by the smallest one.</li><li>If the results are not all close to whole numbers, multiply them all by the same small integer: by 2 for values ending near .5, by 3 for values ending near .33 or .67.</li></ol><p>Do not round a value such as 1.33 down to 1. It is a sign to multiply by 3. Step through the vitamin C example below.</p>",
+    "plain": "<p>An <b>empirical formula</b> is the simplest ratio of atoms in a compound, like a recipe reduced to its smallest form.</p><p>Labs usually report what a compound is made of as percents by mass. To get a formula, you need to count atoms, which means moles. Four steps:</p><ol><li><b>Pretend you have 100 g.</b> Then 40.91 % C just means 40.91 g of C.</li><li><b>Change grams to moles</b> for each element (divide by its molar mass).</li><li><b>Divide by the smallest</b> mole number.</li><li><b>Fix any decimals.</b> Near .5? Multiply everything by 2. Near .33 or .67? Multiply everything by 3.</li></ol><p>The big trap: rounding 1.33 down to 1. That changes the compound. Step through vitamin C below to see it handled.</p>"
+  },
+  "examples": {
+    "sports": "A record of 10 wins and 5 losses reduces to a 2 : 1 ratio. An empirical formula is a compound's atom ratio reduced the same way.",
+    "music": "A drum pattern with 8 kicks and 4 snares in a bar is a 2 : 1 pattern at its simplest. An empirical formula reduces a compound's atom counts to the smallest whole-number ratio in the same way.",
+    "food": "A big batch with 6 cups of flour and 3 cups of sugar is a 2 : 1 recipe at heart. The empirical formula is that reduced ratio; how big the batch is comes next (Part 6).",
+    "gaming": "A team of 4 damage dealers, 2 tanks, and 2 healers is a 2 : 1 : 1 composition. An empirical formula writes a compound's atoms as the smallest ratio of whole numbers in the same way.",
+    "health": "Glucose, the sugar carried in your blood, is C₆H₁₂O₆. Divide every subscript by 6 and you get its empirical formula, CH₂O.",
+    "racing": "Gear ratios are given in lowest terms: a 40-tooth gear driven by a 10-tooth gear is a 4 : 1 ratio, not 40 : 10. An empirical formula is a compound's atom ratio in lowest terms."
+  },
+  "visual": [{"type": "worked", "id": "vitc"}],
+  "check": {
+    "q": "A compound's mole ratio works out to C : H : O = 1 : 1.33 : 1. What is its empirical formula?",
+    "options": [
+      {"t": "CHO", "ok": false, "fb": "This rounds 1.33 down to 1, which changes the compound. A value near .33 means multiply everything by 3."},
+      {"t": "C₃H₄O₃", "ok": true, "fb": "Right. Multiply 1 : 1.33 : 1 by 3 to get 3 : 4 : 3."},
+      {"t": "C₂H₃O₂", "ok": false, "fb": "Multiplying by 2 gives 2 : 2.67 : 2, still not whole numbers. For .33, multiply by 3."}
+    ]
+  }
+},
+{
+  "id": "p6",
+  "short": "Molecular formulas",
+  "title": "From empirical formula to molecular formula",
+  "text": {
+    "book": "<p>The <b>molecular formula</b> gives the actual number of atoms in one molecule. It is always a whole-number multiple, <i>n</i>, of the empirical formula. To find <i>n</i>, divide the compound's molar mass (measured separately) by the mass of one empirical formula unit:</p><p class=\"eq\">n = molar mass / empirical formula mass</p><p>Then multiply every subscript in the empirical formula by <i>n</i>.</p><p>Vitamin C has the empirical formula C₃H₄O₃ (88.06 g/mol), and its molar mass is 176.12 g/mol. So n = 176.12 g/mol / 88.06 g/mol = 2.00, and the molecular formula is <b>C₆H₈O₆</b>.</p><p>Different compounds can share an empirical formula. CH₂O (30.03 g/mol) is the empirical formula of formaldehyde (n = 1) and of glucose, where n = 180.16 g/mol / 30.03 g/mol = 6.00, giving C₆H₁₂O₆.</p>",
+    "plain": "<p>The empirical formula is the smallest ratio. The <b>molecular formula</b> is the real thing: how many atoms are actually in one molecule. The real formula is always the empirical formula times a whole number, <i>n</i>.</p><p>To find <i>n</i>, you need one more piece of information, the compound's molar mass. Then:</p><p class=\"eq\">n = molar mass ÷ empirical formula mass</p><p>Multiply every subscript by <i>n</i> and you are done.</p><p>Vitamin C: the empirical formula C₃H₄O₃ weighs 88.06 g/mol, and the real molar mass is 176.12 g/mol. 176.12 ÷ 88.06 = 2.00, so double everything: <b>C₆H₈O₆</b>.</p><p>Fun fact: CH₂O is the empirical formula of both formaldehyde (n = 1) and glucose (n = 6). Same ratio, completely different compounds.</p>"
+  },
+  "examples": {},
+  "visual": [],
+  "check": {
+    "q": "A compound has the empirical formula CH₂O (30.03 g/mol) and a molar mass of 180.16 g/mol. What is its molecular formula?",
+    "options": [
+      {"t": "CH₂O", "ok": false, "fb": "That would need a molar mass of 30.03 g/mol. Here n = 180.16 / 30.03 = 6.00."},
+      {"t": "C₂H₄O₂", "ok": false, "fb": "That is n = 2, which has a molar mass of 60.05 g/mol, not 180.16 g/mol."},
+      {"t": "C₆H₁₂O₆", "ok": true, "fb": "Right. n = 180.16 g/mol / 30.03 g/mol = 6.00, so multiply every subscript by 6."}
+    ]
+  }
+}
+],
+
+"worked": {
+  "vitc": {
+    "title": "Worked example: the empirical formula of vitamin C",
+    "steps": [
+      "<b>The data.</b> Vitamin C (ascorbic acid) is 40.91 % C, 4.58 % H, and 54.51 % O by mass.",
+      "<b>Step 1. Assume 100 g.</b> Then the sample holds 40.91 g C, 4.58 g H, and 54.51 g O.",
+      "<b>Step 2. Grams to moles.</b><br>40.91 g C × (1 mol / 12.01 g) = 3.406 mol C<br>4.58 g H × (1 mol / 1.008 g) = 4.544 mol H<br>54.51 g O × (1 mol / 16.00 g) = 3.407 mol O",
+      "<b>Step 3. Divide by the smallest</b> (3.406 mol).<br>C: 3.406 / 3.406 = 1.000<br>H: 4.544 / 3.406 = 1.334<br>O: 3.407 / 3.406 = 1.000",
+      "<b>Step 4. Fix the decimal.</b> 1.334 is not close to a whole number, and it ends near .33, so multiply all three by 3: C 3.00, H 4.00, O 3.00.",
+      "<b>Answer.</b> The empirical formula of vitamin C is <b>C₃H₄O₃</b>. Its molecular formula comes in Part 6."
+    ]
+  }
+},
+
+"quiz": [
+  {"q": "One mole of any substance contains:", "options": ["6.022 × 10²³ particles", "1.000 g of the substance", "12 particles", "the same mass as one mole of carbon"], "a": 0, "why": "A mole is a count: 6.022 × 10²³ particles, whatever the substance.", "part": "p1"},
+  {"q": "What is the molar mass of baking soda, NaHCO₃?", "options": ["52.01 g/mol", "84.01 g/mol", "68.01 g/mol", "61.02 g/mol"], "a": 1, "why": "22.99 + 1.008 + 12.01 + 3 × 16.00 = 84.01 g/mol. The subscript 3 applies to O.", "part": "p2"},
+  {"q": "How many O atoms are in one formula unit of calcium phosphate, Ca₃(PO₄)₂?", "options": ["4", "6", "8", "12"], "a": 2, "why": "The 2 outside the parentheses doubles PO₄, so there are 2 × 4 = 8 O atoms.", "part": "p2"},
+  {"q": "How many water molecules are in 10.0 g of H₂O (18.02 g/mol)?", "options": ["3.34 × 10²³ molecules", "6.02 × 10²⁴ molecules", "1.09 × 10²⁶ molecules", "5.55 × 10⁻¹ molecules"], "a": 0, "why": "10.0 g × (1 mol / 18.02 g) = 0.555 mol, then × 6.022 × 10²³ molecules/mol = 3.34 × 10²³ molecules.", "part": "p3"},
+  {"q": "What is the mass of 2.50 mol of glucose, C₆H₁₂O₆ (180.16 g/mol)?", "options": ["72.1 g", "4.50 × 10² g", "1.39 × 10⁻² g", "180 g"], "a": 1, "why": "2.50 mol × 180.16 g/mol = 450 g, written 4.50 × 10² g to show three significant figures.", "part": "p3"},
+  {"q": "How many moles of aspirin (180.15 g/mol) are in a 325 mg tablet?", "options": ["1.80 mol", "5.85 × 10⁴ mol", "1.80 × 10⁻³ mol", "0.554 mol"], "a": 2, "why": "First change 325 mg to 0.325 g, then 0.325 g × (1 mol / 180.15 g) = 1.80 × 10⁻³ mol.", "part": "p3"},
+  {"q": "What is the mass percent of hydrogen in water?", "options": ["66.67 %", "11.19 %", "50.00 %", "5.59 %"], "a": 1, "why": "2 × 1.008 g = 2.016 g of H in 18.02 g of water: 2.016 / 18.02 × 100 % = 11.19 %. 66.67 % is the percent by atoms, not by mass.", "part": "p4"},
+  {"q": "Which of these is already an empirical formula (it cannot be reduced)?", "options": ["C₆H₁₂O₆", "C₂H₄", "N₂O₄", "CH₂O"], "a": 3, "why": "CH₂O has no common factor. C₆H₁₂O₆ reduces to CH₂O, C₂H₄ to CH₂, and N₂O₄ to NO₂.", "part": "p5"},
+  {"q": "While finding an empirical formula, you get the ratio Fe : O = 1 : 1.500. What do you do next?", "options": ["Round to FeO", "Multiply both by 2 to get Fe₂O₃", "Multiply both by 3", "Divide both by 1.5"], "a": 1, "why": "A value near .5 means multiply everything by 2: 2 : 3, so Fe₂O₃.", "part": "p5"},
+  {"q": "Vitamin C has the empirical formula C₃H₄O₃ (88.06 g/mol) and a molar mass of 176.12 g/mol. What is its molecular formula?", "options": ["C₃H₄O₃", "C₆H₈O₆", "C₉H₁₂O₉", "C₆H₄O₆"], "a": 1, "why": "n = 176.12 g/mol / 88.06 g/mol = 2.00, so double every subscript.", "part": "p6"}
+],
+
+"slides": [
+  {"title": "The mole", "body": "One {{mole|mol}} of anything contains {{6.022 × 10^23|6.022x10^23|6.022e23|6.022 x 10^23|6.022*10^23}} particles, a number called {{Avogadro's|Avogadros|Avogadro}} number.", "say": "Chemists count atoms and molecules by the mole. One mole of anything is 6.022 times ten to the twenty-third particles, a number called Avogadro's number. Think of it like a dozen, only much, much bigger."},
+  {"title": "Molar mass", "body": "The mass of one mole is the {{molar mass}}, in grams per mole. For water, 2 × 1.008 + 16.00 = {{18.02}} g/mol.", "say": "The mass of one mole of a substance is its molar mass, in grams per mole. For a compound, add up the atomic masses using the subscripts as counts. Water is two times 1.008 plus 16.00, which is 18.02 grams per mole."},
+  {"title": "The road map", "body": "Grams and moles are linked by the {{molar mass}}. Moles and particles are linked by {{Avogadro's number|Avogadros number|Avogadro's|Avogadro}}. To get from grams to particles, always go through {{moles|mol}}.", "say": "Here is the road map for the whole chapter. Molar mass connects grams and moles. Avogadro's number connects moles and particles. There's no shortcut from grams to particles: you always pass through moles."},
+  {"title": "Units cancel", "body": "25.0 g NaCl × (1 mol / 58.44 g) = {{0.428}} mol NaCl. If you are left with g²/mol, you {{flipped}} a conversion factor.", "say": "Set up every conversion so the units cancel. Twenty-five grams of sodium chloride times one mole over 58.44 grams gives 0.428 moles. If your units come out strange, like grams squared per mole, you flipped a conversion factor."},
+  {"title": "Percent composition", "body": "Water is {{11.19}} % hydrogen by mass, even though two of its three atoms are hydrogen. Percent by mass is not percent by {{atoms|atom}}.", "say": "Percent composition gives each element's share of a compound's mass. Water is only about eleven percent hydrogen by mass, even though two of its three atoms are hydrogen, because oxygen atoms are so much heavier."},
+  {"title": "Empirical formulas", "body": "Assume {{100}} g, convert to moles, divide by the {{smallest}}. A ratio of 1.33 means multiply by {{3}}, not round.", "say": "To find an empirical formula, assume 100 grams, convert each element to moles, and divide by the smallest number of moles. If you get something like 1.33, don't round it. Multiply everything by three."},
+  {"title": "Molecular formulas", "body": "n = molar mass ÷ {{empirical formula mass}}. For vitamin C, n = 176.12 ÷ 88.06 = {{2}}, so C₃H₄O₃ becomes C₆H₈O₆.", "say": "The molecular formula is a whole-number multiple of the empirical formula. Divide the molar mass by the empirical formula mass to find that multiple. For vitamin C it is two, so C3 H4 O3 becomes C6 H8 O6."}
+],
+
+"dialogue": [
+  {"who": "T", "text": "Quick question to start. Which is heavier, a mole of water or a mole of sugar?"},
+  {"who": "S", "text": "Aren't they the same? A mole is a mole."},
+  {"who": "T", "text": "They're the same number of molecules, 6.022 times ten to the twenty-third. But a sugar molecule is much heavier than a water molecule, so a mole of sugar weighs about ten times as much."},
+  {"who": "S", "text": "Oh. So a mole is a count, not a weight."},
+  {"who": "T", "text": "Exactly. Like a dozen. A dozen eggs and a dozen bowling balls are both twelve, but you'd notice the difference carrying them."},
+  {"who": "S", "text": "So where does the weight come in?"},
+  {"who": "T", "text": "That's the molar mass. Read the atomic masses off the periodic table, add them up using the subscripts, and you get grams per mole. Water is 18.02 grams per mole."},
+  {"who": "S", "text": "When I convert grams to moles, do I multiply or divide by that?"},
+  {"who": "T", "text": "Let the units decide. Write it as grams times one mole over 18.02 grams. The grams cancel and you're left with moles. If you ever end up with grams squared, flip it."},
+  {"who": "S", "text": "OK. And to get the number of molecules, I multiply the moles by Avogadro's number."},
+  {"who": "T", "text": "Right. Grams to moles to particles. Never skip the middle stop."},
+  {"who": "S", "text": "For empirical formulas, I got a ratio of 1 to 1.33 to 1. I rounded it to 1 to 1 to 1."},
+  {"who": "T", "text": "That's the trap. 1.33 isn't close enough to 1 to round. It's a third, so multiply everything by three. You get 3 to 4 to 3."},
+  {"who": "S", "text": "So C3 H4 O3. That's vitamin C?"},
+  {"who": "T", "text": "That's vitamin C's empirical formula. The real molecule is twice that, C6 H8 O6. You find the two by dividing the molar mass by the empirical formula mass."},
+  {"who": "S", "text": "So the empirical formula is the ratio, and the molecular formula is the real thing."},
+  {"who": "T", "text": "You've got it. Try the calculator with a few formulas, then take the quiz."}
+],
+
+"mindmap": {
+  "label": "Chemical quantities", "part": "p1",
+  "children": [
+    {"label": "The mole", "part": "p1", "children": [
+      {"label": "6.022 × 10²³ per mol", "part": "p1"},
+      {"label": "Subscripts count moles", "part": "p1"}
+    ]},
+    {"label": "Molar mass", "part": "p2", "children": [
+      {"label": "Atomic mass in g/mol", "part": "p2"},
+      {"label": "Add up the formula", "part": "p2"},
+      {"label": "Parentheses multiply", "part": "p2"}
+    ]},
+    {"label": "Conversions", "part": "p3", "children": [
+      {"label": "Grams ⇄ moles: molar mass", "part": "p3"},
+      {"label": "Moles ⇄ particles: Avogadro", "part": "p3"},
+      {"label": "Units cancel", "part": "p3"}
+    ]},
+    {"label": "Percent composition", "part": "p4", "children": [
+      {"label": "Element mass ÷ total mass", "part": "p4"},
+      {"label": "By mass, not by atoms", "part": "p4"}
+    ]},
+    {"label": "Formulas", "part": "p5", "children": [
+      {"label": "Empirical: simplest ratio", "part": "p5"},
+      {"label": "1.33 means × 3", "part": "p5"},
+      {"label": "Molecular: × n", "part": "p6"}
+    ]}
+  ]
+}
+}
+</script>
+<script id="masses" type="application/json">{"masses": {"H": 1.008, "He": 4.0, "Li": 6.94, "Be": 9.01, "B": 10.81, "C": 12.01, "N": 14.01, "O": 16.0, "F": 19.0, "Ne": 20.18, "Na": 22.99, "Mg": 24.31, "Al": 26.98, "Si": 28.09, "P": 30.97, "S": 32.06, "Cl": 35.45, "Ar": 39.95, "K": 39.1, "Ca": 40.08, "Sc": 44.96, "Ti": 47.87, "V": 50.94, "Cr": 52.0, "Mn": 54.94, "Fe": 55.85, "Co": 58.93, "Ni": 58.69, "Cu": 63.55, "Zn": 65.38, "Ga": 69.72, "Ge": 72.63, "As": 74.92, "Se": 78.97, "Br": 79.9, "Kr": 83.8, "Rb": 85.47, "Sr": 87.62, "Ag": 107.87, "Sn": 118.71, "I": 126.9, "Xe": 131.29, "Cs": 132.91, "Ba": 137.33, "Pt": 195.08, "Au": 196.97, "Hg": 200.59, "Pb": 207.2, "U": 238.03}, "avogadro": 6.022e+23}</script>
+<script>
+/* When a figure is shown inside another page, tell that page how tall the figure is,
+   so the frame can fit it exactly. Harmless when the figure is opened by itself. */
+(function () {
+  "use strict";
+  if (window.parent === window) return;
+  var last = 0;
+  function post() {
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (h && h !== last) { last = h; window.parent.postMessage({ type: "live-figure-height", height: h }, "*"); }
+  }
+  if (window.ResizeObserver) new ResizeObserver(post).observe(document.body);
+  window.addEventListener("load", post);
+  post();
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var L = JSON.parse(document.getElementById("lesson").textContent);
+  var MJ = JSON.parse(document.getElementById("masses").textContent);
+  var MASS = MJ.masses, NA = MJ.avogadro;
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  L.section = L.chapter;
+  $("kicker").innerHTML = esc(L.course) + " · Adapted from OpenStax <i>Chemistry 2e</i>, " + L.sources.map(function (s) { return '<a href="' + s.url + '">' + esc(s.label.split(" ")[0]) + "</a>"; }).join(" and ");
+  document.title = L.chapter + " " + L.title + ": Study It Your Way";
+  // ---------- preferences (kept in this browser only) ----------
+  var prefs = { interest: "book", level: "book" };
+  try { var saved = JSON.parse(localStorage.getItem("ly-chm1025-ch07") || "{}"); if (saved.interest) prefs.interest = saved.interest; if (saved.level) prefs.level = saved.level; } catch (e) {}
+  function savePrefs() { try { localStorage.setItem("ly-chm1025-ch07", JSON.stringify(prefs)); } catch (e) {} }
+
+  $("title").textContent = L.chapter + ": " + L.title;
+
+  var ib = $("interests");
+  L.interests.forEach(function (it) {
+    var b = el("button", "chip", it.label); b.setAttribute("data-interest", it.id);
+    b.addEventListener("click", function () { prefs.interest = it.id; savePrefs(); fillText(); syncPrefs(); });
+    ib.appendChild(b);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) {
+    b.addEventListener("click", function () { prefs.level = b.getAttribute("data-level"); savePrefs(); fillText(); syncPrefs(); });
+  });
+  function syncPrefs() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-interest]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-interest") === prefs.interest)); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-level") === prefs.level)); });
+  }
+
+  // ---------- modes ----------
+  var stopAudio = function () {};
+  function setMode(m) {
+    stopAudio();
+    Array.prototype.forEach.call(document.querySelectorAll(".ly-modes button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === m)); });
+    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { $("view-" + v).classList.toggle("on", v === m); });
+    if (m === "map") fitMap();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".ly-modes button"), function (b) {
+    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+  });
+  function goPart(id) {
+    setMode("read");
+    var t = $(id); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+
+  // ---------- checks ----------
+  function checkBlock(c) {
+    var box = el("div", "check"); box.appendChild(el("div", "q", c.q));
+    var fb = el("div", "fb");
+    c.options.forEach(function (o) {
+      var b = el("button", "opt", o.t);
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(box.querySelectorAll(".opt"), function (x) { x.classList.remove("right", "wrong"); });
+        b.classList.add(o.ok ? "right" : "wrong");
+        fb.className = "fb " + (o.ok ? "ok" : "no");
+        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + o.fb;
+      });
+      box.appendChild(b);
+    });
+    box.appendChild(fb);
+    return box;
+  }
+
+
+  // ---------- molar mass calculator ----------
+  var METALS = "Li Be Na Mg Al K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Rb Sr Ag Sn Cs Ba Pt Au Hg Pb U".split(" ");
+  function parseFormula(f) {
+    f = f.replace(/\s+/g, "");
+    if (!f) throw new Error("Type a formula, such as H2O.");
+    if (/[^A-Za-z0-9()]/.test(f)) throw new Error("Use only element symbols, numbers, and parentheses, such as Ca3(PO4)2.");
+    var re = /([A-Z][a-z]?)|(\()|(\))|(\d+)/g, tokens = [], m, used = 0;
+    while ((m = re.exec(f))) { tokens.push(m[0]); used += m[0].length; }
+    if (used !== f.length) throw new Error("Element symbols start with a capital letter, such as Na or Cl.");
+    var stack = [{ c: {}, order: [] }], i = 0;
+    function add(frame, e, k) { if (!(e in frame.c)) { frame.c[e] = 0; frame.order.push(e); } frame.c[e] += k; }
+    while (i < tokens.length) {
+      var t = tokens[i];
+      if (t === "(") stack.push({ c: {}, order: [] });
+      else if (t === ")") {
+        if (stack.length < 2) throw new Error("A closing parenthesis has no opening one.");
+        var g = stack.pop(), k = 1;
+        if (/^\d+$/.test(tokens[i + 1] || "")) { k = +tokens[i + 1]; i++; }
+        g.order.forEach(function (e) { add(stack[stack.length - 1], e, g.c[e] * k); });
+      } else if (/^\d+$/.test(t)) throw new Error("A number has to follow an element or a parenthesis.");
+      else {
+        if (!(t in MASS)) throw new Error("\"" + t + "\" is not an element in this calculator.");
+        var n = 1;
+        if (/^\d+$/.test(tokens[i + 1] || "")) { n = +tokens[i + 1]; i++; }
+        add(stack[stack.length - 1], t, n);
+      }
+      i++;
+    }
+    if (stack.length !== 1) throw new Error("An opening parenthesis is never closed.");
+    return stack[0];
+  }
+  function pretty(f) { return esc(f.replace(/\s+/g, "")).replace(/(\d+)/g, "<sub>$1</sub>"); }
+  function sigfigs(s) {
+    s = String(s).trim().replace(/^[+-]/, "").toLowerCase();
+    var mant = s.split("e")[0];
+    if (!/^\d*\.?\d*$/.test(mant) || !/\d/.test(mant)) return 3;
+    var n;
+    if (mant.indexOf(".") >= 0) n = mant.replace(".", "").replace(/^0+/, "").length;
+    else n = mant.replace(/^0+/, "").replace(/0+$/, "").length;
+    return Math.max(1, Math.min(n || 1, 6));
+  }
+  var SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+  function fmt(x, n) {
+    if (!isFinite(x)) return "—";
+    if (x === 0) return "0";
+    var e = Math.floor(Math.log10(Math.abs(x)));
+    if (e >= 4 || e <= -3) {
+      var parts = x.toExponential(n - 1).split("e");
+      return parts[0] + " × 10" + String(+parts[1]).split("").map(function (c) { return SUP[c]; }).join("");
+    }
+    var d = Math.max(0, n - 1 - e);
+    return x.toFixed(d);
+  }
+  function particleWord(fr) {
+    var els = fr.order;
+    if (els.length === 1 && fr.c[els[0]] === 1) return "atoms";
+    if (/NH4/.test(fi_last)) return "formula units";   // ammonium compounds are ionic
+    if (els.some(function (e) { return METALS.indexOf(e) >= 0; })) return "formula units";
+    return "molecules";
+  }
+  var calcApi = null, fi_last = "";
+  function calc(v) {
+    var box = el("section", "calc"); box.id = "calc";
+    box.appendChild(el("h3", null, "Molar mass calculator"));
+    var inputs = el("div", "inputs");
+    var lf = el("label", null, "Formula"), fi = el("input"); fi.value = v.formula || "H2O"; fi.setAttribute("autocomplete", "off"); fi.setAttribute("spellcheck", "false"); lf.appendChild(fi);
+    var lg = el("label", null, "Mass of sample"), gwrap = el("span"), gi = el("input", "g"); gi.value = v.grams || "10.0"; gi.setAttribute("inputmode", "decimal"); gwrap.appendChild(gi); gwrap.appendChild(el("span", "unit", "g")); lg.appendChild(gwrap);
+    inputs.appendChild(lf); inputs.appendChild(lg); box.appendChild(inputs);
+    var pre = el("div", "presets", "Try:");
+    ["H2O", "CO2", "NaCl", "NaHCO3", "C6H12O6", "C8H10N4O2", "C9H8O4", "NH4NO3", "Ca3(PO4)2", "C6H8O6"].forEach(function (f) {
+      var b = el("button", null, pretty(f)); b.addEventListener("click", function () { fi.value = f; run(); }); pre.appendChild(b);
+    });
+    box.appendChild(pre);
+    var out = el("div"); box.appendChild(out);
+    box.appendChild(el("p", "note", "Atomic masses are rounded to two decimal places (H to three). Answers are rounded to the significant figures of the mass you type."));
+    function run() {
+      var fr;
+      fi_last = fi.value.replace(/\s+/g, "");
+      try { fr = parseFormula(fi.value); } catch (e) { out.innerHTML = '<p class="err">' + esc(e.message) + "</p>"; return; }
+      var total = 0; fr.order.forEach(function (e) { total += MASS[e] * fr.c[e]; });
+      var name = pretty(fi.value);
+      var rows = fr.order.map(function (e) {
+        var sub = MASS[e] * fr.c[e], pct = sub / total * 100;
+        return "<tr><td>" + e + "</td><td>" + fr.c[e] + "</td><td>" + (e === "H" ? MASS[e].toFixed(3) : MASS[e].toFixed(2)) + " g/mol</td><td>" + sub.toFixed(2) + " g/mol</td><td>" + pct.toFixed(2) + ' %<span class="pct" style="width:' + Math.max(2, pct * 0.6).toFixed(0) + 'px"></span></td></tr>';
+      }).join("");
+      var html = '<div class="tablewrap"><table><thead><tr><th>Element</th><th>Atoms</th><th>Molar mass</th><th>Subtotal</th><th>Mass %</th></tr></thead><tbody>' + rows +
+        '<tr class="total"><td colspan="3">Molar mass of ' + name + "</td><td>" + total.toFixed(2) + " g/mol</td><td>100.00 %</td></tr></tbody></table></div>";
+      var g = parseFloat(gi.value);
+      if (isFinite(g) && g > 0) {
+        var n = sigfigs(gi.value), mol = g / total, parts = mol * NA, word = particleWord(fr);
+        html += '<div class="steps"><div>' + esc(gi.value.trim()) + " g " + name + " × (1 mol / " + total.toFixed(2) + " g) = <b>" + fmt(mol, n) + " mol</b> " + name + "</div>" +
+          "<div>" + fmt(mol, n) + " mol × 6.022 × 10²³ " + word + "/mol = <b>" + fmt(parts, n) + " " + word + "</b></div></div>";
+      } else if (gi.value.trim()) {
+        html += '<p class="err">Type the sample mass as a positive number of grams, such as 10.0.</p>';
+      }
+      out.innerHTML = html;
+    }
+    fi.addEventListener("input", run); gi.addEventListener("input", run);
+    run();
+    calcApi = { set: function (f, g) { fi.value = f; if (g) gi.value = g; run(); box.scrollIntoView({ behavior: "smooth", block: "center" }); } };
+    return box;
+  }
+  function roadmap() {
+    return el("div", "roadmap",
+      '<div class="box">Grams<small>what a balance measures</small></div>' +
+      '<div class="link"><span>÷ molar mass →</span><span class="ar">⇄</span><span>← × molar mass</span></div>' +
+      '<div class="box">Moles<small>the middle stop</small></div>' +
+      '<div class="link"><span>× 6.022 × 10²³ →</span><span class="ar">⇄</span><span>← ÷ 6.022 × 10²³</span></div>' +
+      '<div class="box">Particles<small>atoms, molecules, or formula units</small></div>');
+  }
+  function worked(id) {
+    var w = L.worked[id], box = el("div", "worked"); box.appendChild(el("h3", null, w.title));
+    var steps = w.steps.map(function (s, i) { var d = el("div", "step", s); if (i > 0) d.hidden = true; box.appendChild(d); return d; });
+    var nav = el("div", "nav"), next = el("button", "btn", "Next step &rarr;"), all = el("button", "btn ghost", "Show all"), lab = el("span");
+    nav.appendChild(next); nav.appendChild(all); nav.appendChild(lab); box.appendChild(nav);
+    var shown = 1;
+    function sync() { steps.forEach(function (s, i) { s.hidden = i >= shown; }); next.disabled = all.disabled = shown >= steps.length; lab.textContent = "Step " + shown + " of " + steps.length; }
+    next.addEventListener("click", function () { shown++; sync(); });
+    all.addEventListener("click", function () { shown = steps.length; sync(); });
+    sync();
+    return box;
+  }
+
+  // ---------- reading view ----------
+  var toc = $("toc");
+  L.parts.forEach(function (p, i) {
+    var a = el("a", null, (i + 1) + ". " + p.short); a.href = "#" + p.id;
+    a.addEventListener("click", function (e) { e.preventDefault(); goPart(p.id); });
+    toc.appendChild(a);
+  });
+  var slots = [];
+  function renderParts() {
+    var host = $("parts"); host.innerHTML = ""; slots = [];
+    L.parts.forEach(function (p, i) {
+      var sec = el("section", "part"); sec.id = p.id;
+      sec.appendChild(el("h2", null, '<span class="pn">Part ' + (i + 1) + "</span>" + p.title));
+      var prose = el("div", "prose"), exslot = el("div");
+      sec.appendChild(prose); sec.appendChild(exslot);
+      slots.push({ p: p, prose: prose, ex: exslot });
+      var gotos = null;
+      p.visual.forEach(function (v) {
+        if (v.type === "calc") sec.appendChild(calc(v));
+        else if (v.type === "roadmap") sec.appendChild(roadmap());
+        else if (v.type === "worked") sec.appendChild(worked(v.id));
+        else if (v.type === "goto") {
+          if (!gotos) { gotos = el("div", "gotos"); sec.appendChild(gotos); }
+          var b = el("button", "goto", "&#8593; " + v.label);
+          b.addEventListener("click", function () { if (calcApi) calcApi.set(v.formula, v.grams); });
+          gotos.appendChild(b);
+        }
+      });
+      if (p.check) sec.appendChild(checkBlock(p.check));
+      host.appendChild(sec);
+    });
+    fillText();
+  }
+  function fillText() {
+    var interest = L.interests.filter(function (x) { return x.id === prefs.interest; })[0];
+    slots.forEach(function (s) {
+      s.prose.innerHTML = s.p.text[prefs.level] || s.p.text.book;
+      s.ex.innerHTML = "";
+      if (prefs.interest !== "book" && s.p.examples && s.p.examples[prefs.interest]) {
+        var ex = el("div", "example");
+        ex.appendChild(el("div", "tag", "Your example · " + interest.label));
+        ex.appendChild(el("p", null, s.p.examples[prefs.interest]));
+        s.ex.appendChild(ex);
+      }
+    });
+  }
+
+  // ---------- speech (browser voices) ----------
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+  function loadVoices() { if (synth) voices = synth.getVoices().filter(function (v) { return /^en(-|_|$)/i.test(v.lang); }); }
+  if (synth) { loadVoices(); if (typeof synth.onvoiceschanged !== "undefined") synth.onvoiceschanged = loadVoices; }
+  function pickVoice(n) { if (!voices.length) return null; return voices[Math.min(n, voices.length - 1)]; }
+  function speak(text, who, done) {
+    if (!synth) { if (done) done(); return; }
+    var u = new SpeechSynthesisUtterance(text);
+    var v = pickVoice(who === "S" ? 1 : 0); if (v) u.voice = v;
+    u.rate = who === "S" ? 1.04 : 0.97; u.pitch = who === "S" ? 1.15 : 0.92;
+    u.onend = function () { if (done) done(); };
+    synth.speak(u);
+  }
+  if (!synth) { $("ssay").disabled = true; $("lplay").disabled = true; $("lnote").textContent = "This browser has no built-in voice, so read the conversation below."; }
+
+  // ---------- slides ----------
+  var si = 0;
+  function norm(s) { return String(s).toLowerCase().replace(/²/g, "2").replace(/[\s\-–]/g, "").replace(/^the/, ""); }
+  function renderSlide() {
+    var sl = L.slides[si];
+    var body = sl.body.replace(/\{\{([^}]+)\}\}/g, function (m, a) { return '<input class="blank" aria-label="blank" data-ans="' + a.replace(/"/g, "&quot;") + '">'; });
+    $("slide").innerHTML = "<h3>" + sl.title + '</h3><div class="sb">' + body + '</div><div class="count">' + (si + 1) + " / " + L.slides.length + "</div>";
+    $("sprev").disabled = si === 0; $("snext").disabled = si === L.slides.length - 1;
+    $("scheck").disabled = $("sshow").disabled = !$("slide").querySelector(".blank");
+  }
+  $("sprev").addEventListener("click", function () { stopAudio(); if (si > 0) { si--; renderSlide(); } });
+  $("snext").addEventListener("click", function () { stopAudio(); if (si < L.slides.length - 1) { si++; renderSlide(); } });
+  $("scheck").addEventListener("click", function () {
+    Array.prototype.forEach.call($("slide").querySelectorAll(".blank"), function (b) {
+      var ok = b.getAttribute("data-ans").split("|").some(function (a) { return norm(a) === norm(b.value); });
+      b.classList.toggle("good", ok); b.classList.toggle("bad", !ok);
+    });
+  });
+  $("sshow").addEventListener("click", function () {
+    Array.prototype.forEach.call($("slide").querySelectorAll(".blank"), function (b) { b.value = b.getAttribute("data-ans").split("|")[0]; b.classList.add("good"); b.classList.remove("bad"); });
+  });
+  $("ssay").addEventListener("click", function () { stopAudio(); speak(L.slides[si].say, "T"); });
+
+  // ---------- listen ----------
+  var tr = $("transcript"), playing = false;
+  L.dialogue.forEach(function (d, i) {
+    var r = el("div", "line " + d.who); r.setAttribute("data-i", i);
+    r.appendChild(el("div", "who", d.who === "T" ? "Professor" : "Student"));
+    r.appendChild(el("div", "say", d.text));
+    r.addEventListener("click", function () { playFrom(i); });
+    tr.appendChild(r);
+  });
+  function mark(i) {
+    Array.prototype.forEach.call(tr.querySelectorAll(".line"), function (x) { x.classList.toggle("now", Number(x.getAttribute("data-i")) === i); });
+    var cur = tr.querySelector(".line.now"); if (cur) cur.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function playFrom(i) {
+    if (!synth) return;
+    stopAudio(); playing = true;
+    (function go(k) {
+      if (!playing || k >= L.dialogue.length) { playing = false; mark(-1); return; }
+      mark(k); speak(L.dialogue[k].text, L.dialogue[k].who, function () { go(k + 1); });
+    })(i);
+  }
+  stopAudio = function () { playing = false; if (synth) synth.cancel(); mark(-1); };
+  $("lplay").addEventListener("click", function () { playFrom(0); });
+  $("lstop").addEventListener("click", function () { stopAudio(); });
+
+  // ---------- mind map ----------
+  var NS = "http://www.w3.org/2000/svg", gmap = $("mapg"), view = { x: 20, y: 20, k: 1 };
+  var tree = L.mindmap;
+  tree.children.forEach(function (c) { c.open = true; });
+  function textW(s) { return Math.max(76, s.length * 7.9 + 28); }
+  function layout() {
+    var rows = 0, ROW = 42;
+    tree.children.forEach(function (c) {
+      if (c.open) { c.children.forEach(function (l) { l.y = rows * ROW; rows++; }); c.y = (c.children[0].y + c.children[c.children.length - 1].y) / 2; }
+      else { c.y = rows * ROW; rows++; }
+      rows += 0.35;
+    });
+    tree.y = (tree.children[0].y + tree.children[tree.children.length - 1].y) / 2;
+    tree.x = 0; tree.children.forEach(function (c) { c.x = 170; (c.children || []).forEach(function (l) { l.x = 330; }); });
+  }
+  function svgEl(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function node(n, cls, onclick) {
+    var w = textW(n.label), g = svgEl("g", { "class": "node " + cls, transform: "translate(" + n.x + "," + (n.y - 15) + ")", tabindex: "0", role: "button" });
+    g.appendChild(svgEl("rect", { width: w, height: 30, rx: 15 }));
+    var t = svgEl("text", { x: w / 2, y: 19.5, "text-anchor": "middle" }); t.textContent = n.label + (cls === "cat" ? (n.open ? "  −" : "  +") : ""); g.appendChild(t);
+    g.addEventListener("click", function (e) { e.stopPropagation(); onclick(); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onclick(); } });
+    n.w = w; gmap.appendChild(g);
+  }
+  function curve(a, b) { var x1 = a.x + a.w, x2 = b.x, mx = (x1 + x2) / 2; return "M" + x1 + "," + a.y + " C" + mx + "," + a.y + " " + mx + "," + b.y + " " + x2 + "," + b.y; }
+  function drawMap() {
+    layout(); gmap.innerHTML = "";
+    var links = svgEl("g", {}); gmap.appendChild(links);
+    node(tree, "root", function () { goPart(tree.part); });
+    tree.children.forEach(function (c) {
+      node(c, "cat", function () { c.open = !c.open; drawMap(); fitMap(); });
+      links.appendChild(svgEl("path", { "class": "link", d: curve(tree, c) }));
+      if (c.open) c.children.forEach(function (l) {
+        node(l, "leaf", function () { goPart(l.part); });
+        links.appendChild(svgEl("path", { "class": "link", d: curve(c, l) }));
+      });
+    });
+    applyView();
+  }
+  function applyView() { gmap.setAttribute("transform", "translate(" + view.x + "," + view.y + ") scale(" + view.k + ")"); }
+  function fitMap() {
+    var wrap = $("mapwrap"); if (!wrap.clientWidth) return;
+    var bb = gmap.getBBox(); if (!bb.width) return;
+    var k = Math.min((wrap.clientWidth - 40) / bb.width, 1.05);
+    wrap.style.height = Math.max(320, Math.ceil(bb.height * k + 70)) + "px";
+    view.k = k; view.x = (wrap.clientWidth - bb.width * k) / 2 - bb.x * k; view.y = (wrap.clientHeight - bb.height * k) / 2 - bb.y * k + 10;
+    applyView();
+  }
+  $("mzin").addEventListener("click", function () { view.k *= 1.2; applyView(); });
+  $("mzout").addEventListener("click", function () { view.k /= 1.2; applyView(); });
+  $("mfit").addEventListener("click", fitMap);
+  (function () {
+    var wrap = $("mapwrap"), drag = null;
+    wrap.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest(".node, button")) return; drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; wrap.setPointerCapture(e.pointerId); });
+    wrap.addEventListener("pointermove", function (e) { if (!drag) return; view.x = drag.vx + e.clientX - drag.x; view.y = drag.vy + e.clientY - drag.y; applyView(); });
+    wrap.addEventListener("pointerup", function () { drag = null; });
+  })();
+
+  // ---------- quiz ----------
+  var answered = {};
+  function renderQuiz() {
+    var host = $("quiz"); host.innerHTML = ""; answered = {};
+    L.quiz.forEach(function (q, i) {
+      var c = el("div", "qcard"); c.appendChild(el("div", "qq", '<span class="n">' + (i + 1) + ".</span>" + q.q));
+      var fb = el("div", "fb");
+      q.options.forEach(function (o, j) {
+        var b = el("button", "opt", o);
+        b.addEventListener("click", function () {
+          if (answered[i] != null) return;
+          answered[i] = j === q.a;
+          b.classList.add(j === q.a ? "right" : "wrong");
+          if (j !== q.a) c.querySelectorAll(".opt")[q.a].classList.add("right");
+          var part = L.parts.filter(function (p) { return p.id === q.part; })[0], pi = L.parts.indexOf(part) + 1;
+          fb.className = "fb " + (j === q.a ? "ok" : "no");
+          fb.innerHTML = "<b>" + (j === q.a ? "Correct. " : "Not this time. ") + "</b>" + q.why + " ";
+          var rv = el("button", "review", "Review Part " + pi + ": " + part.short);
+          rv.addEventListener("click", function () { goPart(part.id); });
+          fb.appendChild(rv);
+          score();
+        });
+        c.appendChild(b);
+      });
+      c.appendChild(fb); host.appendChild(c);
+    });
+    score();
+  }
+  function score() {
+    var n = Object.keys(answered).length, r = 0; for (var k in answered) if (answered[k]) r++;
+    $("score").textContent = n === 0 ? L.quiz.length + " questions. Your first answer counts, and each one points you back to the part to review."
+      : "Score: " + r + " of " + n + " answered correctly" + (n === L.quiz.length ? " (finished)." : ".");
+  }
+  $("qreset").addEventListener("click", renderQuiz);
+
+
+  // ---------- start ----------
+  syncPrefs(); renderParts(); renderSlide(); drawMap(); renderQuiz();
+})();
+</script>
+</body>
+</html>
