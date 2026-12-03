@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 7 Chemical Quantities: Study It Your Way</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0d6e77">
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -131,6 +135,21 @@ footer.ly-credit a { color: var(--accent); }
   .slide { aspect-ratio: auto; min-height: 300px; }
 }
 /* ---- Chapter 7 additions ---- */
+.offbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.offbtn { font: 500 13px var(--font-ui); color: var(--accent); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; text-decoration: none; }
+.offbtn:hover { border-color: var(--accent); }
+.offnote { font-size: 12.5px; color: var(--muted); }
+.print-only { display: none; }
+@media print {
+  .offbar { display: none !important; }
+  .print-only { display: block !important; break-before: page; }
+  .print-only h2 { font-size: 18px; margin: 0 0 8px; }
+  .print-only ol { padding-left: 22px; }
+  .print-only li { margin-bottom: 10px; font-family: var(--font-read); font-size: 14px; }
+  .print-only .key { break-before: page; }
+  .ly-credit { break-before: avoid; }
+}
+
 .dimwrap { overflow-x: auto; padding: 6px 2px; margin: 2px 0 10px; }
 .dim { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 10px; font-family: var(--font-num); font-size: 15px; color: var(--ink); }
 .dim > span { white-space: nowrap; }
@@ -205,6 +224,12 @@ footer.ly-credit a { color: var(--accent); }
   <header class="ly-top">
     <div class="kicker" id="kicker"></div>
     <h1 id="title"></h1>
+    <div class="offbar" id="offbar">
+      <a class="offbtn" id="dl" href="./index.html" download="CHM 1025 Chapter 7 Chemical Quantities.html">&#8595; Download this chapter</a>
+      <button class="offbtn" id="printbtn" type="button">&#9113; Print or save as PDF</button>
+      <a class="offbtn" id="bookbtn" href="../index.html">All chapters, whole-book download, and install</a>
+      <span class="offnote" id="offnote"></span>
+    </div>
   </header>
 
   <section class="ly-prefs" aria-label="Make it yours">
@@ -266,6 +291,8 @@ footer.ly-credit a { color: var(--accent); }
     <div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
     <div class="bar"><button class="btn ghost" id="qreset">Start over</button></div>
   </section>
+
+  <section class="print-only" id="printquiz" aria-hidden="true"></section>
 
   <footer class="ly-credit">
     <p><b>Text adapted from</b> <i>Chemistry 2e</i> by Paul Flowers, Klaus Theopold, Richard Langley, and William R. Robinson, Section <a href="https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept">3.1</a>, © OpenStax (Rice University), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Access for free at <a href="https://openstax.org/books/chemistry-2e/pages/1-introduction">https://openstax.org/books/chemistry-2e/pages/1-introduction</a>.</p>
@@ -839,6 +866,27 @@ footer.ly-credit a { color: var(--accent); }
   $("qreset").addEventListener("click", renderQuiz);
 
 
+
+  // ---------- offline and print ----------
+  (function () {
+    var pq = $("printquiz"), L4 = "ABCD";
+    pq.innerHTML = "<h2>" + esc(L.chapter) + " quiz</h2><ol>" + L.quiz.map(function (q) {
+      return "<li>" + q.q + "<br>" + q.options.map(function (o, j) { return L4[j] + ". " + o; }).join("<br>") + "</li>";
+    }).join("") + '</ol><div class="key"><h2>Answer key</h2><ol>' + L.quiz.map(function (q) {
+      return "<li><b>" + L4[q.a] + ".</b> " + q.why + "</li>";
+    }).join("") + "</ol></div>";
+    $("printbtn").addEventListener("click", function () { try { window.print(); } catch (e) {} });
+    var local = location.protocol === "file:";
+    if (local) {   // opened from a downloaded file: it already works offline
+      $("dl").style.display = "none";
+      $("offnote").textContent = "You are reading a downloaded copy; it works without internet.";
+    }
+    if (!local && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("../sw.js", { scope: "../" }).then(function () {
+        $("offnote").textContent = "This chapter is saved on this device for offline reading.";
+      }).catch(function () {});
+    }
+  })();
   // ---------- start ----------
   syncPrefs(); renderParts(); renderSlide(); drawMap(); renderQuiz();
 })();

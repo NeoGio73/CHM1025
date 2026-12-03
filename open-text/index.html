@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHM 1025 Open Text</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d6e77">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root { color-scheme: light dark; --bg: #f3f6f7; --panel: #fff; --ink: #17232a; --muted: #55676f; --line: #d3dce0; --accent: #0d6e77; --accent-ink: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0e1518; --panel: #161f24; --ink: #e4ecef; --muted: #9bafb7; --line: #293840; --accent: #5ec6ce; --accent-ink: #062a2e; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; padding: 24px 16px 40px; }
+main { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+h1 { font-size: 30px; line-height: 1.1; margin: 0; }
+.sub { color: var(--muted); margin: 4px 0 0; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.box h2 { font-size: 16px; margin: 0 0 8px; }
+.box p { margin: 6px 0; }
+.btn { display: inline-block; font: 600 15px inherit; font-family: inherit; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 9px; padding: 10px 16px; text-decoration: none; cursor: pointer; margin: 4px 8px 4px 0; }
+.btn.ghost { color: var(--accent); background: transparent; border: 1px solid var(--accent); }
+.note { font-size: 13.5px; color: var(--muted); }
+ul.chs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+li.ch a { display: flex; gap: 12px; align-items: baseline; text-decoration: none; color: var(--ink); }
+li.ch .n { font-weight: 600; color: var(--accent); min-width: 88px; }
+li.ch .t { font-size: 19px; font-weight: 600; }
+li.ch ol { margin: 4px 0 0 100px; padding-left: 18px; color: var(--muted); font-size: 14px; }
+@media (max-width: 560px) { li.ch a { flex-direction: column; gap: 0; } li.ch ol { margin-left: 0; } }
+footer p { font-size: 12.5px; color: var(--muted); margin: 4px 0; }
+footer a, .box a:not(.btn) { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>CHM 1025 Open Text</h1>
+    <p class="sub">Introductory chemistry, adapted from OpenStax <i>Chemistry 2e</i> and arranged in this course's order. More chapters are on the way.</p>
+  </header>
+
+  <section class="box">
+    <h2>Chapters</h2>
+    <ul class="chs"><li class="ch"><a href="ch07-chemical-quantities/index.html"><span class="n">Chapter 7</span><span class="t">Chemical Quantities</span></a><ol><li>Counting by weighing: the mole</li><li>Molar mass: the mass of one mole</li><li>Converting grams, moles, and particles</li><li>Counting what is inside a compound: atoms, ions, and element masses</li></ol></li></ul>
+  </section>
+
+  <section class="box">
+    <h2>Use it without internet</h2>
+    <p><b>Install it like an app.</b> <span id="inst-msg">On a phone or laptop, install the book and it opens offline, like any app. It updates itself the next time you are online.</span></p>
+    <p><button class="btn" id="install" hidden>Install the book</button></p>
+    <p class="note" id="ios" hidden>On an iPhone or iPad: tap the Share button in Safari, then <b>Add to Home Screen</b>.</p>
+    <p class="note" id="other">If no Install button appears: in Chrome or Edge, open the browser menu and choose <b>Install</b> or <b>Add to Home screen</b>. On an iPhone or iPad, tap Share in Safari, then <b>Add to Home Screen</b>.</p>
+    <p class="note" id="sw-status"></p>
+    <p><b>Download the whole book.</b> Unzip it and open <code>index.html</code> in any browser, no internet needed.</p>
+    <p><a class="btn ghost" href="download/CHM1025-open-text.zip" download>&#8595; Download the book (ZIP)</a></p>
+    <p><b>Print it or save it as a PDF.</b> Open a chapter and use its <i>Print or save as PDF</i> button. The printout includes the reading, your chosen examples, and the quiz with an answer key.</p>
+  </section>
+
+  <footer>
+    <p>Text adapted from <i>Chemistry 2e</i> by Paul Flowers, Klaus Theopold, Richard Langley, and William R. Robinson, © OpenStax (Rice University), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Access for free at <a href="https://openstax.org/books/chemistry-2e/pages/1-introduction">https://openstax.org/books/chemistry-2e/pages/1-introduction</a>. Each chapter lists the sections it adapts and the changes made.</p>
+    <p>Adapted by John Picione, Daytona State College, with the help of generative AI, and shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code MIT. Not affiliated with or endorsed by OpenStax.</p>
+  </footer>
+</main>
+<script>
+{
+  let deferred = null;
+  const btn = document.getElementById("install");
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; btn.hidden = false; document.getElementById("other").hidden = true; });
+  btn.addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; btn.hidden = true; });
+  window.addEventListener("appinstalled", () => { document.getElementById("inst-msg").textContent = "Installed. You can open the book from your home screen or apps list."; });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) { document.getElementById("ios").hidden = false; document.getElementById("other").hidden = true; }
+  if (matchMedia("(display-mode: standalone)").matches) document.getElementById("inst-msg").textContent = "You are using the installed book.";
+  const st = document.getElementById("sw-status");
+  if (location.protocol === "file:") st.textContent = "You are reading a downloaded copy; it already works without internet.";
+  else if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => { st.textContent = "Saved on this device: every chapter here now opens without internet."; }).catch(() => {});
+}
+</script>
+</body>
+</html>
