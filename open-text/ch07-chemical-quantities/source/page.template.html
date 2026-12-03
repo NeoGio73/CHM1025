@@ -131,6 +131,30 @@ footer.ly-credit a { color: var(--accent); }
   .slide { aspect-ratio: auto; min-height: 300px; }
 }
 /* ---- Chapter 7 additions ---- */
+.dimwrap { overflow-x: auto; padding: 6px 2px; margin: 2px 0 10px; }
+.dim { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 10px; font-family: var(--font-num); font-size: 15px; color: var(--ink); }
+.dim > span { white-space: nowrap; }
+.dim .frac { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; }
+.dim .frac .top { padding: 0 8px 4px; border-bottom: 2px solid var(--ink); }
+.dim .frac .bot { padding: 4px 8px 0; }
+.dim .dop { color: var(--muted); }
+.dim .dres { font-weight: 600; }
+.dim .x { position: relative; }
+.dim .x::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; border-top: 2px solid #c0453a; transform: rotate(-14deg); }
+.dnote { font-size: 13px; color: var(--muted); font-family: var(--font-ui); margin-top: 4px; }
+.calc .steps { overflow-x: auto; padding: 4px 2px; }
+
+.drill { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: color-mix(in srgb, var(--accent) 4%, var(--panel)); }
+.drill h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--accent); }
+.drill .dq { margin: 0; font-family: var(--font-read); font-size: 16px; }
+.drill .drow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.drill input { font: 500 16px var(--font-num); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; width: 12em; }
+.drill .unit { font-size: 14px; color: var(--muted); margin-right: 6px; }
+.drill .tally { font-size: 13px; color: var(--muted); }
+.drill .dsteps div { font-family: var(--font-num); font-size: 14px; margin-top: 4px; overflow-x: auto; }
+.drill .note { font-size: 12.5px; color: var(--muted); margin: 0; }
+@media print { .drill { display: none !important; } }
+
 .prose .eq, .eq { font-family: var(--font-num); font-size: 14.5px; background: color-mix(in srgb, var(--accent) 7%, var(--panel)); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; max-width: 68ch; overflow-x: auto; }
 .prose ol { margin: 0 0 10px; padding-left: 22px; }
 .prose ol li { font-family: var(--font-read); font-size: 16px; line-height: 1.6; margin-bottom: 4px; }
@@ -244,8 +268,8 @@ footer.ly-credit a { color: var(--accent); }
   </section>
 
   <footer class="ly-credit">
-    <p><b>Text adapted from</b> <i>Chemistry 2e</i> by Paul Flowers, Klaus Theopold, Richard Langley, and William R. Robinson, Sections <a href="https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept">3.1</a> and <a href="https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas">3.2</a>, © OpenStax (Rice University), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Access for free at <a href="https://openstax.org/books/chemistry-2e/pages/1-introduction">https://openstax.org/books/chemistry-2e/pages/1-introduction</a>.</p>
-    <p><b>Changes made:</b> the text was rewritten for an introductory course at two reading levels and arranged in this course's chapter order, with new worked examples, examples matched to student interests, a molar mass calculator, practice questions, slides, an audio conversation, a mind map, and a quiz. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted chapter is shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; its code is MIT-licensed.</p>
+    <p><b>Text adapted from</b> <i>Chemistry 2e</i> by Paul Flowers, Klaus Theopold, Richard Langley, and William R. Robinson, Section <a href="https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept">3.1</a>, © OpenStax (Rice University), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Access for free at <a href="https://openstax.org/books/chemistry-2e/pages/1-introduction">https://openstax.org/books/chemistry-2e/pages/1-introduction</a>.</p>
+    <p><b>Changes made:</b> the text was rewritten for an introductory course at two reading levels and arranged in this course's chapter order, with new worked examples, examples matched to student interests, a molar mass calculator, practice problems that generate new numbers, check-yourself questions, slides, an audio conversation, a mind map, and a quiz. Adapted by John Picione, Daytona State College, with the help of generative AI. This adapted chapter is shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; its code is MIT-licensed.</p>
     <p><b>Values:</b> atomic masses are IUPAC standard atomic weights rounded to two decimal places (hydrogen to three); your periodic table may differ in the last digit. Every number on this page is computed by <a href="https://github.com/NeoGio73/CHM1025/tree/main/open-text/ch07-chemical-quantities/source">source/compute_values.py</a>. Not affiliated with or endorsed by OpenStax.</p>
   </footer>
 </main>
@@ -392,7 +416,7 @@ footer.ly-credit a { color: var(--accent); }
     var lg = el("label", null, "Mass of sample"), gwrap = el("span"), gi = el("input", "g"); gi.value = v.grams || "10.0"; gi.setAttribute("inputmode", "decimal"); gwrap.appendChild(gi); gwrap.appendChild(el("span", "unit", "g")); lg.appendChild(gwrap);
     inputs.appendChild(lf); inputs.appendChild(lg); box.appendChild(inputs);
     var pre = el("div", "presets", "Try:");
-    ["H2O", "CO2", "NaCl", "NaHCO3", "C6H12O6", "C8H10N4O2", "C9H8O4", "NH4NO3", "Ca3(PO4)2", "C6H8O6"].forEach(function (f) {
+    ["H2O", "CO2", "NaCl", "NaHCO3", "CaCO3", "C6H12O6", "C8H10N4O2", "C9H8O4", "NH4NO3", "Ca3(PO4)2"].forEach(function (f) {
       var b = el("button", null, pretty(f)); b.addEventListener("click", function () { fi.value = f; run(); }); pre.appendChild(b);
     });
     box.appendChild(pre);
@@ -405,16 +429,17 @@ footer.ly-credit a { color: var(--accent); }
       var total = 0; fr.order.forEach(function (e) { total += MASS[e] * fr.c[e]; });
       var name = pretty(fi.value);
       var rows = fr.order.map(function (e) {
-        var sub = MASS[e] * fr.c[e], pct = sub / total * 100;
-        return "<tr><td>" + e + "</td><td>" + fr.c[e] + "</td><td>" + (e === "H" ? MASS[e].toFixed(3) : MASS[e].toFixed(2)) + " g/mol</td><td>" + sub.toFixed(2) + " g/mol</td><td>" + pct.toFixed(2) + ' %<span class="pct" style="width:' + Math.max(2, pct * 0.6).toFixed(0) + 'px"></span></td></tr>';
+        var sub = MASS[e] * fr.c[e];
+        return "<tr><td>" + e + "</td><td>" + fr.c[e] + "</td><td>" + (e === "H" ? MASS[e].toFixed(3) : MASS[e].toFixed(2)) + " g/mol</td><td>" + sub.toFixed(2) + " g/mol</td></tr>";
       }).join("");
-      var html = '<div class="tablewrap"><table><thead><tr><th>Element</th><th>Atoms</th><th>Molar mass</th><th>Subtotal</th><th>Mass %</th></tr></thead><tbody>' + rows +
-        '<tr class="total"><td colspan="3">Molar mass of ' + name + "</td><td>" + total.toFixed(2) + " g/mol</td><td>100.00 %</td></tr></tbody></table></div>";
+      var html = '<div class="tablewrap"><table><thead><tr><th>Element</th><th>Atoms</th><th>Molar mass</th><th>Subtotal</th></tr></thead><tbody>' + rows +
+        '<tr class="total"><td colspan="3">Molar mass of ' + name + "</td><td>" + total.toFixed(2) + " g/mol</td></tr></tbody></table></div>";
       var g = parseFloat(gi.value);
       if (isFinite(g) && g > 0) {
         var n = sigfigs(gi.value), mol = g / total, parts = mol * NA, word = particleWord(fr);
-        html += '<div class="steps"><div>' + esc(gi.value.trim()) + " g " + name + " × (1 mol / " + total.toFixed(2) + " g) = <b>" + fmt(mol, n) + " mol</b> " + name + "</div>" +
-          "<div>" + fmt(mol, n) + " mol × 6.022 × 10²³ " + word + "/mol = <b>" + fmt(parts, n) + " " + word + "</b></div></div>";
+        var Pw = word === "atoms" ? name + " atoms" : name + " " + word;
+        html += '<div class="steps">' + D([esc(gi.value.trim()), "g " + name], [[["1", "mol " + name], [total.toFixed(2), "g " + name]], [[AV, Pw], ["1", "mol " + name]]], [fmt(parts, n), Pw]) +
+          '<div class="dnote">Halfway, after the first factor: ' + fmt(mol, n) + " mol " + name + "</div></div>";
       } else if (gi.value.trim()) {
         html += '<p class="err">Type the sample mass as a positive number of grams, such as 10.0.</p>';
       }
@@ -435,7 +460,10 @@ footer.ly-credit a { color: var(--accent); }
   }
   function worked(id) {
     var w = L.worked[id], box = el("div", "worked"); box.appendChild(el("h3", null, w.title));
-    var steps = w.steps.map(function (s, i) { var d = el("div", "step", s); if (i > 0) d.hidden = true; box.appendChild(d); return d; });
+    var steps = w.steps.map(function (s, i) {
+      var html = typeof s === "string" ? s : s.text + '<div class="dimwrap">' + dimHTML(L.calcs[s.calc]) + "</div>";
+      var d = el("div", "step", html); if (i > 0) d.hidden = true; box.appendChild(d); return d;
+    });
     var nav = el("div", "nav"), next = el("button", "btn", "Next step &rarr;"), all = el("button", "btn ghost", "Show all"), lab = el("span");
     nav.appendChild(next); nav.appendChild(all); nav.appendChild(lab); box.appendChild(nav);
     var shown = 1;
@@ -443,6 +471,117 @@ footer.ly-credit a { color: var(--accent); }
     next.addEventListener("click", function () { shown++; sync(); });
     all.addEventListener("click", function () { shown = steps.length; sync(); });
     sync();
+    return box;
+  }
+
+
+  // ---------- practice drill (new numbers every time) ----------
+  var POOL = [
+    ["H2O", "molecules"], ["CO2", "molecules"], ["NH3", "molecules"], ["CH4", "molecules"], ["O2", "molecules"],
+    ["C6H12O6", "molecules"], ["C8H10N4O2", "molecules"], ["C9H8O4", "molecules"], ["H2SO4", "molecules"],
+    ["NaCl", "formula units"], ["CaCO3", "formula units"], ["NaHCO3", "formula units"], ["Mg(OH)2", "formula units"],
+    ["Fe", "atoms"], ["Cu", "atoms"], ["Al", "atoms"]
+  ];
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function rand3(lo, hi) { var x = lo * Math.pow(hi / lo, Math.random()); return x.toPrecision(3); }
+  function randBig() { var m = (1 + Math.random() * 8.99).toFixed(2), e = 21 + Math.floor(Math.random() * 4); return { val: parseFloat(m) * Math.pow(10, e), txt: m + " × 10" + String(e).split("").map(function (c) { return SUP[c]; }).join("") }; }
+  function molarMass(f) { var fr = parseFormula(f), t = 0; fr.order.forEach(function (e) { t += MASS[e] * fr.c[e]; }); return { m: +t.toFixed(2), fr: fr }; }
+  function parseNum(str) {
+    var t = String(str).replace(/\s+/g, "").replace(/×/g, "x").replace(/,/g, "").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, function (c) { return "0123456789-"["⁰¹²³⁴⁵⁶⁷⁸⁹⁻".indexOf(c)]; });
+    var m = t.match(/^([+-]?\d*\.?\d+)(?:(?:x|\*)10\^?([+-]?\d+)|[eE]([+-]?\d+))?$/i);
+    if (!m) return NaN;
+    var exp = m[2] != null ? +m[2] : (m[3] != null ? +m[3] : 0);
+    return parseFloat(m[1]) * Math.pow(10, exp);
+  }
+  // ---------- dimensional analysis, set up in full ----------
+  // c = { start: [value, unit], factors: [[[top value, top unit], [bottom value, bottom unit]], ...], result: [value, unit] }
+  // Units that appear on top and on the bottom are struck through with a line.
+  function dimHTML(c) {
+    var tops = [{ u: c.start[1], k: "s" }], bots = [];
+    c.factors.forEach(function (f, i) { tops.push({ u: f[0][1], k: "t" + i }); bots.push({ u: f[1][1], k: "b" + i }); });
+    var gone = {};
+    bots.forEach(function (b) {
+      for (var j = 0; j < tops.length; j++) if (!gone[tops[j].k] && tops[j].u === b.u) { gone[tops[j].k] = gone[b.k] = true; break; }
+    });
+    function u(text, key) { return gone[key] ? '<span class="x">' + text + "</span>" : "<span>" + text + "</span>"; }
+    var h = '<span class="dim" role="math"><span class="dterm">' + c.start[0] + " " + u(c.start[1], "s") + "</span>";
+    c.factors.forEach(function (f, i) {
+      h += '<span class="dop">×</span><span class="frac"><span class="top">' + f[0][0] + " " + u(f[0][1], "t" + i) + '</span><span class="bot">' + f[1][0] + " " + u(f[1][1], "b" + i) + "</span></span>";
+    });
+    return h + '<span class="dend"><span class="dop">=</span> <span class="dres">' + c.result[0] + " " + c.result[1] + "</span></span></span>";
+  }
+  function D(start, factors, result) { return dimHTML({ start: start, factors: factors, result: result }); }
+  var AV = "6.022 × 10²³";
+  function makeProblem(kind) {
+    var row = pick(POOL), f, word, F, mm, M, Ms;
+    if (kind === "elmol" || kind === "gel") row = pick(POOL.filter(function (r) { return parseFormula(r[0]).order.length > 1; }));
+    f = row[0]; word = row[1]; F = pretty(f); mm = molarMass(f); M = mm.m; Ms = M.toFixed(2);
+    var P = word === "atoms" ? F + " atoms" : F + " " + word;   // e.g. "H2O molecules", "NaCl formula units", "Fe atoms"
+    var n, g, N, el, k, ans, unit, q, steps, flips = [];
+    if (kind === "molpart") {
+      n = rand3(0.1, 5); ans = n * NA; unit = word; q = "How many " + word + " are in " + n + " mol of " + F + "?";
+      steps = [D([n, "mol " + F], [[[AV, P], ["1", "mol " + F]]], [fmt(ans, 3), P])]; flips = [n / NA];
+    } else if (kind === "partmol") {
+      N = randBig(); ans = N.val / NA; unit = "mol"; q = "How many moles of " + F + " are in " + N.txt + " " + word + "?";
+      steps = [D([N.txt, P], [[["1", "mol " + F], [AV, P]]], [fmt(ans, 3), "mol " + F])]; flips = [N.val * NA];
+    } else if (kind === "elmol") {
+      el = pick(mm.fr.order); k = mm.fr.c[el]; n = rand3(0.1, 5); ans = n * k * NA; unit = el + " atoms";
+      q = "How many " + el + " atoms are in " + n + " mol of " + F + "?";
+      steps = [D([n, "mol " + F], [[[k, "mol " + el], ["1", "mol " + F]], [[AV, el + " atoms"], ["1", "mol " + el]]], [fmt(ans, 3), el + " atoms"])];
+      flips = [n * NA];
+    } else if (kind === "mm") {
+      ans = M; unit = "g/mol"; q = "What is the molar mass of " + F + "?";
+      steps = mm.fr.order.map(function (e) { return e + ": " + mm.fr.c[e] + " × " + (e === "H" ? MASS[e].toFixed(3) : MASS[e].toFixed(2)) + " g/mol = " + (mm.fr.c[e] * MASS[e]).toFixed(2) + " g/mol"; });
+      steps.push("Add them: <b>" + Ms + " g/mol</b>");
+    } else if (kind === "gmol") {
+      g = rand3(1, 250); ans = g / M; unit = "mol"; q = "How many moles are in " + g + " g of " + F + "? (molar mass " + Ms + " g/mol)";
+      steps = [D([g, "g " + F], [[["1", "mol " + F], [Ms, "g " + F]]], [fmt(ans, 3), "mol " + F])]; flips = [g * M, M / g];
+    } else if (kind === "molg") {
+      n = rand3(0.05, 5); ans = n * M; unit = "g"; q = "What is the mass of " + n + " mol of " + F + "? (molar mass " + Ms + " g/mol)";
+      steps = [D([n, "mol " + F], [[[Ms, "g " + F], ["1", "mol " + F]]], [fmt(ans, 3), "g " + F])]; flips = [n / M, M / n];
+    } else if (kind === "gpart") {
+      g = rand3(1, 250); ans = g / M * NA; unit = word; q = "How many " + word + " are in " + g + " g of " + F + "? (molar mass " + Ms + " g/mol)";
+      steps = [D([g, "g " + F], [[["1", "mol " + F], [Ms, "g " + F]], [[AV, P], ["1", "mol " + F]]], [fmt(ans, 3), P])];
+      flips = [g * M * NA, g * NA];
+    } else if (kind === "partg") {
+      N = randBig(); ans = N.val / NA * M; unit = "g"; q = "What is the mass of " + N.txt + " " + word + " of " + F + "? (molar mass " + Ms + " g/mol)";
+      steps = [D([N.txt, P], [[["1", "mol " + F], [AV, P]], [[Ms, "g " + F], ["1", "mol " + F]]], [fmt(ans, 3), "g " + F])];
+      flips = [N.val / NA / M, N.val * NA * M];
+    } else { // gel: grams of a compound to atoms of one element
+      el = pick(mm.fr.order); k = mm.fr.c[el]; g = rand3(1, 250); ans = g / M * k * NA; unit = el + " atoms";
+      q = "How many " + el + " atoms are in " + g + " g of " + F + "? (molar mass " + Ms + " g/mol)";
+      steps = [D([g, "g " + F], [[["1", "mol " + F], [Ms, "g " + F]], [[k, "mol " + el], ["1", "mol " + F]], [[AV, el + " atoms"], ["1", "mol " + el]]], [fmt(ans, 3), el + " atoms"])];
+      flips = [g / M * NA];
+    }
+    return { q: q, ans: ans, unit: unit, steps: steps, flips: flips, kind: kind, k: k };
+  }
+  function drill(v) {
+    var box = el("section", "drill"); box.appendChild(el("h3", null, v.title || "Practice"));
+    var qd = el("p", "dq"), row = el("div", "drow"), inp = el("input"), un = el("span", "unit"), chk = el("button", "btn", "Check"),
+        stp = el("button", "btn ghost", "Show steps"), nxt = el("button", "btn ghost", "New problem"), fb = el("div", "fb"), sd = el("div", "dsteps"), tally = el("span", "tally");
+    inp.setAttribute("inputmode", "text"); inp.setAttribute("autocomplete", "off"); inp.setAttribute("aria-label", "Your answer");
+    row.appendChild(inp); row.appendChild(un); row.appendChild(chk); row.appendChild(stp); row.appendChild(nxt); row.appendChild(tally);
+    box.appendChild(qd); box.appendChild(row); box.appendChild(fb); box.appendChild(sd);
+    box.appendChild(el("p", "note", "Type numbers like 0.428, 3.01e23, or 3.01 × 10^23. Answers within 1 % count, so rounding along the way is fine."));
+    var cur, right = 0, tries = 0, done = false;
+    function next() { cur = makeProblem(pick(v.kinds)); qd.innerHTML = cur.q; un.textContent = cur.unit; inp.value = ""; fb.innerHTML = ""; sd.innerHTML = ""; done = false; }
+    function show() { sd.innerHTML = cur.steps.map(function (x) { return "<div>" + x + "</div>"; }).join(""); }
+    chk.addEventListener("click", function () {
+      var x = parseNum(inp.value);
+      if (!isFinite(x)) { fb.className = "fb no"; fb.innerHTML = "<b>Type a number.</b> For big or small numbers, use 3.01e23 or 3.01 × 10^23."; return; }
+      var ok = Math.abs(x - cur.ans) <= 0.01 * Math.abs(cur.ans);
+      if (!done) { tries++; if (ok) right++; done = true; }
+      tally.textContent = right + " right of " + tries;
+      if (ok) { fb.className = "fb ok"; fb.innerHTML = "<b>Correct.</b> To three significant figures: " + fmt(cur.ans, 3) + " " + cur.unit + "."; show(); return; }
+      var why = "Check the setup: write the units on every number and make sure they cancel.";
+      if (cur.flips.some(function (y) { return Math.abs(x - y) <= 0.01 * Math.abs(y); })) why = "It looks like a conversion factor is upside down (or a step is missing). Set it up so the unit you start with cancels.";
+      else if ((cur.kind === "elmol" || cur.kind === "gel") && Math.abs(x - cur.ans / cur.k) <= 0.01 * Math.abs(cur.ans / cur.k)) why = "That counts the formula units or molecules, not the atoms. Multiply by the subscript to count the atoms of that element.";
+      else if (Math.abs(x * 1000 - cur.ans) <= 0.01 * cur.ans || Math.abs(x / 1000 - cur.ans) <= 0.01 * cur.ans) why = "Off by a factor of 1000: check your grams versus milligrams.";
+      fb.className = "fb no"; fb.innerHTML = "<b>Not yet.</b> " + why;
+    });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") chk.click(); });
+    stp.addEventListener("click", show); nxt.addEventListener("click", next);
+    next();
     return box;
   }
 
@@ -467,6 +606,7 @@ footer.ly-credit a { color: var(--accent); }
         if (v.type === "calc") sec.appendChild(calc(v));
         else if (v.type === "roadmap") sec.appendChild(roadmap());
         else if (v.type === "worked") sec.appendChild(worked(v.id));
+        else if (v.type === "drill") sec.appendChild(drill(v));
         else if (v.type === "goto") {
           if (!gotos) { gotos = el("div", "gotos"); sec.appendChild(gotos); }
           var b = el("button", "goto", "&#8593; " + v.label);
@@ -483,6 +623,7 @@ footer.ly-credit a { color: var(--accent); }
     var interest = L.interests.filter(function (x) { return x.id === prefs.interest; })[0];
     slots.forEach(function (s) {
       s.prose.innerHTML = s.p.text[prefs.level] || s.p.text.book;
+      Array.prototype.forEach.call(s.prose.querySelectorAll(".dimslot"), function (d) { d.className = "dimwrap"; d.innerHTML = dimHTML(L.calcs[d.getAttribute("data-calc")]); });
       s.ex.innerHTML = "";
       if (prefs.interest !== "book" && s.p.examples && s.p.examples[prefs.interest]) {
         var ex = el("div", "example");

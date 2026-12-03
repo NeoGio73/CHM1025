@@ -1,257 +1,845 @@
 {
-"title": "Chemical Quantities",
-"chapter": "Chapter 7",
-"course": "CHM 1025 Introduction to Chemistry",
-"sources": [
-  {"label": "3.1 Formula Mass and the Mole Concept", "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"},
-  {"label": "3.2 Determining Empirical and Molecular Formulas", "url": "https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas"}
-],
-
-"interests": [
-  {"id": "book", "label": "Textbook examples"},
-  {"id": "sports", "label": "Sports"},
-  {"id": "music", "label": "Music"},
-  {"id": "food", "label": "Food"},
-  {"id": "gaming", "label": "Gaming"},
-  {"id": "health", "label": "Health & medicine"},
-  {"id": "racing", "label": "Cars & racing"}
-],
-
-"parts": [
-{
-  "id": "p1",
-  "short": "The mole",
-  "title": "Counting by weighing: the mole",
-  "text": {
-    "book": "<p>Atoms and molecules are far too small to count one at a time, so chemists count them in groups, the way a baker counts eggs by the dozen. Chemistry's counting unit is the <b>mole</b> (symbol <b>mol</b>). One mole of anything contains <b>6.022 × 10²³</b> particles, a number called <b>Avogadro's number</b>. The particles can be atoms (in an element such as iron), molecules (in a compound such as water), or formula units (in an ionic compound such as sodium chloride).</p><p>Avogadro's number works as a conversion factor between moles and particles:</p><p class=\"eq\">6.022 × 10²³ particles / 1 mol &nbsp;or&nbsp; 1 mol / 6.022 × 10²³ particles</p><p>For example, 0.500 mol of water contains 0.500 mol × 6.022 × 10²³ molecules/mol = <b>3.01 × 10²³ molecules</b>. Going the other way, 1.20 × 10²⁴ iron atoms is 1.20 × 10²⁴ atoms × 1 mol / 6.022 × 10²³ atoms = <b>1.99 mol Fe</b>.</p><p>The subscripts in a formula also count in moles. Each H₂O molecule has 2 H atoms and 1 O atom, so 1 mol of H₂O contains 2 mol of H atoms and 1 mol of O atoms. That makes 0.500 mol of water hold 1.00 mol of H atoms, which is 6.02 × 10²³ H atoms.</p>",
-    "plain": "<p>Atoms are so tiny that a single drop of water holds more molecules than there are people on Earth. Nobody can count that high one at a time, so chemists count in big groups, like eggs by the dozen.</p><p>Chemistry's group is called a <b>mole</b> (written <b>mol</b>). One mole is <b>6.022 × 10²³</b> things. That number is called <b>Avogadro's number</b>. A dozen eggs is always 12 eggs; a mole of water is always 6.022 × 10²³ water molecules.</p><p>To change moles into a number of particles, multiply by 6.022 × 10²³:</p><p class=\"eq\">0.500 mol × 6.022 × 10²³ molecules/mol = 3.01 × 10²³ molecules</p><p>To change particles into moles, divide by 6.022 × 10²³. So 1.20 × 10²⁴ iron atoms is 1.99 mol of iron.</p><p>One more idea: the little numbers in a formula count in moles too. H₂O has 2 H and 1 O, so 1 mol of water holds 2 mol of H atoms and 1 mol of O atoms.</p>"
+ "title": "Chemical Quantities",
+ "chapter": "Chapter 7",
+ "course": "CHM 1025 Introduction to Chemistry",
+ "sources": [
+  {
+   "label": "3.1 Formula Mass and the Mole Concept",
+   "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
+  }
+ ],
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
   },
-  "examples": {
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "The mole",
+   "title": "Counting by weighing: the mole",
+   "text": {
+    "book": "<p>Atoms and molecules are far too small to count one at a time, so chemists count them in groups, the way a baker counts eggs by the dozen. Chemistry's counting unit is the <b>mole</b> (symbol <b>mol</b>). One mole of anything contains <b>6.022 × 10²³</b> particles, a number called <b>Avogadro's number</b>. The particles can be atoms (in an element such as iron), molecules (in a compound such as water), or formula units (in an ionic compound such as sodium chloride).</p><p>Avogadro's number works as a conversion factor between moles and particles:</p><p class=\"eq\">6.022 × 10²³ particles / 1 mol &nbsp;or&nbsp; 1 mol / 6.022 × 10²³ particles</p><p>For example, the number of molecules in 0.500 mol of water:</p><div class=\"dimslot\" data-calc=\"water\"></div><p>Going the other way, the number of moles in 1.20 × 10²⁴ iron atoms:</p><div class=\"dimslot\" data-calc=\"fe\"></div><p>The subscripts in a formula also count in moles. Each H₂O molecule has 2 H atoms and 1 O atom, so 1 mol of H₂O contains 2 mol of H atoms and 1 mol of O atoms. That makes 0.500 mol of water hold 1.00 mol of H atoms, which is 6.02 × 10²³ H atoms.</p>",
+    "plain": "<p>Atoms are so tiny that a single drop of water holds more molecules than there are people on Earth. Nobody can count that high one at a time, so chemists count in big groups, like eggs by the dozen.</p><p>Chemistry's group is called a <b>mole</b> (written <b>mol</b>). One mole is <b>6.022 × 10²³</b> things. That number is called <b>Avogadro's number</b>. A dozen eggs is always 12 eggs; a mole of water is always 6.022 × 10²³ water molecules.</p><p>To change moles into a number of particles, multiply by 6.022 × 10²³:</p><div class=\"dimslot\" data-calc=\"water\"></div><p>To change particles into moles, divide by 6.022 × 10²³. Notice how the unit you start with is crossed out each time:</p><div class=\"dimslot\" data-calc=\"fe\"></div><p>One more idea: the little numbers in a formula count in moles too. H₂O has 2 H and 1 O, so 1 mol of water holds 2 mol of H atoms and 1 mol of O atoms.</p>"
+   },
+   "examples": {
     "sports": "A stadium manager might talk about sections instead of single seats. If every section held exactly 600 seats, 20 sections would mean 12,000 seats. The mole is chemistry's section, except one \"section\" holds 6.022 × 10²³ particles.",
     "music": "Record sales are counted in big units: a platinum record in the US means 1,000,000 copies sold. The mole is the same kind of counting unit for particles, just far bigger: 1 mol means 6.022 × 10²³ of them.",
     "food": "Eggs come by the dozen, so a recipe that calls for 2 dozen eggs means 24 eggs. A mole works the same way: 2 mol of water means 2 × 6.022 × 10²³ = 1.204 × 10²⁴ water molecules.",
     "gaming": "Games shorten huge numbers with suffixes: 3.5M gold means 3,500,000 gold. The mole is chemistry's suffix for particles, and a much bigger one: 1 mol means 6.022 × 10²³.",
     "health": "Outside the US, many lab results, such as blood glucose, are reported in millimoles per liter (mmol/L). That unit counts glucose molecules in moles instead of weighing them in milligrams.",
     "racing": "Pit crews count tires in sets of four, so 3 sets means 12 tires. A mole is a set too, just a much bigger one: 6.022 × 10²³ particles."
-  },
-  "visual": [],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "worked",
+     "id": "atoms"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "molpart",
+      "partmol",
+      "elmol"
+     ],
+     "title": "Practice: moles and particles"
+    }
+   ],
+   "check": {
     "q": "How many hydrogen atoms are in 1.000 mol of water, H₂O?",
     "options": [
-      {"t": "6.022 × 10²³ H atoms", "ok": false, "fb": "That is the number of water molecules. Each molecule has 2 H atoms, so there are twice as many H atoms."},
-      {"t": "1.204 × 10²⁴ H atoms", "ok": true, "fb": "Right. 1 mol of H₂O holds 2 mol of H atoms: 2 × 6.022 × 10²³ = 1.204 × 10²⁴ H atoms."},
-      {"t": "3.011 × 10²³ H atoms", "ok": false, "fb": "This divides by 2 instead of multiplying. Each H₂O has 2 H atoms, so the H atoms outnumber the molecules."}
+     {
+      "t": "6.022 × 10²³ H atoms",
+      "ok": false,
+      "fb": "That is the number of water molecules. Each molecule has 2 H atoms, so there are twice as many H atoms."
+     },
+     {
+      "t": "1.204 × 10²⁴ H atoms",
+      "ok": true,
+      "fb": "Right. 1 mol of H₂O holds 2 mol of H atoms: 2 × 6.022 × 10²³ = 1.204 × 10²⁴ H atoms."
+     },
+     {
+      "t": "3.011 × 10²³ H atoms",
+      "ok": false,
+      "fb": "This divides by 2 instead of multiplying. Each H₂O has 2 H atoms, so the H atoms outnumber the molecules."
+     }
     ]
-  }
-},
-{
-  "id": "p2",
-  "short": "Molar mass",
-  "title": "Molar mass: the mass of one mole",
-  "text": {
-    "book": "<p>The mass of one mole of a substance is its <b>molar mass</b>, in grams per mole (g/mol). For an element, the molar mass is the atomic mass on the periodic table, read in grams: 1 mol of carbon atoms has a mass of 12.01 g, so carbon's molar mass is 12.01 g/mol.</p><p>For a compound, add up the molar masses of all the atoms in its formula, using the subscripts as counts:</p><p class=\"eq\">H₂O: 2 × 1.008 g/mol + 1 × 16.00 g/mol = 18.02 g/mol</p><p>A subscript outside parentheses multiplies everything inside them. Calcium phosphate, Ca₃(PO₄)₂, has 3 Ca, 2 P, and 8 O, so its molar mass is 310.18 g/mol.</p><p>One mole of every substance holds the same number of particles, but not the same mass. One mole of water is 18.02 g; one mole of glucose, C₆H₁₂O₆, is 180.16 g, because each glucose molecule is heavier. Try any formula in the calculator below.</p>",
-    "plain": "<p>Every element on the periodic table has an atomic mass, like 12.01 for carbon. Here is the useful part: that same number, in grams, is the mass of <b>one mole</b> of the element. So 1 mol of carbon has a mass of 12.01 g. We call this the <b>molar mass</b>, and its unit is grams per mole (<b>g/mol</b>).</p><p>For a compound, add up the masses of all its atoms. The little numbers (subscripts) tell you how many of each:</p><p class=\"eq\">H₂O = 2 H + 1 O = 2 × 1.008 g/mol + 16.00 g/mol = 18.02 g/mol</p><p>Watch for parentheses: in Ca₃(PO₄)₂, the 2 outside doubles everything inside, so there are 2 P atoms and 8 O atoms.</p><p>A mole of anything has the same <i>number</i> of particles, but bigger molecules make a heavier mole. A mole of water is 18.02 g; a mole of sugar (glucose) is 180.16 g. Type any formula into the calculator below to see how it adds up.</p>"
+   }
   },
-  "examples": {
+  {
+   "id": "p2",
+   "short": "Molar mass",
+   "title": "Molar mass: the mass of one mole",
+   "text": {
+    "book": "<p>The mass of one mole of a substance is its <b>molar mass</b>, in grams per mole (g/mol). For an element, the molar mass is the atomic mass on the periodic table, read in grams: 1 mol of carbon atoms has a mass of 12.01 g, so carbon's molar mass is 12.01 g/mol.</p><p>For a compound, add up the molar masses of all the atoms in its formula, using the subscripts as counts:</p><p class=\"eq\">H₂O: 2 × 1.008 g/mol + 1 × 16.00 g/mol = 18.02 g/mol</p><p>A subscript outside parentheses multiplies everything inside them. Calcium phosphate, Ca₃(PO₄)₂, has 3 Ca, 2 P, and 8 O, so its molar mass is 310.18 g/mol.</p><p>One mole of every substance holds the same number of particles, but not the same mass. One mole of water is 18.02 g; one mole of glucose, C₆H₁₂O₆, is 180.16 g, because each glucose molecule is heavier. Try any formula in the calculator below, then practice with the problems under it.</p>",
+    "plain": "<p>Every element on the periodic table has an atomic mass, like 12.01 for carbon. Here is the useful part: that same number, in grams, is the mass of <b>one mole</b> of the element. So 1 mol of carbon has a mass of 12.01 g. We call this the <b>molar mass</b>, and its unit is grams per mole (<b>g/mol</b>).</p><p>For a compound, add up the masses of all its atoms. The little numbers (subscripts) tell you how many of each:</p><p class=\"eq\">H₂O = 2 H + 1 O = 2 × 1.008 g/mol + 16.00 g/mol = 18.02 g/mol</p><p>Watch for parentheses: in Ca₃(PO₄)₂, the 2 outside doubles everything inside, so there are 2 P atoms and 8 O atoms.</p><p>A mole of anything has the same <i>number</i> of particles, but bigger molecules make a heavier mole. A mole of water is 18.02 g; a mole of sugar (glucose) is 180.16 g. Type any formula into the calculator below to see how it adds up.</p>"
+   },
+   "examples": {
     "sports": "A dozen golf balls and a dozen bowling balls are the same count, but one dozen is much heavier. A mole of water (18.02 g) and a mole of glucose (180.16 g) are also the same count, 6.022 × 10²³ molecules each; glucose molecules are just heavier.",
     "music": "A box of 100 guitar picks weighs far less than a box of 100 drumsticks: same count, different mass per item. Molar mass is the mass of one \"box\" of 6.022 × 10²³ particles: 18.02 g/mol for water, 44.01 g/mol for carbon dioxide.",
     "food": "Baking soda is NaHCO₃. Its molar mass adds up like an ingredient list: 22.99 g/mol (Na) + 1.008 g/mol (H) + 12.01 g/mol (C) + 3 × 16.00 g/mol (O) = 84.01 g/mol.",
     "gaming": "In a game with an inventory weight limit, your total load is the sum of every item's weight. Molar mass is the same kind of sum: caffeine, C₈H₁₀N₄O₂, adds up to 194.20 g/mol.",
     "health": "Caffeine, C₈H₁₀N₄O₂, has a molar mass of 194.20 g/mol. Pharmacists use molar masses to connect the milligrams printed on a label with the number of molecules that actually act in the body.",
     "racing": "A race team knows the weight of every part, and the car's weight is the sum of them. A molecule's molar mass is the same kind of sum: carbon dioxide from burned fuel, CO₂, is 12.01 g/mol + 2 × 16.00 g/mol = 44.01 g/mol."
-  },
-  "visual": [{"type": "calc", "formula": "H2O", "grams": "10.0"}],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "calc",
+     "formula": "H2O",
+     "grams": "10.0"
+    },
+    {
+     "type": "worked",
+     "id": "phosphate"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "mm"
+     ],
+     "title": "Practice: molar mass"
+    }
+   ],
+   "check": {
     "q": "What is the molar mass of carbon dioxide, CO₂?",
     "options": [
-      {"t": "28.01 g/mol", "ok": false, "fb": "This counts only one O. The subscript 2 means two O atoms: 12.01 g/mol + 2 × 16.00 g/mol."},
-      {"t": "44.01 g/mol", "ok": true, "fb": "Right. 12.01 g/mol + 2 × 16.00 g/mol = 44.01 g/mol."},
-      {"t": "56.02 g/mol", "ok": false, "fb": "This doubles the carbon too. The 2 belongs only to O, so there is one C and two O."}
+     {
+      "t": "28.01 g/mol",
+      "ok": false,
+      "fb": "This counts only one O. The subscript 2 means two O atoms: 12.01 g/mol + 2 × 16.00 g/mol."
+     },
+     {
+      "t": "44.01 g/mol",
+      "ok": true,
+      "fb": "Right. 12.01 g/mol + 2 × 16.00 g/mol = 44.01 g/mol."
+     },
+     {
+      "t": "56.02 g/mol",
+      "ok": false,
+      "fb": "This doubles the carbon too. The 2 belongs only to O, so there is one C and two O."
+     }
     ]
-  }
-},
-{
-  "id": "p3",
-  "short": "Grams, moles, particles",
-  "title": "Converting grams, moles, and particles",
-  "text": {
-    "book": "<p>Molar mass and Avogadro's number are the two conversion factors that connect everything in this chapter. Molar mass links <b>grams</b> and <b>moles</b>; Avogadro's number links <b>moles</b> and <b>particles</b>. There is no direct step from grams to particles: you always pass through moles.</p><p>Set up each step so the units cancel:</p><p class=\"eq\">25.0 g NaCl × (1 mol NaCl / 58.44 g NaCl) = 0.428 mol NaCl</p><p class=\"eq\">0.250 mol CO₂ × (44.01 g CO₂ / 1 mol CO₂) = 11.0 g CO₂</p><p>A two-step example: a 325 mg aspirin tablet (C₉H₈O₄, 180.15 g/mol) contains 0.325 g × (1 mol / 180.15 g) = 1.80 × 10⁻³ mol of aspirin, which is 1.80 × 10⁻³ mol × 6.022 × 10²³ molecules/mol = <b>1.09 × 10²¹ molecules</b>.</p><p>Report each answer with the same number of significant figures as the measured value you started with.</p>",
-    "plain": "<p>Everything in this chapter comes down to one road map: <b>grams ⇄ moles ⇄ particles</b>.</p><ul><li>To go between grams and moles, use the <b>molar mass</b> (g/mol).</li><li>To go between moles and particles, use <b>Avogadro's number</b> (6.022 × 10²³ per mol).</li></ul><p>There is no shortcut from grams straight to particles. You always stop at moles in the middle.</p><p>Write each step so the units cancel, like this:</p><p class=\"eq\">25.0 g NaCl × (1 mol / 58.44 g) = 0.428 mol NaCl</p><p>If the units you want are left over at the end, the setup is right. If you get something like g²/mol, you flipped a factor.</p><p>Example: a 325 mg aspirin tablet. First change mg to g (0.325 g). Then grams to moles: 0.325 g ÷ 180.15 g/mol = 1.80 × 10⁻³ mol. Then moles to molecules: × 6.022 × 10²³ = 1.09 × 10²¹ molecules.</p>"
+   }
   },
-  "examples": {
+  {
+   "id": "p3",
+   "short": "Grams, moles, particles",
+   "title": "Converting grams, moles, and particles",
+   "text": {
+    "book": "<p>Molar mass and Avogadro's number are the two conversion factors that connect everything in this chapter. Molar mass links <b>grams</b> and <b>moles</b>; Avogadro's number links <b>moles</b> and <b>particles</b>. There is no direct step from grams to particles: you always pass through moles.</p><p>Set up each step so the units cancel:</p><div class=\"dimslot\" data-calc=\"nacl\"></div><div class=\"dimslot\" data-calc=\"co2\"></div><p>Several factors can be chained in one setup. A 325 mg aspirin tablet (C₉H₈O₄, 180.15 g/mol), converted to molecules:</p><div class=\"dimslot\" data-calc=\"aspirin\"></div><p>Report each answer with the same number of significant figures as the measured value you started with.</p>",
+    "plain": "<p>Everything in this chapter comes down to one road map: <b>grams ⇄ moles ⇄ particles</b>.</p><ul><li>To go between grams and moles, use the <b>molar mass</b> (g/mol).</li><li>To go between moles and particles, use <b>Avogadro's number</b> (6.022 × 10²³ per mol).</li></ul><p>There is no shortcut from grams straight to particles. You always stop at moles in the middle.</p><p>Write each step so the units cancel, like this:</p><div class=\"dimslot\" data-calc=\"nacl\"></div><p>If the units you want are left over at the end, the setup is right. If you get something like g²/mol, you flipped a factor.</p><p>Example: a 325 mg aspirin tablet. Change mg to g, then grams to moles, then moles to molecules, all in one setup:</p><div class=\"dimslot\" data-calc=\"aspirin\"></div>"
+   },
+   "examples": {
     "sports": "A marathon is 26.2 miles. With 1.609 km in each mile, that is 26.2 mi × (1.609 km / 1 mi) = 42.2 km. The miles cancel, just as grams cancel when you multiply by (1 mol / molar mass).",
     "music": "A song at 120 beats per minute that lasts 3.00 minutes has 120 beats/min × 3.00 min = 360 beats. The minutes cancel, leaving beats, the same way moles cancel when you multiply by Avogadro's number to get molecules.",
     "food": "If one cup of flour weighs 125 g, then 375 g of flour is 375 g × (1 cup / 125 g) = 3.00 cups. Molar mass does the same job for chemicals: it converts grams into moles.",
     "gaming": "If a shop trades 1 gem for 250 coins, then 1,000 coins buys 1,000 coins × (1 gem / 250 coins) = 4 gems. Molar mass is the exchange rate between grams and moles.",
     "health": "A 325 mg aspirin tablet holds 1.80 × 10⁻³ mol of aspirin, or 1.09 × 10²¹ molecules. Doses are labeled in milligrams, but the body responds to the number of molecules, which is why chemists convert through moles.",
     "racing": "If a car gets 5.0 miles per gallon, a 500-mile race needs 500 mi × (1 gal / 5.0 mi) = 1.0 × 10² gal of fuel. The miles cancel, the same way grams cancel when you divide by molar mass."
-  },
-  "visual": [{"type": "roadmap"}, {"type": "goto", "label": "Try 0.325 g of aspirin in the calculator", "formula": "C9H8O4", "grams": "0.325"}],
-  "check": {
+   },
+   "visual": [
+    {
+     "type": "roadmap"
+    },
+    {
+     "type": "worked",
+     "id": "aspirin"
+    },
+    {
+     "type": "goto",
+     "label": "Try 0.325 g of aspirin in the calculator",
+     "formula": "C9H8O4",
+     "grams": "0.325"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "gmol",
+      "molg",
+      "gpart",
+      "partg",
+      "gel"
+     ],
+     "title": "Practice: grams, moles, and particles"
+    }
+   ],
+   "check": {
     "q": "How many moles are in 25.0 g of NaCl (58.44 g/mol)?",
     "options": [
-      {"t": "0.428 mol", "ok": true, "fb": "Right. 25.0 g × (1 mol / 58.44 g) = 0.428 mol. The grams cancel."},
-      {"t": "1.46 × 10³ mol", "ok": false, "fb": "This multiplies by the molar mass, which leaves g²/mol. To go from grams to moles, divide by the molar mass."},
-      {"t": "2.34 mol", "ok": false, "fb": "This divides the molar mass by the mass, which is upside down. Put grams on the bottom of the conversion factor so they cancel."}
+     {
+      "t": "0.428 mol",
+      "ok": true,
+      "fb": "Right. 25.0 g × (1 mol / 58.44 g) = 0.428 mol. The grams cancel."
+     },
+     {
+      "t": "1.46 × 10³ mol",
+      "ok": false,
+      "fb": "This multiplies by the molar mass, which leaves g²/mol. To go from grams to moles, divide by the molar mass."
+     },
+     {
+      "t": "2.34 mol",
+      "ok": false,
+      "fb": "This divides the molar mass by the mass, which is upside down. Put grams on the bottom of the conversion factor so they cancel."
+     }
     ]
+   }
   }
-},
-{
-  "id": "p4",
-  "short": "Percent composition",
-  "title": "Percent composition by mass",
-  "text": {
-    "book": "<p>The <b>percent composition</b> of a compound gives each element's share of the total mass:</p><p class=\"eq\">mass % of element = (mass of element / mass of compound) × 100 %</p><p>From measured masses: if a 3.00 g sample contains 2.40 g of carbon, it is 2.40 g / 3.00 g × 100 % = <b>80.0 % carbon</b>.</p><p>From a formula: use one mole of the compound. In one mole of water (18.02 g) there are 2 × 1.008 g = 2.016 g of hydrogen and 16.00 g of oxygen, so water is <b>11.19 % H</b> and <b>88.81 % O</b> by mass. Notice that water has twice as many H atoms as O atoms, yet it is mostly oxygen by mass, because each O atom is about 16 times heavier than an H atom.</p><p>Percent composition is useful wherever one element matters, such as nitrogen in fertilizer. Ammonium nitrate, NH₄NO₃, is <b>35.00 % nitrogen</b> by mass. The calculator shows the percent of every element in any formula.</p>",
-    "plain": "<p><b>Percent composition</b> answers the question: how much of this compound's mass comes from each element?</p><p class=\"eq\">% of an element = (grams of that element ÷ grams of compound) × 100 %</p><p>Example with lab data: a 3.00 g sample has 2.40 g of carbon. 2.40 ÷ 3.00 × 100 % = 80.0 % carbon.</p><p>Example with a formula: pretend you have exactly one mole. One mole of water is 18.02 g. Of that, the two H atoms give 2.016 g and the O gives 16.00 g. So water is 11.19 % hydrogen and 88.81 % oxygen.</p><p>Surprised? Water has more H atoms than O atoms, but each O is about 16 times heavier, so oxygen wins by mass. <b>Percent by mass is not the same as percent by atoms.</b></p><p>The calculator above shows the percent of each element for any formula you type.</p>"
+ ],
+ "quiz": [
+  {
+   "q": "One mole of any substance contains:",
+   "options": [
+    "6.022 × 10²³ particles",
+    "1.000 g of the substance",
+    "12 particles",
+    "the same mass as one mole of carbon"
+   ],
+   "a": 0,
+   "why": "A mole is a count: 6.022 × 10²³ particles, whatever the substance.",
+   "part": "p1"
   },
-  "examples": {
-    "sports": "If one player scores 24 of the team's 96 points, that player scored 24 / 96 × 100 % = 25.0 % of the points. Percent composition splits a compound's mass the same way, element by element.",
-    "music": "A 60.0-minute playlist with 15.0 minutes of one artist is 15.0 / 60.0 × 100 % = 25.0 % that artist. Percent composition asks the same question about mass: how much of the compound is this element?",
-    "food": "Baking soda, NaHCO₃, is 27.37 % sodium by mass. That is why recipes that use a lot of baking soda add sodium to the food.",
-    "gaming": "If your armor is 30 of the 120 weight units you are carrying, armor is 30 / 120 × 100 % = 25 % of your load. Percent composition is the same split, done for each element's share of a compound's mass.",
-    "health": "Your body is mostly water, and water is 88.81 % oxygen by mass even though it has twice as many hydrogen atoms as oxygen atoms. Oxygen atoms are about 16 times heavier, so they carry most of the mass.",
-    "racing": "A car's weight distribution, such as 52 % on the front wheels and 48 % on the rear, is a percent composition by mass for the car. Chemists split a compound's mass among its elements the same way."
+  {
+   "q": "What is the molar mass of baking soda, NaHCO₃?",
+   "options": [
+    "52.01 g/mol",
+    "84.01 g/mol",
+    "68.01 g/mol",
+    "61.02 g/mol"
+   ],
+   "a": 1,
+   "why": "22.99 + 1.008 + 12.01 + 3 × 16.00 = 84.01 g/mol. The subscript 3 applies to O.",
+   "part": "p2"
   },
-  "visual": [{"type": "goto", "label": "See the percents for ammonium nitrate in the calculator", "formula": "NH4NO3", "grams": "10.0"}],
-  "check": {
-    "q": "What is the mass percent of nitrogen in ammonium nitrate, NH₄NO₃ (80.05 g/mol)?",
-    "options": [
-      {"t": "17.50 %", "ok": false, "fb": "This counts only one N. NH₄NO₃ has two N atoms, one in NH₄ and one in NO₃."},
-      {"t": "35.00 %", "ok": true, "fb": "Right. 2 × 14.01 g = 28.02 g of N in 80.05 g: 28.02 / 80.05 × 100 % = 35.00 %."},
-      {"t": "22.2 %", "ok": false, "fb": "This is 2 N out of 9 atoms, a percent by atoms. Percent composition is by mass, so use the masses of the atoms."}
-    ]
+  {
+   "q": "How many O atoms are in one formula unit of calcium phosphate, Ca₃(PO₄)₂?",
+   "options": [
+    "4",
+    "6",
+    "8",
+    "12"
+   ],
+   "a": 2,
+   "why": "The 2 outside the parentheses doubles PO₄, so there are 2 × 4 = 8 O atoms.",
+   "part": "p2"
+  },
+  {
+   "q": "How many water molecules are in 10.0 g of H₂O (18.02 g/mol)?",
+   "options": [
+    "3.34 × 10²³ molecules",
+    "6.02 × 10²⁴ molecules",
+    "1.09 × 10²⁶ molecules",
+    "5.55 × 10⁻¹ molecules"
+   ],
+   "a": 0,
+   "why": "10.0 g × (1 mol / 18.02 g) = 0.555 mol, then × 6.022 × 10²³ molecules/mol = 3.34 × 10²³ molecules.",
+   "part": "p3"
+  },
+  {
+   "q": "What is the mass of 2.50 mol of glucose, C₆H₁₂O₆ (180.16 g/mol)?",
+   "options": [
+    "72.1 g",
+    "4.50 × 10² g",
+    "1.39 × 10⁻² g",
+    "180 g"
+   ],
+   "a": 1,
+   "why": "2.50 mol × 180.16 g/mol = 450 g, written 4.50 × 10² g to show three significant figures.",
+   "part": "p3"
+  },
+  {
+   "q": "How many moles of aspirin (180.15 g/mol) are in a 325 mg tablet?",
+   "options": [
+    "1.80 mol",
+    "5.85 × 10⁴ mol",
+    "1.80 × 10⁻³ mol",
+    "0.554 mol"
+   ],
+   "a": 2,
+   "why": "First change 325 mg to 0.325 g, then 0.325 g × (1 mol / 180.15 g) = 1.80 × 10⁻³ mol.",
+   "part": "p3"
+  },
+  {
+   "q": "How many oxygen atoms are in 2.00 mol of CO₂?",
+   "options": [
+    "1.20 × 10²⁴ O atoms",
+    "2.41 × 10²⁴ O atoms",
+    "6.02 × 10²³ O atoms",
+    "4.82 × 10²⁴ O atoms"
+   ],
+   "a": 1,
+   "why": "2.00 mol CO₂ × (2 mol O / 1 mol CO₂) = 4.00 mol O, then × 6.022 × 10²³ atoms/mol = 2.41 × 10²⁴ O atoms.",
+   "part": "p1"
+  },
+  {
+   "q": "How many moles of Ca are in 0.500 mol of Ca₃(PO₄)₂?",
+   "options": [
+    "0.500 mol",
+    "0.167 mol",
+    "1.50 mol",
+    "3.00 mol"
+   ],
+   "a": 2,
+   "why": "Each formula unit has 3 Ca, so 0.500 mol × (3 mol Ca / 1 mol Ca₃(PO₄)₂) = 1.50 mol Ca.",
+   "part": "p1"
+  },
+  {
+   "q": "What is the mass of 3.01 × 10²³ molecules of CO₂ (44.01 g/mol)?",
+   "options": [
+    "44.0 g",
+    "22.0 g",
+    "1.32 × 10²⁵ g",
+    "0.500 g"
+   ],
+   "a": 1,
+   "why": "3.01 × 10²³ molecules ÷ 6.022 × 10²³ molecules/mol = 0.500 mol, then × 44.01 g/mol = 22.0 g.",
+   "part": "p3"
+  },
+  {
+   "q": "Which sample has more molecules: 10.0 g of H₂O or 10.0 g of CO₂?",
+   "options": [
+    "10.0 g of CO₂, because CO₂ is heavier",
+    "They have the same number, because the masses are equal",
+    "10.0 g of H₂O, because its molecules are lighter",
+    "There is no way to tell"
+   ],
+   "a": 2,
+   "why": "Water's molar mass (18.02 g/mol) is smaller than CO₂'s (44.01 g/mol), so the same 10.0 g holds more moles of water: 0.555 mol vs 0.227 mol.",
+   "part": "p3"
   }
-},
-{
-  "id": "p5",
-  "short": "Empirical formulas",
-  "title": "Empirical formulas from percent composition",
-  "text": {
-    "book": "<p>An <b>empirical formula</b> gives the simplest whole-number ratio of atoms in a compound. Because a formula counts atoms, not grams, mass data must be converted to moles first. The procedure:</p><ol><li>If you are given percents, assume a 100 g sample, so each percent becomes grams.</li><li>Convert each element's mass to moles using its molar mass.</li><li>Divide every mole value by the smallest one.</li><li>If the results are not all close to whole numbers, multiply them all by the same small integer: by 2 for values ending near .5, by 3 for values ending near .33 or .67.</li></ol><p>Do not round a value such as 1.33 down to 1. It is a sign to multiply by 3. Step through the vitamin C example below.</p>",
-    "plain": "<p>An <b>empirical formula</b> is the simplest ratio of atoms in a compound, like a recipe reduced to its smallest form.</p><p>Labs usually report what a compound is made of as percents by mass. To get a formula, you need to count atoms, which means moles. Four steps:</p><ol><li><b>Pretend you have 100 g.</b> Then 40.91 % C just means 40.91 g of C.</li><li><b>Change grams to moles</b> for each element (divide by its molar mass).</li><li><b>Divide by the smallest</b> mole number.</li><li><b>Fix any decimals.</b> Near .5? Multiply everything by 2. Near .33 or .67? Multiply everything by 3.</li></ol><p>The big trap: rounding 1.33 down to 1. That changes the compound. Step through vitamin C below to see it handled.</p>"
+ ],
+ "slides": [
+  {
+   "title": "The mole",
+   "body": "One {{mole|mol}} of anything contains {{6.022 × 10^23|6.022x10^23|6.022e23|6.022 x 10^23|6.022*10^23}} particles, a number called {{Avogadro's|Avogadros|Avogadro}} number.",
+   "say": "Chemists count atoms and molecules by the mole. One mole of anything is 6.022 times ten to the twenty-third particles, a number called Avogadro's number. Think of it like a dozen, only much, much bigger."
   },
-  "examples": {
-    "sports": "A record of 10 wins and 5 losses reduces to a 2 : 1 ratio. An empirical formula is a compound's atom ratio reduced the same way.",
-    "music": "A drum pattern with 8 kicks and 4 snares in a bar is a 2 : 1 pattern at its simplest. An empirical formula reduces a compound's atom counts to the smallest whole-number ratio in the same way.",
-    "food": "A big batch with 6 cups of flour and 3 cups of sugar is a 2 : 1 recipe at heart. The empirical formula is that reduced ratio; how big the batch is comes next (Part 6).",
-    "gaming": "A team of 4 damage dealers, 2 tanks, and 2 healers is a 2 : 1 : 1 composition. An empirical formula writes a compound's atoms as the smallest ratio of whole numbers in the same way.",
-    "health": "Glucose, the sugar carried in your blood, is C₆H₁₂O₆. Divide every subscript by 6 and you get its empirical formula, CH₂O.",
-    "racing": "Gear ratios are given in lowest terms: a 40-tooth gear driven by a 10-tooth gear is a 4 : 1 ratio, not 40 : 10. An empirical formula is a compound's atom ratio in lowest terms."
+  {
+   "title": "Molar mass",
+   "body": "The mass of one mole is the {{molar mass}}, in grams per mole. For water, 2 × 1.008 + 16.00 = {{18.02}} g/mol.",
+   "say": "The mass of one mole of a substance is its molar mass, in grams per mole. For a compound, add up the atomic masses using the subscripts as counts. Water is two times 1.008 plus 16.00, which is 18.02 grams per mole."
   },
-  "visual": [{"type": "worked", "id": "vitc"}],
-  "check": {
-    "q": "A compound's mole ratio works out to C : H : O = 1 : 1.33 : 1. What is its empirical formula?",
-    "options": [
-      {"t": "CHO", "ok": false, "fb": "This rounds 1.33 down to 1, which changes the compound. A value near .33 means multiply everything by 3."},
-      {"t": "C₃H₄O₃", "ok": true, "fb": "Right. Multiply 1 : 1.33 : 1 by 3 to get 3 : 4 : 3."},
-      {"t": "C₂H₃O₂", "ok": false, "fb": "Multiplying by 2 gives 2 : 2.67 : 2, still not whole numbers. For .33, multiply by 3."}
-    ]
-  }
-},
-{
-  "id": "p6",
-  "short": "Molecular formulas",
-  "title": "From empirical formula to molecular formula",
-  "text": {
-    "book": "<p>The <b>molecular formula</b> gives the actual number of atoms in one molecule. It is always a whole-number multiple, <i>n</i>, of the empirical formula. To find <i>n</i>, divide the compound's molar mass (measured separately) by the mass of one empirical formula unit:</p><p class=\"eq\">n = molar mass / empirical formula mass</p><p>Then multiply every subscript in the empirical formula by <i>n</i>.</p><p>Vitamin C has the empirical formula C₃H₄O₃ (88.06 g/mol), and its molar mass is 176.12 g/mol. So n = 176.12 g/mol / 88.06 g/mol = 2.00, and the molecular formula is <b>C₆H₈O₆</b>.</p><p>Different compounds can share an empirical formula. CH₂O (30.03 g/mol) is the empirical formula of formaldehyde (n = 1) and of glucose, where n = 180.16 g/mol / 30.03 g/mol = 6.00, giving C₆H₁₂O₆.</p>",
-    "plain": "<p>The empirical formula is the smallest ratio. The <b>molecular formula</b> is the real thing: how many atoms are actually in one molecule. The real formula is always the empirical formula times a whole number, <i>n</i>.</p><p>To find <i>n</i>, you need one more piece of information, the compound's molar mass. Then:</p><p class=\"eq\">n = molar mass ÷ empirical formula mass</p><p>Multiply every subscript by <i>n</i> and you are done.</p><p>Vitamin C: the empirical formula C₃H₄O₃ weighs 88.06 g/mol, and the real molar mass is 176.12 g/mol. 176.12 ÷ 88.06 = 2.00, so double everything: <b>C₆H₈O₆</b>.</p><p>Fun fact: CH₂O is the empirical formula of both formaldehyde (n = 1) and glucose (n = 6). Same ratio, completely different compounds.</p>"
+  {
+   "title": "The road map",
+   "body": "Grams and moles are linked by the {{molar mass}}. Moles and particles are linked by {{Avogadro's number|Avogadros number|Avogadro's|Avogadro}}. To get from grams to particles, always go through {{moles|mol}}.",
+   "say": "Here is the road map for the whole chapter. Molar mass connects grams and moles. Avogadro's number connects moles and particles. There's no shortcut from grams to particles: you always pass through moles."
   },
-  "examples": {},
-  "visual": [],
-  "check": {
-    "q": "A compound has the empirical formula CH₂O (30.03 g/mol) and a molar mass of 180.16 g/mol. What is its molecular formula?",
-    "options": [
-      {"t": "CH₂O", "ok": false, "fb": "That would need a molar mass of 30.03 g/mol. Here n = 180.16 / 30.03 = 6.00."},
-      {"t": "C₂H₄O₂", "ok": false, "fb": "That is n = 2, which has a molar mass of 60.05 g/mol, not 180.16 g/mol."},
-      {"t": "C₆H₁₂O₆", "ok": true, "fb": "Right. n = 180.16 g/mol / 30.03 g/mol = 6.00, so multiply every subscript by 6."}
-    ]
+  {
+   "title": "Units cancel",
+   "body": "25.0 g NaCl × (1 mol / 58.44 g) = {{0.428}} mol NaCl. If you are left with g²/mol, you {{flipped}} a conversion factor.",
+   "say": "Set up every conversion so the units cancel. Twenty-five grams of sodium chloride times one mole over 58.44 grams gives 0.428 moles. If your units come out strange, like grams squared per mole, you flipped a conversion factor."
+  },
+  {
+   "title": "Subscripts count moles",
+   "body": "1 mol of H₂O contains {{2}} mol of H atoms and 1 mol of O atoms. So 0.500 mol H₂O holds {{1.00|1}} mol of H.",
+   "say": "The subscripts in a formula count in moles. One mole of water contains two moles of hydrogen atoms and one mole of oxygen atoms. So half a mole of water holds one mole of hydrogen atoms."
+  },
+  {
+   "title": "Two-step conversions",
+   "body": "To go from grams to molecules: grams → {{moles|mol}} → molecules. 0.325 g aspirin → 1.80 × 10⁻³ mol → {{1.09 × 10^21|1.09x10^21|1.09e21|1.09 x 10^21|1.09*10^21}} molecules.",
+   "say": "To go from grams to molecules, take two steps: grams to moles with the molar mass, then moles to molecules with Avogadro's number. A 325 milligram aspirin tablet is 1.80 times ten to the minus three moles, which is 1.09 times ten to the twenty-first molecules."
+  },
+  {
+   "title": "Significant figures",
+   "body": "Your answer gets the same number of significant figures as the {{measured|given|starting}} value. 25.0 g has {{3|three}} significant figures, so report 0.428 mol.",
+   "say": "Report each answer with the same number of significant figures as the measured value you started with. Twenty-five point zero grams has three significant figures, so the answer is reported as 0.428 moles. Molar masses and Avogadro's number don't limit you here, because we carry them with more digits."
   }
-}
-],
-
-"worked": {
-  "vitc": {
-    "title": "Worked example: the empirical formula of vitamin C",
-    "steps": [
-      "<b>The data.</b> Vitamin C (ascorbic acid) is 40.91 % C, 4.58 % H, and 54.51 % O by mass.",
-      "<b>Step 1. Assume 100 g.</b> Then the sample holds 40.91 g C, 4.58 g H, and 54.51 g O.",
-      "<b>Step 2. Grams to moles.</b><br>40.91 g C × (1 mol / 12.01 g) = 3.406 mol C<br>4.58 g H × (1 mol / 1.008 g) = 4.544 mol H<br>54.51 g O × (1 mol / 16.00 g) = 3.407 mol O",
-      "<b>Step 3. Divide by the smallest</b> (3.406 mol).<br>C: 3.406 / 3.406 = 1.000<br>H: 4.544 / 3.406 = 1.334<br>O: 3.407 / 3.406 = 1.000",
-      "<b>Step 4. Fix the decimal.</b> 1.334 is not close to a whole number, and it ends near .33, so multiply all three by 3: C 3.00, H 4.00, O 3.00.",
-      "<b>Answer.</b> The empirical formula of vitamin C is <b>C₃H₄O₃</b>. Its molecular formula comes in Part 6."
-    ]
+ ],
+ "dialogue": [
+  {
+   "who": "T",
+   "text": "Quick question to start. Which is heavier, a mole of water or a mole of sugar?"
+  },
+  {
+   "who": "S",
+   "text": "Aren't they the same? A mole is a mole."
+  },
+  {
+   "who": "T",
+   "text": "They're the same number of molecules, 6.022 times ten to the twenty-third. But a sugar molecule is much heavier than a water molecule, so a mole of sugar weighs about ten times as much."
+  },
+  {
+   "who": "S",
+   "text": "Oh. So a mole is a count, not a weight."
+  },
+  {
+   "who": "T",
+   "text": "Exactly. Like a dozen. A dozen eggs and a dozen bowling balls are both twelve, but you'd notice the difference carrying them."
+  },
+  {
+   "who": "S",
+   "text": "So where does the weight come in?"
+  },
+  {
+   "who": "T",
+   "text": "That's the molar mass. Read the atomic masses off the periodic table, add them up using the subscripts, and you get grams per mole. Water is 18.02 grams per mole."
+  },
+  {
+   "who": "S",
+   "text": "When I convert grams to moles, do I multiply or divide by that?"
+  },
+  {
+   "who": "T",
+   "text": "Let the units decide. Write it as grams times one mole over 18.02 grams. The grams cancel and you're left with moles. If you ever end up with grams squared, flip it."
+  },
+  {
+   "who": "S",
+   "text": "OK. And to get the number of molecules, I multiply the moles by Avogadro's number."
+  },
+  {
+   "who": "T",
+   "text": "Right. Grams to moles to particles. Never skip the middle stop."
+  },
+  {
+   "who": "S",
+   "text": "What about when the problem asks for atoms, like hydrogen atoms in some water?"
+  },
+  {
+   "who": "T",
+   "text": "Then there's one more step. Get the moles of water first, multiply by the subscript to get moles of hydrogen, and then use Avogadro's number."
+  },
+  {
+   "who": "S",
+   "text": "So in half a mole of water there's a whole mole of hydrogen atoms."
+  },
+  {
+   "who": "T",
+   "text": "Exactly, because every water molecule carries two of them."
+  },
+  {
+   "who": "S",
+   "text": "And if a problem gives milligrams?"
+  },
+  {
+   "who": "T",
+   "text": "Change milligrams to grams first. A 325 milligram tablet is 0.325 grams. Molar mass is in grams per mole, so the units have to match."
+  },
+  {
+   "who": "S",
+   "text": "OK. Grams, then moles, then particles. And watch the subscripts and the units."
+  },
+  {
+   "who": "T",
+   "text": "You've got it. Try the practice problems; they never run out, and each one shows the steps if you get stuck."
   }
-},
-
-"quiz": [
-  {"q": "One mole of any substance contains:", "options": ["6.022 × 10²³ particles", "1.000 g of the substance", "12 particles", "the same mass as one mole of carbon"], "a": 0, "why": "A mole is a count: 6.022 × 10²³ particles, whatever the substance.", "part": "p1"},
-  {"q": "What is the molar mass of baking soda, NaHCO₃?", "options": ["52.01 g/mol", "84.01 g/mol", "68.01 g/mol", "61.02 g/mol"], "a": 1, "why": "22.99 + 1.008 + 12.01 + 3 × 16.00 = 84.01 g/mol. The subscript 3 applies to O.", "part": "p2"},
-  {"q": "How many O atoms are in one formula unit of calcium phosphate, Ca₃(PO₄)₂?", "options": ["4", "6", "8", "12"], "a": 2, "why": "The 2 outside the parentheses doubles PO₄, so there are 2 × 4 = 8 O atoms.", "part": "p2"},
-  {"q": "How many water molecules are in 10.0 g of H₂O (18.02 g/mol)?", "options": ["3.34 × 10²³ molecules", "6.02 × 10²⁴ molecules", "1.09 × 10²⁶ molecules", "5.55 × 10⁻¹ molecules"], "a": 0, "why": "10.0 g × (1 mol / 18.02 g) = 0.555 mol, then × 6.022 × 10²³ molecules/mol = 3.34 × 10²³ molecules.", "part": "p3"},
-  {"q": "What is the mass of 2.50 mol of glucose, C₆H₁₂O₆ (180.16 g/mol)?", "options": ["72.1 g", "4.50 × 10² g", "1.39 × 10⁻² g", "180 g"], "a": 1, "why": "2.50 mol × 180.16 g/mol = 450 g, written 4.50 × 10² g to show three significant figures.", "part": "p3"},
-  {"q": "How many moles of aspirin (180.15 g/mol) are in a 325 mg tablet?", "options": ["1.80 mol", "5.85 × 10⁴ mol", "1.80 × 10⁻³ mol", "0.554 mol"], "a": 2, "why": "First change 325 mg to 0.325 g, then 0.325 g × (1 mol / 180.15 g) = 1.80 × 10⁻³ mol.", "part": "p3"},
-  {"q": "What is the mass percent of hydrogen in water?", "options": ["66.67 %", "11.19 %", "50.00 %", "5.59 %"], "a": 1, "why": "2 × 1.008 g = 2.016 g of H in 18.02 g of water: 2.016 / 18.02 × 100 % = 11.19 %. 66.67 % is the percent by atoms, not by mass.", "part": "p4"},
-  {"q": "Which of these is already an empirical formula (it cannot be reduced)?", "options": ["C₆H₁₂O₆", "C₂H₄", "N₂O₄", "CH₂O"], "a": 3, "why": "CH₂O has no common factor. C₆H₁₂O₆ reduces to CH₂O, C₂H₄ to CH₂, and N₂O₄ to NO₂.", "part": "p5"},
-  {"q": "While finding an empirical formula, you get the ratio Fe : O = 1 : 1.500. What do you do next?", "options": ["Round to FeO", "Multiply both by 2 to get Fe₂O₃", "Multiply both by 3", "Divide both by 1.5"], "a": 1, "why": "A value near .5 means multiply everything by 2: 2 : 3, so Fe₂O₃.", "part": "p5"},
-  {"q": "Vitamin C has the empirical formula C₃H₄O₃ (88.06 g/mol) and a molar mass of 176.12 g/mol. What is its molecular formula?", "options": ["C₃H₄O₃", "C₆H₈O₆", "C₉H₁₂O₉", "C₆H₄O₆"], "a": 1, "why": "n = 176.12 g/mol / 88.06 g/mol = 2.00, so double every subscript.", "part": "p6"}
-],
-
-"slides": [
-  {"title": "The mole", "body": "One {{mole|mol}} of anything contains {{6.022 × 10^23|6.022x10^23|6.022e23|6.022 x 10^23|6.022*10^23}} particles, a number called {{Avogadro's|Avogadros|Avogadro}} number.", "say": "Chemists count atoms and molecules by the mole. One mole of anything is 6.022 times ten to the twenty-third particles, a number called Avogadro's number. Think of it like a dozen, only much, much bigger."},
-  {"title": "Molar mass", "body": "The mass of one mole is the {{molar mass}}, in grams per mole. For water, 2 × 1.008 + 16.00 = {{18.02}} g/mol.", "say": "The mass of one mole of a substance is its molar mass, in grams per mole. For a compound, add up the atomic masses using the subscripts as counts. Water is two times 1.008 plus 16.00, which is 18.02 grams per mole."},
-  {"title": "The road map", "body": "Grams and moles are linked by the {{molar mass}}. Moles and particles are linked by {{Avogadro's number|Avogadros number|Avogadro's|Avogadro}}. To get from grams to particles, always go through {{moles|mol}}.", "say": "Here is the road map for the whole chapter. Molar mass connects grams and moles. Avogadro's number connects moles and particles. There's no shortcut from grams to particles: you always pass through moles."},
-  {"title": "Units cancel", "body": "25.0 g NaCl × (1 mol / 58.44 g) = {{0.428}} mol NaCl. If you are left with g²/mol, you {{flipped}} a conversion factor.", "say": "Set up every conversion so the units cancel. Twenty-five grams of sodium chloride times one mole over 58.44 grams gives 0.428 moles. If your units come out strange, like grams squared per mole, you flipped a conversion factor."},
-  {"title": "Percent composition", "body": "Water is {{11.19}} % hydrogen by mass, even though two of its three atoms are hydrogen. Percent by mass is not percent by {{atoms|atom}}.", "say": "Percent composition gives each element's share of a compound's mass. Water is only about eleven percent hydrogen by mass, even though two of its three atoms are hydrogen, because oxygen atoms are so much heavier."},
-  {"title": "Empirical formulas", "body": "Assume {{100}} g, convert to moles, divide by the {{smallest}}. A ratio of 1.33 means multiply by {{3}}, not round.", "say": "To find an empirical formula, assume 100 grams, convert each element to moles, and divide by the smallest number of moles. If you get something like 1.33, don't round it. Multiply everything by three."},
-  {"title": "Molecular formulas", "body": "n = molar mass ÷ {{empirical formula mass}}. For vitamin C, n = 176.12 ÷ 88.06 = {{2}}, so C₃H₄O₃ becomes C₆H₈O₆.", "say": "The molecular formula is a whole-number multiple of the empirical formula. Divide the molar mass by the empirical formula mass to find that multiple. For vitamin C it is two, so C3 H4 O3 becomes C6 H8 O6."}
-],
-
-"dialogue": [
-  {"who": "T", "text": "Quick question to start. Which is heavier, a mole of water or a mole of sugar?"},
-  {"who": "S", "text": "Aren't they the same? A mole is a mole."},
-  {"who": "T", "text": "They're the same number of molecules, 6.022 times ten to the twenty-third. But a sugar molecule is much heavier than a water molecule, so a mole of sugar weighs about ten times as much."},
-  {"who": "S", "text": "Oh. So a mole is a count, not a weight."},
-  {"who": "T", "text": "Exactly. Like a dozen. A dozen eggs and a dozen bowling balls are both twelve, but you'd notice the difference carrying them."},
-  {"who": "S", "text": "So where does the weight come in?"},
-  {"who": "T", "text": "That's the molar mass. Read the atomic masses off the periodic table, add them up using the subscripts, and you get grams per mole. Water is 18.02 grams per mole."},
-  {"who": "S", "text": "When I convert grams to moles, do I multiply or divide by that?"},
-  {"who": "T", "text": "Let the units decide. Write it as grams times one mole over 18.02 grams. The grams cancel and you're left with moles. If you ever end up with grams squared, flip it."},
-  {"who": "S", "text": "OK. And to get the number of molecules, I multiply the moles by Avogadro's number."},
-  {"who": "T", "text": "Right. Grams to moles to particles. Never skip the middle stop."},
-  {"who": "S", "text": "For empirical formulas, I got a ratio of 1 to 1.33 to 1. I rounded it to 1 to 1 to 1."},
-  {"who": "T", "text": "That's the trap. 1.33 isn't close enough to 1 to round. It's a third, so multiply everything by three. You get 3 to 4 to 3."},
-  {"who": "S", "text": "So C3 H4 O3. That's vitamin C?"},
-  {"who": "T", "text": "That's vitamin C's empirical formula. The real molecule is twice that, C6 H8 O6. You find the two by dividing the molar mass by the empirical formula mass."},
-  {"who": "S", "text": "So the empirical formula is the ratio, and the molecular formula is the real thing."},
-  {"who": "T", "text": "You've got it. Try the calculator with a few formulas, then take the quiz."}
-],
-
-"mindmap": {
-  "label": "Chemical quantities", "part": "p1",
+ ],
+ "mindmap": {
+  "label": "Chemical quantities",
+  "part": "p1",
   "children": [
-    {"label": "The mole", "part": "p1", "children": [
-      {"label": "6.022 × 10²³ per mol", "part": "p1"},
-      {"label": "Subscripts count moles", "part": "p1"}
-    ]},
-    {"label": "Molar mass", "part": "p2", "children": [
-      {"label": "Atomic mass in g/mol", "part": "p2"},
-      {"label": "Add up the formula", "part": "p2"},
-      {"label": "Parentheses multiply", "part": "p2"}
-    ]},
-    {"label": "Conversions", "part": "p3", "children": [
-      {"label": "Grams ⇄ moles: molar mass", "part": "p3"},
-      {"label": "Moles ⇄ particles: Avogadro", "part": "p3"},
-      {"label": "Units cancel", "part": "p3"}
-    ]},
-    {"label": "Percent composition", "part": "p4", "children": [
-      {"label": "Element mass ÷ total mass", "part": "p4"},
-      {"label": "By mass, not by atoms", "part": "p4"}
-    ]},
-    {"label": "Formulas", "part": "p5", "children": [
-      {"label": "Empirical: simplest ratio", "part": "p5"},
-      {"label": "1.33 means × 3", "part": "p5"},
-      {"label": "Molecular: × n", "part": "p6"}
-    ]}
+   {
+    "label": "The mole",
+    "part": "p1",
+    "children": [
+     {
+      "label": "6.022 × 10²³ per mol",
+      "part": "p1"
+     },
+     {
+      "label": "Subscripts count moles",
+      "part": "p1"
+     },
+     {
+      "label": "Atoms inside a compound",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Molar mass",
+    "part": "p2",
+    "children": [
+     {
+      "label": "Atomic mass in g/mol",
+      "part": "p2"
+     },
+     {
+      "label": "Add up the formula",
+      "part": "p2"
+     },
+     {
+      "label": "Parentheses multiply",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Conversions",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Grams ⇄ moles: molar mass",
+      "part": "p3"
+     },
+     {
+      "label": "Moles ⇄ particles: Avogadro",
+      "part": "p3"
+     },
+     {
+      "label": "Units cancel",
+      "part": "p3"
+     },
+     {
+      "label": "mg → g first",
+      "part": "p3"
+     },
+     {
+      "label": "Significant figures",
+      "part": "p3"
+     }
+    ]
+   }
   ]
-}
+ },
+ "worked": {
+  "atoms": {
+   "title": "Worked example: counting atoms inside a compound",
+   "steps": [
+    "<b>Question.</b> How many hydrogen atoms are in 0.500 mol of water, H₂O?",
+    {
+     "text": "<b>Step 1. Moles of the element.</b> Each H₂O has 2 H atoms, so each mole of H₂O has 2 mol of H:",
+     "calc": "h1"
+    },
+    {
+     "text": "<b>Step 2. Moles to atoms.</b>",
+     "calc": "h2"
+    },
+    {
+     "text": "<b>All in one setup.</b> The same two factors chained together. Every unit but the answer's is crossed out:",
+     "calc": "hall"
+    },
+    "<b>Answer.</b> 6.02 × 10²³ H atoms, three significant figures, matching 0.500 mol. A common slip is to stop at 3.01 × 10²³, which is the number of water molecules, not H atoms."
+   ]
+  },
+  "phosphate": {
+   "title": "Worked example: molar mass with parentheses",
+   "steps": [
+    "<b>Question.</b> What is the molar mass of calcium phosphate, Ca₃(PO₄)₂?",
+    "<b>Step 1. Count the atoms.</b> The 2 outside the parentheses multiplies everything inside: Ca 3, P 1 × 2 = 2, O 4 × 2 = 8.",
+    "<b>Step 2. Multiply each count by its molar mass.</b><br>Ca: 3 × 40.08 g/mol = 120.24 g/mol<br>P: 2 × 30.97 g/mol = 61.94 g/mol<br>O: 8 × 16.00 g/mol = 128.00 g/mol",
+    "<b>Step 3. Add.</b> 120.24 g/mol + 61.94 g/mol + 128.00 g/mol = <b>310.18 g/mol</b>. Check it in the calculator above."
+   ]
+  },
+  "aspirin": {
+   "title": "Worked example: a two-step conversion",
+   "steps": [
+    "<b>Question.</b> A tablet contains 325 mg of aspirin, C₉H₈O₄ (180.15 g/mol). How many aspirin molecules is that?",
+    {
+     "text": "<b>Step 1. Milligrams to grams.</b>",
+     "calc": "asp1"
+    },
+    {
+     "text": "<b>Step 2. Grams to moles.</b> The molar mass goes in with grams on the bottom, so grams cancel:",
+     "calc": "asp2"
+    },
+    {
+     "text": "<b>Step 3. Moles to molecules.</b>",
+     "calc": "asp3"
+    },
+    {
+     "text": "<b>All in one setup.</b>",
+     "calc": "aspirin"
+    },
+    "<b>Answer.</b> 1.09 × 10²¹ aspirin molecules, three significant figures, matching 325 mg. The path is always grams → moles → molecules, never grams straight to molecules."
+   ]
+  }
+ },
+ "calcs": {
+  "water": {
+   "start": [
+    "0.500",
+    "mol H₂O"
+   ],
+   "factors": [
+    [
+     [
+      "6.022 × 10²³",
+      "H₂O molecules"
+     ],
+     [
+      "1",
+      "mol H₂O"
+     ]
+    ]
+   ],
+   "result": [
+    "3.01 × 10²³",
+    "H₂O molecules"
+   ]
+  },
+  "fe": {
+   "start": [
+    "1.20 × 10²⁴",
+    "Fe atoms"
+   ],
+   "factors": [
+    [
+     [
+      "1",
+      "mol Fe"
+     ],
+     [
+      "6.022 × 10²³",
+      "Fe atoms"
+     ]
+    ]
+   ],
+   "result": [
+    "1.99",
+    "mol Fe"
+   ]
+  },
+  "nacl": {
+   "start": [
+    "25.0",
+    "g NaCl"
+   ],
+   "factors": [
+    [
+     [
+      "1",
+      "mol NaCl"
+     ],
+     [
+      "58.44",
+      "g NaCl"
+     ]
+    ]
+   ],
+   "result": [
+    "0.428",
+    "mol NaCl"
+   ]
+  },
+  "co2": {
+   "start": [
+    "0.250",
+    "mol CO₂"
+   ],
+   "factors": [
+    [
+     [
+      "44.01",
+      "g CO₂"
+     ],
+     [
+      "1",
+      "mol CO₂"
+     ]
+    ]
+   ],
+   "result": [
+    "11.0",
+    "g CO₂"
+   ]
+  },
+  "aspirin": {
+   "start": [
+    "325",
+    "mg aspirin"
+   ],
+   "factors": [
+    [
+     [
+      "1",
+      "g aspirin"
+     ],
+     [
+      "1000",
+      "mg aspirin"
+     ]
+    ],
+    [
+     [
+      "1",
+      "mol aspirin"
+     ],
+     [
+      "180.15",
+      "g aspirin"
+     ]
+    ],
+    [
+     [
+      "6.022 × 10²³",
+      "aspirin molecules"
+     ],
+     [
+      "1",
+      "mol aspirin"
+     ]
+    ]
+   ],
+   "result": [
+    "1.09 × 10²¹",
+    "aspirin molecules"
+   ]
+  },
+  "asp1": {
+   "start": [
+    "325",
+    "mg aspirin"
+   ],
+   "factors": [
+    [
+     [
+      "1",
+      "g aspirin"
+     ],
+     [
+      "1000",
+      "mg aspirin"
+     ]
+    ]
+   ],
+   "result": [
+    "0.325",
+    "g aspirin"
+   ]
+  },
+  "asp2": {
+   "start": [
+    "0.325",
+    "g aspirin"
+   ],
+   "factors": [
+    [
+     [
+      "1",
+      "mol aspirin"
+     ],
+     [
+      "180.15",
+      "g aspirin"
+     ]
+    ]
+   ],
+   "result": [
+    "1.80 × 10⁻³",
+    "mol aspirin"
+   ]
+  },
+  "asp3": {
+   "start": [
+    "1.80 × 10⁻³",
+    "mol aspirin"
+   ],
+   "factors": [
+    [
+     [
+      "6.022 × 10²³",
+      "aspirin molecules"
+     ],
+     [
+      "1",
+      "mol aspirin"
+     ]
+    ]
+   ],
+   "result": [
+    "1.09 × 10²¹",
+    "aspirin molecules"
+   ]
+  },
+  "h1": {
+   "start": [
+    "0.500",
+    "mol H₂O"
+   ],
+   "factors": [
+    [
+     [
+      "2",
+      "mol H"
+     ],
+     [
+      "1",
+      "mol H₂O"
+     ]
+    ]
+   ],
+   "result": [
+    "1.00",
+    "mol H"
+   ]
+  },
+  "h2": {
+   "start": [
+    "1.00",
+    "mol H"
+   ],
+   "factors": [
+    [
+     [
+      "6.022 × 10²³",
+      "H atoms"
+     ],
+     [
+      "1",
+      "mol H"
+     ]
+    ]
+   ],
+   "result": [
+    "6.02 × 10²³",
+    "H atoms"
+   ]
+  },
+  "hall": {
+   "start": [
+    "0.500",
+    "mol H₂O"
+   ],
+   "factors": [
+    [
+     [
+      "2",
+      "mol H"
+     ],
+     [
+      "1",
+      "mol H₂O"
+     ]
+    ],
+    [
+     [
+      "6.022 × 10²³",
+      "H atoms"
+     ],
+     [
+      "1",
+      "mol H"
+     ]
+    ]
+   ],
+   "result": [
+    "6.02 × 10²³",
+    "H atoms"
+   ]
+  }
+ }
 }

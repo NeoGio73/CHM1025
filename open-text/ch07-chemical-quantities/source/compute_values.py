@@ -95,24 +95,34 @@ def page_sci(x, n):
     a, b = f"{x:.{n-1}e}".split("e"); return f"{a} × 10{str(int(b)).translate(SUPS)}"
 content = open("content.json", encoding="utf-8").read()
 expect = {
-    "0.500 mol H2O": page_sci(0.500 * NA, 3), "Fe atoms": f"{1.20e24/NA:.2f} mol Fe",
+    "0.500 mol H2O": page_sci(0.500 * NA, 3), "Fe atoms": None,
     "M H2O": f"{mm('H2O'):.2f} g/mol", "M Ca3(PO4)2": f"{mm('Ca3(PO4)2'):.2f} g/mol",
+    "Ca subtotal": f"{3*M['Ca']:.2f} g/mol", "P subtotal": f"{2*M['P']:.2f} g/mol", "O subtotal": f"{8*M['O']:.2f} g/mol",
     "M glucose": f"{mm('C6H12O6'):.2f} g", "M NaHCO3": f"{mm('NaHCO3'):.2f} g/mol",
     "M caffeine": f"{mm('C8H10N4O2'):.2f} g/mol", "M CO2": f"{mm('CO2'):.2f} g/mol",
-    "NaCl mol": f"{25.0/mm('NaCl'):.3f} mol", "CO2 g": f"{0.250*mm('CO2'):.1f} g CO₂",
-    "aspirin mol": page_sci(0.325/mm('C9H8O4'), 3) + " mol", "aspirin molecules": page_sci(0.325/mm('C9H8O4')*NA, 3),
-    "%H water": f"{2*M['H']/mm('H2O')*100:.2f} %", "%O water": f"{M['O']/mm('H2O')*100:.2f} %",
-    "%N NH4NO3": f"{2*M['N']/mm('NH4NO3')*100:.2f} %", "%Na NaHCO3": f"{M['Na']/mm('NaHCO3')*100:.2f} %",
-    "vitC mol C": f"{40.91/M['C']:.3f} mol C", "vitC mol H": f"{4.58/M['H']:.3f} mol H", "vitC mol O": f"{54.51/M['O']:.3f} mol O",
-    "vitC ratio H": f"{(4.58/M['H'])/(40.91/M['C']):.3f}", "M C3H4O3": f"{mm('C3H4O3'):.2f} g/mol", "M vitC": f"{mm('C6H8O6'):.2f} g/mol",
-    "M CH2O": f"{mm('CH2O'):.2f} g/mol", "M C2H4O2": f"{mm('C2H4O2'):.2f} g/mol", "water molecules": page_sci(10.0/mm('H2O')*NA, 3),
+    "NaCl mol": f"{25.0/mm('NaCl'):.3f} mol",
+    "aspirin mol": page_sci(0.325/mm('C9H8O4'), 3), "aspirin molecules": page_sci(0.325/mm('C9H8O4')*NA, 3),
+    "H atoms": page_sci(0.500*2*NA, 3), "water molecules": page_sci(10.0/mm('H2O')*NA, 3),
     "glucose g": page_sci(2.50*mm('C6H12O6'), 3) + " g", "H atoms 1 mol": page_sci(2*NA, 4),
-    # distractors
+    "O atoms in 2.00 mol CO2": page_sci(2.00*2*NA, 3), "mass of 3.01e23 CO2": f"{3.01e23/NA*mm('CO2'):.1f} g",
+    "mol H2O in 10 g": f"{10.0/mm('H2O'):.3f} mol", "mol CO2 in 10 g": f"{10.0/mm('CO2'):.3f} mol",
+    # distractors, computed the way a student would
     "NaHCO (no O3)": f"{M['Na']+M['H']+M['C']+M['O']:.2f} g/mol", "NaHCO2": f"{M['Na']+M['H']+M['C']+2*M['O']:.2f} g/mol",
     "HCO3": f"{M['H']+M['C']+3*M['O']:.2f} g/mol", "CO": f"{M['C']+M['O']:.2f} g/mol", "C2O2": f"{2*M['C']+2*M['O']:.2f} g/mol",
-    "one N": f"{M['N']/mm('NH4NO3')*100:.2f} %", "NaCl x": page_sci(25.0*mm('NaCl'), 3) + " mol", "NaCl flip": f"{mm('NaCl')/25.0:.2f} mol",
+    "NaCl x": page_sci(25.0*mm('NaCl'), 3) + " mol", "NaCl flip": f"{mm('NaCl')/25.0:.2f} mol",
     "water x": page_sci(10.0*mmr('H2O')*NA, 3), "glucose /": f"{mm('C6H12O6')/2.50:.1f} g", "glucose inv": page_sci(2.50/mm('C6H12O6'), 3) + " g",
-    "aspirin x": page_sci(325*mmr('C9H8O4'), 3) + " mol", "aspirin inv": f"{mm('C9H8O4')/325:.3f} mol", "one H": f"{M['H']/mmr('H2O')*100:.2f} %",
+    "aspirin x": page_sci(325*mmr('C9H8O4'), 3) + " mol", "aspirin inv": f"{mm('C9H8O4')/325:.3f} mol",
+    "O atoms, forgot x2": page_sci(2.00*NA, 3), "O atoms, x4": page_sci(2.00*4*NA, 3),
+    "CO2 mass x": page_sci(3.01e23*mmr('CO2'), 3) + " g",
 }
-bad = [f"{k}: {v}" for k, v in expect.items() if v not in content]
+bad = [f"{k}: {v}" for k, v in expect.items() if v is not None and v not in content]
+# the fraction setups: check every result against a fresh calculation
+C = json.loads(content)["calcs"]
+def val(t): a, _, b = t.partition(" × 10"); return float(a) * (10 ** int(b.translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-"))) if b else 1)
+for key, c in C.items():
+    x = val(c["start"][0])
+    for top, bot in c["factors"]: x = x * val(top[0]) / val(bot[0])
+    r = val(c["result"][0])
+    if abs(x - r) > 0.006 * abs(r): bad.append(f"calc {key}: computed {x:.4g}, page says {c['result'][0]}")
+print(f"checked {len(C)} fraction setups")
 print("\nall page values found" if not bad else "\nMISSING:\n" + "\n".join(bad))
