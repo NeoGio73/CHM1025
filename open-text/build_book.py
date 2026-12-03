@@ -28,6 +28,8 @@ for d in sorted(ROOT.glob("ch*/")):
 # ---- icons ----
 (ROOT / "icons").mkdir(exist_ok=True)
 def icon(size, path, pad=0.0):
+    if path.exists():   # draw once; redrawing changes the file bytes even when the picture is identical
+        return
     im = Image.new("RGB", (size, size), TEAL)
     dr = ImageDraw.Draw(im)
     try:
