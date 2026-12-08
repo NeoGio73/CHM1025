@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2 Chemistry and Measurements: Study It Your Way</title>
+<meta name="claude:search" content="Chapter 2 of an open introductory chemistry text for CHM 1025: units of measurement, significant figures, metric prefixes and equalities, conversion factors, dimensional analysis, and density. Students read at two levels, pick examples by interest, read a ruler, work practice problems with new numbers each time, and set up word problems as fractions with canceled units struck through. Also has slides, a narrated conversation, a mind map, and a quiz.">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0d6e77">
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/*SHARED_CSS*/
+
+/* ---- Section page ("study it your way") ---- */
+.ly { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.ly-top h1 { font-size: 22px; font-weight: 600; margin: 2px 0 0; text-wrap: balance; }
+.ly-top .kicker { font-size: 13px; color: var(--muted); }
+.ly-top .kicker a { color: var(--accent); }
+.ly-prefs { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 10px; }
+.ly-prefs .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ly-prefs .lab { font-size: 13px; color: var(--muted); min-width: 172px; }
+#interests { flex: 1 1 320px; }
+.chip { font: 500 13px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ly-modes { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.ly-modes button { font: 500 14px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.ly-modes button:hover { border-color: var(--line); }
+.ly-modes button[aria-selected="true"] { background: var(--panel); border-color: var(--accent); color: var(--accent); }
+.ly-view { display: none; flex-direction: column; gap: 16px; }
+.ly-view.on { display: flex; }
+.ly-toc { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.ly-toc a { color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--panel); }
+.ly-toc a:hover { border-color: var(--accent); }
+.part { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 12px; }
+.part h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.part h2 .pn { font-family: var(--font-num); color: var(--muted); font-size: 13px; font-weight: 500; margin-right: 8px; }
+.prose p, .prose li { font-family: var(--font-read); font-size: 16px; line-height: 1.6; max-width: 68ch; }
+.prose p { margin: 0 0 10px; }
+.prose ul { margin: 0 0 10px; padding-left: 22px; }
+.prose li { margin-bottom: 4px; }
+.example { border-left: 4px solid var(--spin-a); background: color-mix(in srgb, var(--spin-a) 7%, var(--panel)); border-radius: 0 8px 8px 0; padding: 10px 14px; }
+.example .tag { font: 600 12px var(--font-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--spin-a); margin-bottom: 3px; }
+.example p { margin: 0; font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; }
+.figframe { width: 100%; border: 0; border-radius: 10px; display: block; min-height: 560px; background: var(--bg); }
+.figcap { font-size: 13.5px; color: var(--muted); margin: -4px 0 0; }
+.goto { align-self: flex-start; font: 500 13.5px var(--font-ui); color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.goto:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.gotos { display: flex; flex-wrap: wrap; gap: 8px; }
+.res svg { width: 100%; max-width: 640px; height: auto; display: block; }
+.res .b { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; fill: none; }
+.res .d { stroke-dasharray: 4 5; }
+.res .dot { fill: var(--spin-a); }
+.res .half { fill: var(--spin-a); opacity: .55; }
+.res text { font-family: var(--font-ui); fill: var(--muted); font-size: 13px; }
+.res .num { font-family: var(--font-num); font-size: 11px; fill: var(--muted); }
+.res .hf { font-family: var(--font-ui); font-size: 16px; font-weight: 600; fill: var(--spin-a); }
+.res .big { fill: var(--ink); font-size: 14px; font-weight: 500; }
+.scheme { display: flex; flex-direction: column; gap: 6px; }
+.scheme .st { font-size: 13px; color: var(--muted); font-weight: 500; }
+.scheme .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--ink); }
+.mol { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.mol svg { width: auto; height: auto; max-width: 100%; transform-origin: center; }
+.mol .nm { font-size: 12.5px; color: var(--muted); text-align: center; max-width: 220px; }
+.mol .nm b { color: var(--ink); font-weight: 500; }
+.arrow { font: 500 13px var(--font-ui); color: var(--muted); white-space: nowrap; }
+.check { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.check .q { font-weight: 600; font-size: 14.5px; }
+.check .q::before { content: "Check yourself  "; color: var(--accent); font-weight: 600; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-right: 6px; }
+.opt { text-align: left; font: 400 14.5px var(--font-ui); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.opt.right { border-color: #2f8f46; background: color-mix(in srgb, #2f8f46 12%, transparent); }
+.opt.wrong { border-color: #c0453a; background: color-mix(in srgb, #c0453a 10%, transparent); }
+.fb { font-size: 14px; font-family: var(--font-read); }
+.fb.ok b { color: #2f8f46; } .fb.no b { color: #c0453a; }
+.stepper { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.stepper .mols { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; min-height: 140px; }
+.stepper .stxt { font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; max-width: 68ch; margin: 0; }
+.stepper .nav { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.btn { font: 500 13.5px var(--font-ui); color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 13px; cursor: pointer; }
+.btn.ghost { color: var(--accent); background: transparent; }
+.btn:disabled { opacity: .45; cursor: default; }
+.tryit { border: 1px dashed var(--accent); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.tryit .q { font-weight: 600; }
+.tryit .q::before { content: "Try it  "; color: var(--accent); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-right: 6px; }
+.tryit .ans { font-family: var(--font-read); font-size: 15.5px; line-height: 1.55; }
+/* slides */
+.slide { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; aspect-ratio: 16 / 9; padding: 6% 7%; display: flex; flex-direction: column; justify-content: center; gap: 18px; position: relative; }
+.slide h3 { margin: 0; font-size: clamp(20px, 3.4vw, 32px); font-weight: 600; }
+.slide .sb { font-family: var(--font-read); font-size: clamp(16px, 2.4vw, 23px); line-height: 1.55; }
+.slide .count { position: absolute; right: 16px; bottom: 12px; font: 400 12px var(--font-num); color: var(--muted); }
+.blank { font: inherit; font-family: var(--font-ui); font-size: .9em; width: 8.5em; border: 0; border-bottom: 2px solid var(--accent); background: transparent; color: var(--ink); text-align: center; padding: 0 2px; }
+.blank.good { border-color: #2f8f46; color: #2f8f46; } .blank.bad { border-color: #c0453a; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bar .note { font-size: 13px; color: var(--muted); }
+/* listen */
+.transcript { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; max-height: 520px; overflow: auto; }
+.line { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 7px 9px; border-radius: 8px; cursor: pointer; }
+.line:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.line .who { font: 600 12.5px var(--font-ui); color: var(--accent); padding-top: 2px; }
+.line.S .who { color: var(--spin-a); }
+.line .say { font-family: var(--font-read); font-size: 15.5px; line-height: 1.5; }
+.line.now { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+/* mind map */
+.mapwrap { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; height: 600px; overflow: hidden; position: relative; touch-action: none; cursor: grab; }
+.mapwrap:active { cursor: grabbing; }
+.mapwrap svg { width: 100%; height: 100%; display: block; }
+.mapwrap .tools { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; }
+.mapwrap .tools button { min-width: 32px; height: 30px; font: 500 13px var(--font-ui); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
+.node rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.2; }
+.node.cat rect { stroke: var(--accent); stroke-width: 1.6; }
+.node.root rect { fill: var(--accent); stroke: var(--accent); }
+.node.root text { fill: var(--accent-ink); font-weight: 600; }
+.node text { font: 500 14px var(--font-ui); fill: var(--ink); pointer-events: none; }
+.node { cursor: pointer; }
+.node:hover rect { stroke: var(--accent); }
+.link { fill: none; stroke: var(--line); stroke-width: 1.6; }
+/* quiz */
+.qcard { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.qcard .qq { font-weight: 600; font-size: 15px; }
+.qcard .qq .n { font-family: var(--font-num); color: var(--muted); margin-right: 6px; font-weight: 500; }
+.score { font-size: 15px; font-weight: 500; }
+.review { font: 500 13px var(--font-ui); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+footer.ly-credit { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+footer.ly-credit p { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 90ch; overflow-wrap: anywhere; }
+footer.ly-credit a { color: var(--accent); }
+.sr { position: absolute; left: -9999px; }
+@media (max-width: 640px) {
+  .ly-prefs .lab { min-width: 0; width: 100%; }
+  .part { padding: 14px; }
+  .line { grid-template-columns: 1fr; gap: 2px; }
+  .slide { aspect-ratio: auto; min-height: 300px; }
+}
+/* ---- open-text additions ---- */
+.offbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.offbtn { font: 500 13px var(--font-ui); color: var(--accent); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; text-decoration: none; }
+.offbtn:hover { border-color: var(--accent); }
+.offnote { font-size: 12.5px; color: var(--muted); }
+.print-only { display: none; }
+@media print {
+  .offbar { display: none !important; }
+  .print-only { display: block !important; break-before: page; }
+  .print-only h2 { font-size: 18px; margin: 0 0 8px; }
+  .print-only ol { padding-left: 22px; }
+  .print-only li { margin-bottom: 10px; font-family: var(--font-read); font-size: 14px; }
+  .print-only .key { break-before: page; }
+  .ly-credit { break-before: avoid; }
+}
+
+.dimwrap { overflow-x: auto; padding: 6px 2px; margin: 2px 0 10px; }
+.dim { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 10px; font-family: var(--font-num); font-size: 15px; color: var(--ink); }
+.dim > span { white-space: nowrap; }
+.dim .frac { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; }
+.dim .frac .top { padding: 0 8px 4px; border-bottom: 2px solid var(--ink); }
+.dim .frac .bot { padding: 4px 8px 0; }
+.dim .dop { color: var(--muted); }
+.dim .dres { font-weight: 600; }
+.dim .x { position: relative; }
+.dim .x::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; border-top: 2px solid #c0453a; transform: rotate(-14deg); }
+.dnote { font-size: 13px; color: var(--muted); font-family: var(--font-ui); margin-top: 4px; }
+.calc .steps { overflow-x: auto; padding: 4px 2px; }
+
+.drill { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: color-mix(in srgb, var(--accent) 4%, var(--panel)); }
+.drill h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--accent); }
+.drill .dq { margin: 0; font-family: var(--font-read); font-size: 16px; }
+.drill .drow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.drill input { font: 500 16px var(--font-num); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; width: 12em; }
+.drill .unit { font-size: 14px; color: var(--muted); margin-right: 6px; }
+.drill .tally { font-size: 13px; color: var(--muted); }
+.drill .dsteps div { font-family: var(--font-num); font-size: 14px; margin-top: 4px; overflow-x: auto; }
+.drill .note { font-size: 12.5px; color: var(--muted); margin: 0; }
+@media print { .drill { display: none !important; } }
+
+.prose .eq, .eq { font-family: var(--font-num); font-size: 14.5px; background: color-mix(in srgb, var(--accent) 7%, var(--panel)); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; max-width: 68ch; overflow-x: auto; }
+.prose ol { margin: 0 0 10px; padding-left: 22px; }
+.prose ol li { font-family: var(--font-read); font-size: 16px; line-height: 1.6; margin-bottom: 4px; }
+.calc { border: 1px solid var(--accent); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 16px; }
+.calc h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--accent); }
+.calc .inputs { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
+.calc label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.calc input { font: 500 17px var(--font-num); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 12em; }
+.calc input.g { width: 7em; }
+.calc .unit { font: 400 14px var(--font-ui); color: var(--muted); margin-left: 6px; }
+.calc .presets { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--muted); align-items: center; }
+.calc .presets button { font: 500 12.5px var(--font-num); background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.calc .presets button:hover { border-color: var(--accent); }
+.calc .err { color: #c0453a; font-size: 14px; }
+.calc table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.calc th { text-align: right; font-weight: 500; font-size: 12px; color: var(--muted); padding: 4px 8px; border-bottom: 1px solid var(--line); }
+.calc th:first-child, .calc td:first-child { text-align: left; }
+.calc td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--line); font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc tr.total td { font-weight: 600; border-bottom: 0; }
+.calc .pct { display: inline-block; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-left: 6px; opacity: .75; }
+.calc .steps { display: flex; flex-direction: column; gap: 6px; }
+.calc .steps div { font-family: var(--font-num); font-size: 14px; overflow-x: auto; }
+.calc .note { font-size: 12.5px; color: var(--muted); margin: 0; }
+.tablewrap { overflow-x: auto; }
+.roadmap { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; max-width: 720px; }
+.roadmap .box { border: 2px solid var(--accent); border-radius: 10px; padding: 12px 8px; text-align: center; font-weight: 600; font-size: 16px; background: var(--panel); }
+.roadmap .box small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.roadmap .link { display: flex; flex-direction: column; align-items: center; gap: 2px; font: 400 12px var(--font-num); color: var(--muted); text-align: center; }
+.roadmap .link .ar { font-size: 20px; color: var(--ink); line-height: 1; }
+@media (max-width: 640px) { .roadmap { grid-template-columns: 1fr; } .roadmap .link { flex-direction: row; gap: 8px; justify-content: center; } }
+.worked { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.worked h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.worked .step { font-family: var(--font-read); font-size: 15.5px; line-height: 1.6; border-left: 3px solid var(--accent); padding-left: 10px; }
+.worked .step[hidden] { display: none; }
+.worked .nav { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
+@media print {
+  body { background: #fff; color: #000; padding: 0; }
+  .ly-prefs, .ly-modes, .ly-toc, .gotos, .goto, .btn, .worked .nav, .calc, #view-slides, #view-listen, #view-map, #view-quiz { display: none !important; }
+  #view-read { display: flex !important; }
+  .worked .step[hidden] { display: block !important; }
+  .part { break-inside: avoid-page; border-color: #999; }
+  .check .opt { border-color: #999; }
+}
+/* ---- Chapter 2 additions ---- */
+.prose table.t { border-collapse: collapse; font-family: var(--font-ui); font-size: 14.5px; margin: 2px 0 12px; }
+.prose table.t th { text-align: left; font-weight: 600; font-size: 12.5px; color: var(--muted); padding: 5px 12px 5px 8px; border-bottom: 2px solid var(--line); }
+.prose table.t td { padding: 5px 12px 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose p.eq { font-family: var(--font-num); font-size: 14.5px; line-height: 1.5; }
+.dim .dop { font-family: var(--font-ui); }
+.drill .dopts { display: flex; flex-direction: column; gap: 6px; }
+.drill .dopts:empty { display: none; }
+.drill .opt .dim { font-size: 14px; }
+.drill .dsteps .eq { display: inline-block; }
+.ruler .rulerfig { overflow-x: auto; }
+.ruler svg { display: block; width: 100%; min-width: 520px; max-width: 700px; height: auto; }
+.ruler .bar { fill: var(--spin-a); opacity: .8; }
+.ruler .body { fill: color-mix(in srgb, var(--phase-b) 22%, var(--panel)); stroke: var(--muted); stroke-width: 1; }
+.ruler .tick { stroke: var(--ink); stroke-width: 1.2; }
+.ruler text { font: 500 13px var(--font-num); fill: var(--ink); }
+.ruler text.cm { font-size: 11px; fill: var(--muted); }
+.ruler .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ruler input { width: 7em; }
+/* word problems that students set up themselves */
+.wp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px 18px; }
+.wp-steps li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; font-size: 13.5px; line-height: 1.4; }
+.wp-steps .num { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font: 600 12.5px var(--font-num); color: var(--muted); }
+.wp-steps li.done .num { background: #2f8f46; border-color: #2f8f46; color: #fff; }
+.wp-steps li.now .num { border-color: var(--accent); color: var(--accent); }
+.wp-steps li.now { font-weight: 600; }
+.wp-picker { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.wp-picker .grp { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.wp-picker .grp > span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.wp .pick { min-width: 32px; height: 32px; border-radius: 16px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); font: 600 13px var(--font-num); cursor: pointer; }
+.wp .pick:hover { border-color: var(--accent); }
+.wp .pick[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.wp .pick.done { border-color: #2f8f46; color: #2f8f46; }
+.wp .pick.done[aria-current="true"] { background: #2f8f46; color: #fff; }
+.wp-text { margin: 0; font-family: var(--font-read); font-size: 16.5px; line-height: 1.6; max-width: 68ch; }
+.wp .tap { font: 600 15px var(--font-ui); color: var(--ink); border: 1.5px dashed var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); border-radius: 6px; padding: 0 6px; cursor: pointer; line-height: 1.4; }
+.wp .tap:hover { border-style: solid; }
+.wp .tap.used { border-style: solid; border-color: #2f8f46; background: color-mix(in srgb, #2f8f46 12%, transparent); }
+.wp-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 10px; min-height: 76px; font-family: var(--font-num); font-size: 16px; padding: 6px 2px; }
+.wp-chain .op { color: var(--muted); }
+.wp-chain .empty { font-family: var(--font-ui); font-size: 14px; color: var(--muted); }
+.wp-chain .qty { white-space: nowrap; }
+.wp-chain .u { position: relative; display: inline-block; padding: 0 1px; }
+.wp-chain .u.x { color: var(--muted); }
+.wp-chain .u.x::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; border-top: 2px solid #c0453a; transform: rotate(-11deg); }
+.wp-chain .frac { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; }
+.wp-chain .frac .top { padding: 0 8px 4px; border-bottom: 2px solid var(--ink); }
+.wp-chain .frac .bot { padding: 4px 8px 0; }
+.wp-chain button.flip { font: inherit; color: inherit; background: transparent; border: 1.5px dashed transparent; border-radius: 8px; padding: 3px 2px; cursor: pointer; }
+.wp-chain button.flip:hover, .wp-chain button.flip:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.wp-chain .fwrap { position: relative; display: inline-flex; }
+.wp-chain .rm { position: absolute; top: -11px; right: -9px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font: 600 11px/1 var(--font-ui); display: grid; place-items: center; padding: 0; cursor: pointer; }
+.wp-chain .rm:hover { color: #c0453a; border-color: #c0453a; }
+.wp-chain .ans { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.wp-chain .ans input { width: 8.5em; }
+.wp-chain .ans input.ok { border-color: #2f8f46; background: color-mix(in srgb, #2f8f46 12%, var(--bg)); }
+.wp-status { margin: 0; padding: 8px 12px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 9%, transparent); font-size: 14px; }
+.wp-status.good { background: color-mix(in srgb, #2f8f46 14%, transparent); font-weight: 600; }
+.wp-status.warn { background: color-mix(in srgb, var(--phase-b) 20%, transparent); }
+.wp-label { font: 600 12px var(--font-ui); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.wp-tray { display: flex; flex-wrap: wrap; gap: 8px; }
+.wp .eqchip { display: flex; flex-direction: column; align-items: flex-start; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; text-align: left; }
+.wp .eqchip:hover { border-color: var(--accent); }
+.wp .eqchip.local { border-color: var(--accent); }
+.wp .eqchip .e { font: 500 14px var(--font-num); white-space: nowrap; }
+.wp .eqchip .t { font-size: 11px; color: var(--muted); }
+.wp-sol { border-left: 3px solid var(--accent); padding-left: 12px; }
+.wp-sol ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+.wp [hidden] { display: none !important; }
+@media (max-width: 640px) { .wp-steps { grid-template-rows: none; grid-auto-flow: row; } }
+@media print { .ruler, .wp { display: none !important; } }
+</style>
+</head>
+<body>
+<main class="ly">
+  <header class="ly-top">
+    <div class="kicker" id="kicker"></div>
+    <h1 id="title"></h1>
+    <div class="offbar" id="offbar">
+      <a class="offbtn" id="dl" href="./index.html" download="CHM 1025 Chapter 2 Chemistry and Measurements.html">&#8595; Download this chapter</a>
+      <button class="offbtn" id="printbtn" type="button">&#9113; Print or save as PDF</button>
+      <a class="offbtn" id="bookbtn" href="../index.html">All chapters, whole-book download, and install</a>
+      <span class="offnote" id="offnote"></span>
+    </div>
+  </header>
+
+  <section class="ly-prefs" aria-label="Make it yours">
+    <div class="row" role="group" aria-labelledby="lab-int">
+      <span class="lab" id="lab-int">Explain it with examples from</span>
+      <span id="interests" class="row"></span>
+    </div>
+    <div class="row" role="group" aria-labelledby="lab-lvl">
+      <span class="lab" id="lab-lvl">Reading style</span>
+      <button class="chip" data-level="book" aria-pressed="true">Textbook</button>
+      <button class="chip" data-level="plain" aria-pressed="false">Plain language</button>
+    </div>
+  </section>
+
+  <nav class="ly-modes" role="tablist" aria-label="Ways to study this chapter">
+    <button role="tab" data-mode="read" aria-selected="true">Read</button>
+    <button role="tab" data-mode="slides" aria-selected="false">Slides</button>
+    <button role="tab" data-mode="listen" aria-selected="false">Listen</button>
+    <button role="tab" data-mode="map" aria-selected="false">Mind map</button>
+    <button role="tab" data-mode="quiz" aria-selected="false">Quiz</button>
+  </nav>
+
+  <section class="ly-view on" id="view-read" role="tabpanel" aria-label="Read">
+    <div class="ly-toc" id="toc"></div>
+    <div id="parts" style="display:flex;flex-direction:column;gap:16px"></div>
+  </section>
+
+  <section class="ly-view" id="view-slides" role="tabpanel" aria-label="Slides">
+    <div class="slide" id="slide" aria-live="polite"></div>
+    <div class="bar">
+      <button class="btn ghost" id="sprev">&larr; Back</button>
+      <button class="btn ghost" id="snext">Next &rarr;</button>
+      <button class="btn" id="scheck">Check my blanks</button>
+      <button class="btn ghost" id="sshow">Show answers</button>
+      <button class="btn ghost" id="ssay">&#9654; Narrate</button>
+    </div>
+    <p class="bar note" style="margin:0" id="snote">Fill in the blanks, then check.</p>
+  </section>
+
+  <section class="ly-view" id="view-listen" role="tabpanel" aria-label="Listen">
+    <div class="bar">
+      <button class="btn" id="lplay">&#9654; Play the conversation</button>
+      <button class="btn ghost" id="lstop">Stop</button>
+      <span class="note" id="lnote">A professor and a student talk through this chapter, including the most common mistakes. Click any line to start there.</span>
+    </div>
+    <div class="transcript" id="transcript"></div>
+  </section>
+
+  <section class="ly-view" id="view-map" role="tabpanel" aria-label="Mind map">
+    <p class="bar note" style="margin:0">Click a topic to fold or unfold it. Click a detail to jump to that part of the reading. Drag to move; use + and &minus; to zoom.</p>
+    <div class="mapwrap" id="mapwrap">
+      <svg id="map" aria-label="Mind map of this chapter"><g id="mapg"></g></svg>
+      <div class="tools"><button id="mzin" aria-label="Zoom in">+</button><button id="mzout" aria-label="Zoom out">&minus;</button><button id="mfit">Fit</button></div>
+    </div>
+  </section>
+
+  <section class="ly-view" id="view-quiz" role="tabpanel" aria-label="Quiz">
+    <div class="score" id="score" aria-live="polite"></div>
+    <div id="quiz" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="bar"><button class="btn ghost" id="qreset">Start over</button></div>
+  </section>
+
+  <section class="print-only" id="printquiz" aria-hidden="true"></section>
+
+  <footer class="ly-credit">
+    <p><b>Topics follow</b> <i>Chemistry 2e</i> by Paul Flowers, Klaus Theopold, Richard Langley, and William R. Robinson, Sections <a href="https://openstax.org/books/chemistry-2e/pages/1-4-measurements">1.4</a>, <a href="https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision">1.5</a>, and <a href="https://openstax.org/books/chemistry-2e/pages/1-6-mathematical-treatment-of-measurement-results">1.6</a>, © OpenStax (Rice University). Access for free at <a href="https://openstax.org/books/chemistry-2e/pages/1-introduction">https://openstax.org/books/chemistry-2e/pages/1-introduction</a>.</p>
+    <p><b>What is new here:</b> the text, examples, and problems on this page were written new for an introductory course, at two reading levels and in this course's chapter order; no OpenStax text or figures are copied. The page adds a ruler-reading tool, practice problems that generate new numbers, word problems that students set up themselves, check-yourself questions, slides, an audio conversation, a mind map, and a quiz. Written by John Picione, Daytona State College, with the help of generative AI. This chapter is shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; its code is MIT-licensed.</p>
+    <p><b>Values:</b> the metric to U.S. equalities are the rounded values used in most introductory chemistry courses (three significant figures; 2.54 cm = 1 in is exact). Densities are typical handbook values. /*VOICE_NOTE*/Every worked setup on this page is rechecked by <a href="https://github.com/NeoGio73/CHM1025/tree/main/open-text/ch02-chemistry-and-measurements/source">source/check_values.py</a>. Not affiliated with or endorsed by OpenStax.</p>
+  </footer>
+</main>
+<script id="lesson" type="application/json">/*DATA:content.json*/</script>
+<script id="audio-ok" type="application/json">/*AUDIO*/</script>
+<script>
+/*EMBED*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var L = JSON.parse(document.getElementById("lesson").textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  L.section = L.chapter;
+  $("kicker").innerHTML = esc(L.course) + " · Follows OpenStax <i>Chemistry 2e</i>, Sections " + L.sources.map(function (s) { return '<a href="' + s.url + '">' + esc(s.label.split(" ")[0]) + "</a>"; }).join(", ");
+  document.title = L.chapter + " " + L.title + ": Study It Your Way";
+  // ---------- preferences (kept in this browser only) ----------
+  var prefs = { interest: "book", level: "book" };
+  try { var saved = JSON.parse(localStorage.getItem("ly-chm1025-ch02") || "{}"); if (saved.interest) prefs.interest = saved.interest; if (saved.level) prefs.level = saved.level; } catch (e) {}
+  function savePrefs() { try { localStorage.setItem("ly-chm1025-ch02", JSON.stringify(prefs)); } catch (e) {} }
+
+  $("title").textContent = L.chapter + ": " + L.title;
+
+  var ib = $("interests");
+  L.interests.forEach(function (it) {
+    var b = el("button", "chip", it.label); b.setAttribute("data-interest", it.id);
+    b.addEventListener("click", function () { prefs.interest = it.id; savePrefs(); fillText(); syncPrefs(); });
+    ib.appendChild(b);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) {
+    b.addEventListener("click", function () { prefs.level = b.getAttribute("data-level"); savePrefs(); fillText(); syncPrefs(); });
+  });
+  function syncPrefs() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-interest]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-interest") === prefs.interest)); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-level]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-level") === prefs.level)); });
+  }
+
+  // ---------- modes ----------
+  var stopAudio = function () {};
+  function setMode(m) {
+    stopAudio();
+    Array.prototype.forEach.call(document.querySelectorAll(".ly-modes button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-mode") === m)); });
+    ["read", "slides", "listen", "map", "quiz"].forEach(function (v) { $("view-" + v).classList.toggle("on", v === m); });
+    if (m === "map") fitMap();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".ly-modes button"), function (b) {
+    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
+  });
+  function goPart(id) {
+    setMode("read");
+    var t = $(id); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+
+  // ---------- checks ----------
+  function checkBlock(c) {
+    var box = el("div", "check"); box.appendChild(el("div", "q", c.q));
+    var fb = el("div", "fb");
+    c.options.forEach(function (o) {
+      var b = el("button", "opt", o.t);
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(box.querySelectorAll(".opt"), function (x) { x.classList.remove("right", "wrong"); });
+        b.classList.add(o.ok ? "right" : "wrong");
+        fb.className = "fb " + (o.ok ? "ok" : "no");
+        fb.innerHTML = "<b>" + (o.ok ? "Yes. " : "Try again. ") + "</b>" + o.fb;
+      });
+      box.appendChild(b);
+    });
+    box.appendChild(fb);
+    return box;
+  }
+
+
+  // ---------- numbers and significant figures ----------
+  function sigfigs(s) {
+    s = String(s).trim().replace(/^[+\-−]/, "");
+    var d = s.indexOf(".") >= 0 ? s.replace(".", "").replace(/^0+/, "") : s.replace(/^0+/, "").replace(/0+$/, "");
+    return Math.max(d.length, 1);
+  }
+  var SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+  function sup(n) { return String(n).split("").map(function (c) { return SUP[c]; }).join(""); }
+  function sci(r, n) {
+    var e = Math.floor(Math.log10(Math.abs(r))), m = (r / Math.pow(10, e)).toFixed(n - 1);
+    if (Math.abs(parseFloat(m)) >= 10) { m = (parseFloat(m) / 10).toFixed(n - 1); e += 1; }
+    return m + " × 10" + sup(e);
+  }
+  // x rounded to n significant figures, written the way a student should write it
+  function fmt(x, n) {
+    if (!isFinite(x)) return "—";
+    if (x === 0) return "0";
+    var r = Number(x.toPrecision(n)), e = Math.floor(Math.log10(Math.abs(r)));
+    if (e >= 5 || e < -4) return sci(r, n);
+    var dec = n - 1 - e, s = dec >= 0 ? r.toFixed(dec) : String(Math.round(r));
+    return sigfigs(s) === n ? s : sci(r, n);
+  }
+  function rawNum(x) { return String(Number(x.toPrecision(7))); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function ri(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = ri(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  // a typed answer: its value, its significant figures, and its decimal places
+  function parseAns(str, unit) {
+    var s = String(str).trim().replace(/,/g, "").replace(/−/g, "-");
+    if (unit && s.toLowerCase().slice(-unit.length) === unit.toLowerCase()) s = s.slice(0, s.length - unit.length).trim();
+    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, function (run) { return "^" + run.split("").map(function (c) { return "0123456789-"["⁰¹²³⁴⁵⁶⁷⁸⁹⁻".indexOf(c)]; }).join(""); });
+    var m = s.match(/^([+\-]?(?:\d+\.?\d*|\.\d+))\s*(?:[x×*·]\s*10\s*\^?\s*\(?([+\-]?\d+)\)?|e\s*([+\-]?\d+))?$/i);
+    if (!m) return null;
+    var exp = m[2] !== undefined ? parseInt(m[2], 10) : (m[3] !== undefined ? parseInt(m[3], 10) : 0);
+    var dot = m[1].indexOf(".");
+    return { value: parseFloat(m[1]) * Math.pow(10, exp), sf: sigfigs(m[1]), dec: dot < 0 ? 0 : m[1].length - dot - 1, plain: exp === 0 };
+  }
+  // value and significant figures both have to be right
+  function checkSF(str, exact, n, unit) {
+    var a = parseAns(str, unit);
+    if (!a || !isFinite(a.value)) return { ok: false, msg: "Type a number, for example 12.5 or 1.25 × 10^3." };
+    var r = Number(exact.toPrecision(n)), place = Math.pow(10, Math.floor(Math.log10(Math.abs(r))) - n + 1);
+    var near = Math.abs(a.value - exact) <= 0.5 * place * (1 + 1e-6);
+    if (a.sf === n && near) return { ok: true, msg: "" };
+    var fewer = a.sf < n && Math.abs(a.value - Number(exact.toPrecision(a.sf))) <= Math.abs(exact) * 1e-9;
+    if ((a.sf > n && near) || fewer) {
+      return { ok: false, msg: "The value is right, but your answer has " + a.sf + " significant figure" + (a.sf === 1 ? "" : "s") + ". It should have " + n + "." + (fmt(exact, n).indexOf("×") >= 0 ? " Write it in scientific notation." : "") };
+    }
+    return { ok: false, msg: "" };
+  }
+
+  // ---------- worked examples, one step at a time ----------
+  function worked(id) {
+    var w = L.worked[id], box = el("div", "worked"); box.appendChild(el("h3", null, w.title));
+    var steps = w.steps.map(function (s, i) {
+      var html = typeof s === "string" ? s : s.text + '<div class="dimwrap">' + dimHTML(L.calcs[s.calc]) + "</div>";
+      var d = el("div", "step", html); if (i > 0) d.hidden = true; box.appendChild(d); return d;
+    });
+    var nav = el("div", "nav"), next = el("button", "btn", "Next step &rarr;"), all = el("button", "btn ghost", "Show all"), lab = el("span");
+    nav.appendChild(next); nav.appendChild(all); nav.appendChild(lab); box.appendChild(nav);
+    var shown = 1;
+    function sync() { steps.forEach(function (s, i) { s.hidden = i >= shown; }); next.disabled = all.disabled = shown >= steps.length; lab.textContent = "Step " + shown + " of " + steps.length; }
+    next.addEventListener("click", function () { shown++; sync(); });
+    all.addEventListener("click", function () { shown = steps.length; sync(); });
+    sync();
+    return box;
+  }
+
+  // ---------- dimensional analysis, set up in full ----------
+  // c = { start: [value, unit], factors: [[[top value, top unit], [bottom value, bottom unit]], ...], result: [value, unit] }
+  // Units that appear on top and on the bottom are struck through with a line.
+  function dimHTML(c) {
+    var tops = [{ u: c.start[1], k: "s" }], bots = [];
+    c.factors.forEach(function (f, i) { tops.push({ u: f[0][1], k: "t" + i }); bots.push({ u: f[1][1], k: "b" + i }); });
+    var gone = {};
+    bots.forEach(function (b) {
+      for (var j = 0; j < tops.length; j++) if (!gone[tops[j].k] && tops[j].u === b.u) { gone[tops[j].k] = gone[b.k] = true; break; }
+    });
+    function u(text, key) { return gone[key] ? '<span class="x">' + text + "</span>" : "<span>" + text + "</span>"; }
+    var h = '<span class="dim" role="math"><span class="dterm">' + c.start[0] + " " + u(c.start[1], "s") + "</span>";
+    c.factors.forEach(function (f, i) {
+      h += '<span class="dop">×</span><span class="frac"><span class="top">' + f[0][0] + " " + u(f[0][1], "t" + i) + '</span><span class="bot">' + f[1][0] + " " + u(f[1][1], "b" + i) + "</span></span>";
+    });
+    return h + '<span class="dend"><span class="dop">=</span> <span class="dres">' + c.result[0] + " " + c.result[1] + "</span></span></span>";
+  }
+  function D(start, factors, result) { return dimHTML({ start: start, factors: factors, result: result }); }
+  function fracHTML(top, bot) { return '<span class="dim"><span class="frac"><span class="top">' + top + '</span><span class="bot">' + bot + "</span></span></span>"; }
+
+  // ---------- practice problems (new numbers every time) ----------
+  // a random measurement with exactly n significant figures, between lo and hi
+  function rv(lo, hi, n) {
+    for (var k = 0; k < 200; k++) {
+      var s = (lo * Math.pow(hi / lo, Math.random())).toPrecision(n);
+      if (s.indexOf("e") < 0 && sigfigs(s) === n) return s;
+    }
+    return lo.toPrecision(n);
+  }
+  var METRIC = [   // 1 big unit = n small units (all exact)
+    ["km", 1000, "m"], ["m", 100, "cm"], ["m", 1000, "mm"], ["cm", 10, "mm"],
+    ["kg", 1000, "g"], ["g", 1000, "mg"], ["mg", 1000, "µg"],
+    ["L", 1000, "mL"], ["L", 10, "dL"], ["dL", 100, "mL"]
+  ];
+  var USM = [      // metric to U.S. equalities; only 2.54 cm = 1 in is exact
+    ["1", "in", "2.54", "cm", true], ["1", "kg", "2.20", "lb"], ["1", "lb", "454", "g"], ["1", "L", "1.06", "qt"],
+    ["1", "qt", "946", "mL"], ["1", "km", "0.621", "mi"], ["1", "m", "39.4", "in"], ["1", "m", "1.09", "yd"]
+  ];
+  var DENS = [["ethanol", "0.79", "mL"], ["olive oil", "0.92", "mL"], ["milk", "1.04", "mL"], ["mercury", "13.6", "mL"],
+    ["aluminum", "2.70", "cm³"], ["iron", "7.86", "cm³"], ["copper", "8.92", "cm³"], ["silver", "10.5", "cm³"], ["lead", "11.3", "cm³"], ["gold", "19.3", "cm³"]];
+  var QUANT = ["length", "mass", "volume", "temperature", "time"];
+  var MEASURED = [
+    ["A nurse draws up 2.5 mL of a vaccine.", 2], ["A newborn has a mass of 3.4 kg.", 1], ["A swimming pool is 25 m long.", 0],
+    ["A freezer is set to −18 °C.", 3], ["A sprinter finishes in 10.8 s.", 4], ["A soda bottle holds 2 L.", 2],
+    ["A tablet contains 500 mg of acetaminophen.", 1], ["A pencil is 19 cm long.", 0], ["Liquid nitrogen boils at 77 K.", 3],
+    ["A lab timer is set for 15 min.", 4], ["A blood sample is 5.0 mL.", 2], ["A bag of sugar is 2.27 kg.", 1],
+    ["A cell is 12 µm across.", 0], ["The reaction ran for 2.5 h.", 4], ["A water bath is held at 37 °C.", 3]
+  ];
+  var EXACTQ = [
+    ["12 eggs in one carton", 1, "Counted items are exact."], ["A mass of 4.25 g on a balance", 0, "Anything read from a measuring tool is a measured number."],
+    ["1 kg = 1000 g", 1, "An equality inside the metric system is a definition, so it is exact."], ["A height of 1.75 m", 0, "It was measured with a tool, so its last digit is estimated."],
+    ["8 students in a lab group", 1, "Counted items are exact."], ["A volume of 25.0 mL in a graduated cylinder", 0, "It was read from a measuring tool."],
+    ["1 ft = 12 in", 1, "An equality inside the U.S. system is a definition, so it is exact."], ["A temperature of 37.2 °C", 0, "It was read from a thermometer."],
+    ["60 s in 1 min", 1, "It is a definition, so it is exact."], ["A time of 9.58 s for a 100 m race", 0, "It was measured with a timer."],
+    ["4 tires on a car", 1, "Counted items are exact."], ["A density of 0.92 g/mL", 0, "Density comes from two measurements, mass and volume."],
+    ["2.54 cm = 1 in", 1, "This equality is exact by definition."], ["3 tablets in one dose", 1, "Counted items are exact."]
+  ];
+  var PREFIX = [["mega", "M", "1 000 000 (a million)"], ["kilo", "k", "1000 (a thousand)"], ["deci", "d", "0.1 (one-tenth)"], ["centi", "c", "0.01 (one-hundredth)"],
+    ["milli", "m", "0.001 (one-thousandth)"], ["micro", "µ", "0.000 001 (one-millionth)"], ["nano", "n", "0.000 000 001 (one-billionth)"], ["giga", "G", "1 000 000 000 (a billion)"]];
+  var PLACE = ["ones", "tenths", "hundredths", "thousandths"];
+  function limit(list) {   // which measured numbers have the fewest significant figures
+    var m = Math.min.apply(null, list.map(sigfigs)), who = list.filter(function (s) { return sigfigs(s) === m; });
+    return { n: m, text: who.join(" and ") + (who.length > 1 ? " each have " : " has ") + m + " significant figure" + (m === 1 ? "" : "s") + ", the fewest" };
+  }
+  function explainSF(s) {
+    var co = s.split(" ×")[0], out = [];
+    if (s.indexOf("×") >= 0) out.push("In scientific notation, every digit in the coefficient " + co + " is significant.");
+    else {
+      if (/^0\.0*[1-9]/.test(co)) out.push("The zeros in front of the first nonzero digit only hold the decimal place, so they are not significant.");
+      if (/[1-9]0+[1-9]/.test(co.replace(".", ""))) out.push("Zeros between nonzero digits are significant.");
+      if (co.indexOf(".") >= 0 && /0$/.test(co)) out.push("Zeros at the end of a number that has a decimal point are significant.");
+      if (co.indexOf(".") < 0 && /0$/.test(co)) out.push("Zeros at the end of a large number with no decimal point are placeholders, so they are not significant.");
+      if (!out.length) out.push("Every nonzero digit is significant.");
+    }
+    return out;
+  }
+  function makeProblem(kind) {
+    var d = function () { return String(ri(1, 9)); }, z = function () { return String(ri(0, 9)); };
+    var unit = pick(["g", "mL", "m", "cm", "kg", "L"]);
+    var a, b, c, n, s, e, x, ans, lim, steps, row, opts, i;
+    if (kind === "whatmeasured") {
+      row = pick(MEASURED);
+      return { q: row[0] + " What is being measured?", options: QUANT, a: row[1], steps: ["The unit tells you: meters measure length, grams measure mass, liters measure volume, degrees Celsius and kelvins measure temperature, and seconds measure time. Prefixes (milli, centi, kilo, micro) and other time units (min, h) do not change what is being measured."] };
+    }
+    if (kind === "sfcount") {
+      s = pick([
+        function () { return "0.00" + d() + z() + "0"; }, function () { return d() + "0" + d() + "." + d(); },
+        function () { return d() + d() + "00"; }, function () { return d() + ".0" + d() + "0"; },
+        function () { return d() + "." + z() + "0 × 10" + sup(pick([3, 4, 5, -3])); }, function () { return "0.0" + d() + "0" + d(); },
+        function () { return d() + "0.0"; }, function () { return d() + z() + d() + "000"; }, function () { return d() + "." + d() + d() + d(); },
+        function () { return "0." + d() + "0"; }
+      ])();
+      n = sigfigs(s.split(" ×")[0]);
+      return { q: "How many significant figures are in the measurement " + s + " " + unit + "?", unit: "significant figures", type: "exact", ans: n, ansText: String(n),
+        steps: explainSF(s).concat(["<b>" + s + " " + unit + " has " + n + " significant figure" + (n === 1 ? "" : "s") + ".</b>"]) };
+    }
+    if (kind === "exact") {
+      row = pick(EXACTQ);
+      return { q: "Is this a measured number or an exact number? <b>" + row[0] + "</b>", options: ["Measured number", "Exact number"], a: row[1], steps: [row[2]] };
+    }
+    if (kind === "round") {
+      for (;;) {
+        var digs = d() + z() + z() + z() + z() + d(); n = ri(2, 4);
+        if (digs.charAt(n) === "5") continue;
+        s = pick([digs.slice(0, 1) + "." + digs.slice(1), digs.slice(0, 2) + "." + digs.slice(2), digs.slice(0, 3) + "." + digs.slice(3), "0.0" + digs, "0.00" + digs, digs.slice(0, 4) + "." + digs.slice(4)]);
+        break;
+      }
+      x = parseFloat(s); ans = fmt(x, n);
+      var cut = digs.charAt(n);
+      return { q: "Round " + s + " " + unit + " to " + n + " significant figures.", unit: unit, type: "sf", exact: x, n: n, ansText: ans, t: [s],
+        steps: ["Keep the first " + n + " significant figures, then look at the next digit, which is " + cut + ".",
+          (Number(cut) >= 5 ? "It is 5 or greater, so the last digit you keep goes up by 1." : "It is 4 or less, so the digits you keep stay the same."),
+          (ans.indexOf("×") < 0 && x >= 10 && Number.isInteger(parseFloat(ans)) && String(parseFloat(ans)).length > n ? "Zeros fill the dropped places so the size of the number does not change. " : "") + "<b>" + ans + " " + unit + "</b>"] };
+    }
+    if (kind === "muldiv") {
+      a = rv(1.2, 95, ri(2, 4)); b = rv(0.12, 9.5, ri(2, 4)); c = rv(1.5, 60, ri(2, 3));
+      var form = ri(0, 2), t;
+      if (form === 0) { x = parseFloat(a) * parseFloat(b); s = a + " × " + b; lim = limit([a, b]); t = [a, "*", b]; }
+      else if (form === 1) { x = parseFloat(a) / parseFloat(b); s = a + " ÷ " + b; lim = limit([a, b]); t = [a, "/", b]; }
+      else { x = parseFloat(a) * parseFloat(b) / parseFloat(c); s = "(" + a + " × " + b + ") ÷ " + c; lim = limit([a, b, c]); t = [a, "*", b, "/", c]; }
+      return { q: "Calculate and give the answer with the correct number of significant figures: <b>" + s + "</b>", unit: "", type: "sf", exact: x, n: lim.n, ansText: fmt(x, lim.n), t: t,
+        steps: ["Calculator display: " + rawNum(x), "When you multiply or divide, the answer has as many significant figures as the measurement with the fewest. Here " + lim.text + ".", "<b>" + fmt(x, lim.n) + "</b>"] };
+    }
+    if (kind === "addsub") {
+      for (;;) {
+        var parts = [], k = ri(2, 3), minD = 9, T = 0, sub = k === 2 && Math.random() < 0.4;
+        for (i = 0; i < k; i++) {
+          var dec = ri(0, 3), whole = ri(i === 0 ? 20 : 1, i === 0 ? 400 : 19), fr = dec ? String(ri(0, Math.pow(10, dec - 1) - 1)) : "";
+          if (dec) { while (fr.length < dec - 1) fr = "0" + fr; fr += d(); }
+          parts.push(whole + (dec ? "." + fr : "")); minD = Math.min(minD, dec);
+          var val = Math.round(parseFloat(parts[i]) * 1000); T += (sub && i === 1) ? -val : val;
+        }
+        var cutv = Math.pow(10, 3 - minD), decs = parts.map(function (p) { return p.indexOf(".") < 0 ? 0 : p.length - p.indexOf(".") - 1; });
+        if ((T % cutv) * 2 === cutv || decs.every(function (q) { return q === decs[0]; })) continue;
+        ans = (Math.round(T / cutv) * cutv / 1000).toFixed(minD);
+        s = parts.join(sub ? " − " : " + ");
+        var least = parts.filter(function (p, j) { return decs[j] === minD; });
+        return { q: "Calculate and give the answer with the correct number of decimal places: <b>" + s + "</b>", unit: "", type: "dec", exact: parseFloat(ans), n: minD, ansText: ans, t: sub ? [parts[0], "-", parts[1]] : parts.join(" + ").split(" "),
+          steps: ["Calculator display: " + (T / 1000), "When you add or subtract, the answer stops at the last decimal place that every number has. " + least.join(" and ") + (least.length > 1 ? " stop" : " stops") + " at the " + PLACE[minD] + " place.", "<b>" + ans + "</b>"] };
+      }
+    }
+    if (kind === "prefixnum") {
+      row = pick(METRIC.concat([["mL", 1, "cm³"]]));
+      return { q: "Complete the equality: 1 " + row[0] + " = ____ " + row[2], unit: row[2], type: "exact", ans: row[1], ansText: String(row[1]), steps: ["<b>1 " + row[0] + " = " + row[1] + " " + row[2] + "</b>" + (row[2] === "cm³" ? " A milliliter and a cubic centimeter are the same volume." : "")] };
+    }
+    if (kind === "prefixmeaning") {
+      opts = shuffle(PREFIX).slice(0, 4); i = ri(0, 3);
+      return { q: "Which prefix means " + opts[i][2] + "?", options: opts.map(function (p) { return p[0] + " (" + p[1] + ")"; }), a: i, steps: ["<b>" + opts[i][0] + " (" + opts[i][1] + ")</b> means " + opts[i][2] + "."] };
+    }
+    if (kind === "whichfactor") {
+      var pool = METRIC.map(function (m) { return ["1", m[0], String(m[1]), m[2]]; }).concat(USM.map(function (m) { return m.slice(0, 4); }));
+      row = pick(pool); var fwd = Math.random() < 0.5, from = fwd ? row[1] : row[3], to = fwd ? row[3] : row[1];
+      var A = row[0] + " " + row[1], B = row[2] + " " + row[3];
+      var good = fwd ? fracHTML(B, A) : fracHTML(A, B), flip = fwd ? fracHTML(A, B) : fracHTML(B, A);
+      var bad1 = fracHTML(row[2] + " " + row[1], row[0] + " " + row[3]), bad2 = fracHTML(row[0] + " " + row[3], row[2] + " " + row[1]);
+      opts = shuffle([[good, true], [flip, false], [bad1, false], [bad2, false]]);
+      return { q: "You need to change " + from + " to " + to + ". The equality is " + A + " = " + B + ". Which conversion factor cancels " + from + "?", options: opts.map(function (o) { return o[0]; }),
+        a: opts.map(function (o) { return o[1]; }).indexOf(true), steps: ["Put the unit you want (" + to + ") on top and the unit you are leaving (" + from + ") on the bottom, and keep each number with its own unit: " + good] };
+    }
+    if (kind === "metric1" || kind === "usmetric") {
+      var up, top, bot, sfList;
+      if (kind === "metric1") { row = pick(METRIC); row = ["1", row[0], String(row[1]), row[2], true]; } else row = pick(USM);
+      up = Math.random() < 0.5;   // up: from the first unit to the second
+      a = rv(0.2, 900, ri(2, 4));
+      top = up ? [row[2], row[3]] : [row[0], row[1]]; bot = up ? [row[0], row[1]] : [row[2], row[3]];
+      x = parseFloat(a) * parseFloat(top[0]) / parseFloat(bot[0]);
+      sfList = row[4] ? [a] : [a, row[2]]; lim = limit(sfList); ans = fmt(x, lim.n);
+      return { q: "Convert " + a + " " + bot[1] + " to " + top[1] + ".", unit: top[1], type: "sf", exact: x, n: lim.n, ansText: ans, t: [a, "*", top[0], "/", bot[0]],
+        steps: ["Equality: " + row[0] + " " + row[1] + " = " + row[2] + " " + row[3] + (row[4] ? " (exact)" : " (" + row[2] + " is a measured number with 3 significant figures)"), D([a, bot[1]], [[top, bot]], [ans, top[1]]),
+          "Calculator display: " + rawNum(x) + ". " + lim.text.charAt(0).toUpperCase() + lim.text.slice(1) + " of the measured numbers, so the answer has " + lim.n + "."] };
+    }
+    if (kind === "metric2") {
+      var chain = pick([["mg", "g", "kg"], ["mm", "m", "km"], ["cm", "m", "km"], ["mL", "L", "dL"], ["µg", "mg", "g"], ["mm", "cm", "m"]]);
+      if (Math.random() < 0.5) chain = chain.slice().reverse();
+      a = rv(0.5, 900, ri(2, 4)); x = parseFloat(a); var fs = [], tt = [a];
+      for (i = 0; i < 2; i++) {
+        var u1 = chain[i], u2 = chain[i + 1];
+        row = METRIC.filter(function (m) { return (m[0] === u1 && m[2] === u2) || (m[0] === u2 && m[2] === u1); })[0];
+        if (row[0] === u1) { fs.push([[String(row[1]), u2], ["1", u1]]); x *= row[1]; tt.push("*", String(row[1])); }
+        else { fs.push([["1", u2], [String(row[1]), u1]]); x /= row[1]; tt.push("/", String(row[1])); }
+      }
+      n = sigfigs(a); ans = fmt(x, n);
+      return { q: "Convert " + a + " " + chain[0] + " to " + chain[2] + ".", unit: chain[2], type: "sf", exact: x, n: n, ansText: ans, t: tt,
+        steps: ["Plan: " + chain.join(" → "), D([a, chain[0]], fs, [ans, chain[2]]), "Both conversion factors are exact, so the answer keeps the " + n + " significant figures of " + a + " " + chain[0] + "."] };
+    }
+    if (kind === "density" || kind === "dmass" || kind === "dvol" || kind === "displace") {
+      row = pick(DENS); var vu = row[2], du = "g/" + vu;
+      if (kind === "density") {
+        b = rv(2.5, 60, ri(2, 3)); a = rv(parseFloat(b) * 0.7, parseFloat(b) * 14, 3); x = parseFloat(a) / parseFloat(b); lim = limit([a, b]); ans = fmt(x, lim.n);
+        return { q: "A sample has a mass of " + a + " g and a volume of " + b + " " + vu + ". What is its density?", unit: du, type: "sf", exact: x, n: lim.n, ansText: ans, t: [a, "/", b],
+          steps: ['<span class="eq">density = mass ÷ volume = ' + a + " g ÷ " + b + " " + vu + " = " + ans + " " + du + "</span>", "Calculator display: " + rawNum(x) + ". " + lim.text.charAt(0).toUpperCase() + lim.text.slice(1) + ", so the answer has " + lim.n + "."] };
+      }
+      if (kind === "dmass") {
+        a = rv(3, 400, ri(2, 3)); x = parseFloat(a) * parseFloat(row[1]); lim = limit([a, row[1]]); ans = fmt(x, lim.n);
+        return { q: "The density of " + row[0] + " is " + row[1] + " " + du + ". What is the mass of " + a + " " + vu + " of " + row[0] + "?", unit: "g", type: "sf", exact: x, n: lim.n, ansText: ans, t: [a, "*", row[1]],
+          steps: ["Density is the equality " + row[1] + " g = 1 " + vu + ". Put grams on top so " + vu + " cancels:", D([a, vu], [[[row[1], "g"], ["1", vu]]], [ans, "g"]), lim.text.charAt(0).toUpperCase() + lim.text.slice(1) + ", so the answer has " + lim.n + "."] };
+      }
+      if (kind === "dvol") {
+        a = rv(5, 900, 3); x = parseFloat(a) / parseFloat(row[1]); lim = limit([a, row[1]]); ans = fmt(x, lim.n);
+        return { q: "The density of " + row[0] + " is " + row[1] + " " + du + ". What is the volume of " + a + " g of " + row[0] + "?", unit: vu, type: "sf", exact: x, n: lim.n, ansText: ans, t: [a, "/", row[1]],
+          steps: ["Density is the equality " + row[1] + " g = 1 " + vu + ". Put " + vu + " on top so grams cancel:", D([a, "g"], [[["1", vu], [row[1], "g"]]], [ans, vu]), lim.text.charAt(0).toUpperCase() + lim.text.slice(1) + ", so the answer has " + lim.n + "."] };
+      }
+      var v1 = ri(150, 400) / 10, dv = ri(21, 150) / 10, v2 = Math.round((v1 + dv) * 10) / 10, dvs = (Math.round((v2 - v1) * 10) / 10).toFixed(1);
+      a = rv(parseFloat(dvs) * 2.2, parseFloat(dvs) * 11, 3); x = parseFloat(a) / parseFloat(dvs); lim = limit([a, dvs]); ans = fmt(x, lim.n);
+      return { q: "A metal object with a mass of " + a + " g is lowered into a graduated cylinder of water. The water level rises from " + v1.toFixed(1) + " mL to " + v2.toFixed(1) + " mL. What is the density of the metal?", unit: "g/mL", type: "sf", exact: x, n: lim.n, ansText: ans, t: [a, "/", dvs],
+        steps: ["The object pushes aside its own volume of water: " + v2.toFixed(1) + " mL − " + v1.toFixed(1) + " mL = " + dvs + " mL", '<span class="eq">density = mass ÷ volume = ' + a + " g ÷ " + dvs + " mL = " + ans + " g/mL</span>", "Calculator display: " + rawNum(x) + ". " + lim.text.charAt(0).toUpperCase() + lim.text.slice(1) + ", so the answer has " + lim.n + "."] };
+    }
+    return null;
+  }
+  function checkProblem(cur, str) {
+    if (cur.type === "sf") return checkSF(str, cur.exact, cur.n, cur.unit);
+    var a = parseAns(str, cur.unit);
+    if (!a || !isFinite(a.value)) return { ok: false, msg: "Type a number." };
+    if (cur.type === "exact") return { ok: Math.abs(a.value - cur.ans) <= 1e-9 * Math.max(1, Math.abs(cur.ans)), msg: "" };
+    // decimal places (addition and subtraction)
+    var near = Math.abs(a.value - cur.exact) <= 0.5 * Math.pow(10, -cur.n) * (1 + 1e-6);
+    if (a.plain && a.dec === cur.n && Math.abs(a.value - cur.exact) < 1e-9) return { ok: true, msg: "" };
+    if (near || Math.abs(a.value - cur.exact) <= 0.5 * Math.pow(10, -Math.min(a.dec, cur.n)) * (1 + 1e-6)) return { ok: false, msg: "The value is right, but the answer should stop at the " + PLACE[cur.n] + " place." };
+    return { ok: false, msg: "" };
+  }
+  function drill(v) {
+    var box = el("section", "drill"); box.appendChild(el("h3", null, v.title || "Practice"));
+    var qd = el("p", "dq"), row = el("div", "drow"), inp = el("input"), un = el("span", "unit"), chk = el("button", "btn", "Check"), ob = el("div", "dopts"),
+        bar = el("div", "drow"), stp = el("button", "btn ghost", "Show steps"), nxt = el("button", "btn ghost", "New problem"), fb = el("div", "fb"), sd = el("div", "dsteps"), tally = el("span", "tally");
+    inp.setAttribute("inputmode", "text"); inp.setAttribute("autocomplete", "off"); inp.setAttribute("aria-label", "Your answer");
+    row.appendChild(inp); row.appendChild(un); row.appendChild(chk);
+    bar.appendChild(stp); bar.appendChild(nxt); bar.appendChild(tally);
+    box.appendChild(qd); box.appendChild(row); box.appendChild(ob); box.appendChild(fb); box.appendChild(bar); box.appendChild(sd);
+    var note = el("p", "note", "Type numbers like 0.0428, 3.01e4, or 3.01 × 10^4. Significant figures count."); box.appendChild(note);
+    var cur, right = 0, tries = 0, done = false;
+    function show() { sd.innerHTML = cur.steps.map(function (x) { return "<div>" + x + "</div>"; }).join(""); }
+    function mark(ok, msg) {
+      if (!done) { tries++; if (ok) right++; done = true; }
+      tally.textContent = right + " right of " + tries;
+      fb.className = "fb " + (ok ? "ok" : "no");
+      fb.innerHTML = ok ? "<b>Correct.</b>" : "<b>Not yet.</b> " + (msg || "Look at the steps, then try a new problem.");
+      if (ok) show();
+    }
+    function next() {
+      cur = makeProblem(pick(v.kinds)); qd.innerHTML = cur.q; fb.innerHTML = ""; sd.innerHTML = ""; done = false; ob.innerHTML = "";
+      var choice = !!cur.options; row.style.display = choice ? "none" : ""; note.style.display = choice ? "none" : "";
+      if (choice) cur.options.forEach(function (o, j) {
+        var b = el("button", "opt", o);
+        b.addEventListener("click", function () {
+          Array.prototype.forEach.call(ob.querySelectorAll(".opt"), function (z) { z.classList.remove("right", "wrong"); });
+          b.classList.add(j === cur.a ? "right" : "wrong"); mark(j === cur.a, "Try another choice, or look at the steps.");
+        });
+        ob.appendChild(b);
+      });
+      else { un.textContent = cur.unit || ""; inp.value = ""; }
+    }
+    chk.addEventListener("click", function () {
+      var r = checkProblem(cur, inp.value);
+      if (!r.ok && /^Type a number/.test(r.msg)) { fb.className = "fb no"; fb.innerHTML = "<b>" + r.msg + "</b>"; return; }
+      mark(r.ok, r.msg || "Check the setup: write the unit on every number and make sure the units cancel.");
+    });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") chk.click(); });
+    stp.addEventListener("click", show); nxt.addEventListener("click", next);
+    next();
+    return box;
+  }
+
+  // ---------- read a ruler: certain digits plus one estimated digit ----------
+  function ruler() {
+    var box = el("section", "drill ruler"); box.appendChild(el("h3", null, "Practice: read the ruler"));
+    var modes = el("div", "drow"), mA = el("button", "chip", "Marks every 1 cm"), mB = el("button", "chip", "Marks every 0.1 cm");
+    modes.appendChild(mA); modes.appendChild(mB); box.appendChild(modes);
+    var fig = el("div", "rulerfig"); box.appendChild(fig);
+    var qd = el("p", "dq", "How long is the colored bar? Report every digit you are sure of, plus one estimated digit."); box.appendChild(qd);
+    var row = el("div", "drow"), inp = el("input"), un = el("span", "unit", "cm"), chk = el("button", "btn", "Check"), nxt = el("button", "btn ghost", "New bar"), tally = el("span", "tally");
+    inp.setAttribute("inputmode", "decimal"); inp.setAttribute("autocomplete", "off"); inp.setAttribute("aria-label", "Length of the bar in centimeters");
+    row.appendChild(inp); row.appendChild(un); row.appendChild(chk); row.appendChild(nxt); row.appendChild(tally); box.appendChild(row);
+    var fb = el("div", "fb"); box.appendChild(fb);
+    var fine = false, len = 0, right = 0, tries = 0, done = false, X0 = 34, PX = 57;
+    function draw() {
+      var h = '<svg viewBox="0 0 640 132" role="img" aria-label="A colored bar lying on a centimeter ruler, starting at zero"><rect class="bar" x="' + X0 + '" y="18" width="' + (len * PX).toFixed(1) + '" height="30" rx="3"/>' +
+        '<rect class="body" x="14" y="56" width="612" height="62" rx="5"/>';
+      for (var i = 0; i <= 100; i++) {
+        var cm = i % 10 === 0, half = i % 5 === 0;
+        if (!fine && !cm) continue;
+        var x = X0 + i * PX / 10, y2 = cm ? 82 : (half ? 74 : 68);
+        h += '<line class="tick" x1="' + x.toFixed(1) + '" y1="56" x2="' + x.toFixed(1) + '" y2="' + y2 + '"/>';
+        if (cm) h += '<text x="' + x.toFixed(1) + '" y="102" text-anchor="middle">' + (i / 10) + "</text>";
+      }
+      fig.innerHTML = h + '<text x="612" y="112" text-anchor="end" class="cm">cm</text></svg>';
+    }
+    function next() {
+      var steps = fine ? 100 : 10, k = ri(Math.round(1.2 * steps), Math.round(9.6 * steps));
+      if (Math.random() < 0.25) k = Math.round(k / 10) * 10;      // sometimes the end sits exactly on a line
+      len = k / steps; inp.value = ""; fb.innerHTML = ""; done = false; draw();
+      mA.setAttribute("aria-pressed", String(!fine)); mB.setAttribute("aria-pressed", String(fine));
+    }
+    mA.addEventListener("click", function () { fine = false; next(); });
+    mB.addEventListener("click", function () { fine = true; next(); });
+    chk.addEventListener("click", function () {
+      var a = parseAns(inp.value, "cm"), want = fine ? 2 : 1, tol = fine ? 0.031 : 0.21;
+      if (!a) { fb.className = "fb no"; fb.innerHTML = "<b>Type a number.</b>"; return; }
+      var ok = a.plain && a.dec === want && Math.abs(a.value - len) <= tol, msg;
+      if (!done) { tries++; if (ok) right++; done = true; }
+      tally.textContent = right + " right of " + tries;
+      if (ok) msg = "<b>Correct.</b> " + (fine ? "The marks give the tenths place for certain, and you estimate the hundredths place" : "The marks give the ones place for certain, and you estimate the tenths place") +
+        ". The bar was drawn at " + len.toFixed(want) + " cm; an estimate one or two off in the last digit is still a good reading." + (Math.round(len * (fine ? 10 : 1)) === len * (fine ? 10 : 1) ? " When the end sits right on a line, the estimated digit is 0, and you still write it." : "");
+      else if (Math.abs(a.value - len) <= tol) msg = "<b>Not yet.</b> The length is about right, but this ruler should be read to the " + (fine ? "hundredths" : "tenths") + " place (" + want + " decimal place" + (want === 1 ? "" : "s") + "): the digits the marks give you, plus one estimated digit.";
+      else msg = "<b>Not yet.</b> Find the last mark the bar passes, then estimate how far it reaches toward the next mark.";
+      fb.className = "fb " + (ok ? "ok" : "no"); fb.innerHTML = msg;
+    });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") chk.click(); });
+    nxt.addEventListener("click", next);
+    next();
+    return box;
+  }
+
+  // ---------- word problems: build the setup yourself ----------
+  function wordProblems() {
+    var X = true;
+    function side(v, u, exact) { return { v: v, u: u, exact: !!exact }; }
+    function eq(av, au, ae, bv, bu, be) { return { a: side(av, au, ae), b: side(bv, bu, be) }; }
+    var EQ = {
+      km_m: eq("1", "km", X, "1000", "m", X), m_cm: eq("1", "m", X, "100", "cm", X), m_mm: eq("1", "m", X, "1000", "mm", X),
+      kg_g: eq("1", "kg", X, "1000", "g", X), g_mg: eq("1", "g", X, "1000", "mg", X), mg_ug: eq("1", "mg", X, "1000", "µg", X),
+      L_mL: eq("1", "L", X, "1000", "mL", X), L_dL: eq("1", "L", X, "10", "dL", X), dL_mL: eq("1", "dL", X, "100", "mL", X), mL_cm3: eq("1", "mL", X, "1", "cm³", X),
+      ft_in: eq("1", "ft", X, "12", "in", X), yd_ft: eq("1", "yd", X, "3", "ft", X), mi_ft: eq("1", "mi", X, "5280", "ft", X),
+      gal_qt: eq("1", "gal", X, "4", "qt", X), qt_pt: eq("1", "qt", X, "2", "pt", X), lb_oz: eq("1", "lb", X, "16", "oz", X),
+      day_h: eq("1", "day", X, "24", "h", X), h_min: eq("1", "h", X, "60", "min", X), min_s: eq("1", "min", X, "60", "s", X),
+      in_cm: eq("1", "in", X, "2.54", "cm", X), m_yd: eq("1", "m", X, "1.09", "yd"), km_mi: eq("1", "km", X, "0.621", "mi"),
+      L_qt: eq("1", "L", X, "1.06", "qt"), qt_mL: eq("1", "qt", X, "946", "mL"), kg_lb: eq("1", "kg", X, "2.20", "lb"), lb_g: eq("1", "lb", X, "454", "g")
+    };
+    var PROBLEMS = L.wordproblems.map(function (p) {
+      var q = JSON.parse(JSON.stringify(p));
+      if (q.local) Object.keys(q.local).forEach(function (k) { var e = q.local[k]; q.local[k] = eq(e[0], e[1], e[2], e[3], e[4], e[5]); });
+      return q;
+    });
+    var KEY = "ly-chm1025-ch02-wp", solved = {};
+    try { solved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { solved = {}; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(solved)); } catch (e) {} }
+    var S = { i: 0, v: 0, started: false, factors: [], correct: false, shown: false, msg: null };
+    var box = el("section", "drill wp");
+    box.innerHTML = '<h3>Practice: word problems, set up your way</h3>' +
+      '<ol class="wp-steps" id="wp-steps"><li><span class="num">1</span><span>Tap the measurement in the problem that you start with.</span></li>' +
+      '<li><span class="num">2</span><span>Tap an equality to add it as a conversion factor.</span></li>' +
+      '<li><span class="num">3</span><span>Tap a factor to flip it, until every unit except the one you need has a line through it.</span></li>' +
+      '<li><span class="num">4</span><span>Multiply across the top, divide by each number on the bottom, and enter the answer with the correct significant figures.</span></li></ol>' +
+      '<div class="wp-picker" id="wp-picker" role="group" aria-label="Problems"></div>' +
+      '<p class="wp-text" id="wp-text"></p>' +
+      '<div class="drow"><span class="tally" id="wp-need"></span><button class="btn ghost" id="wp-newnums" type="button">New numbers</button><span class="tally" id="wp-progress"></span></div>' +
+      '<div class="wp-chain" id="wp-chain"></div><p class="wp-status" id="wp-status" role="status" aria-live="polite"></p>' +
+      '<div class="wp-label">Equalities</div><div class="wp-tray" id="wp-tray"></div>' +
+      '<div class="drow"><button class="btn ghost" id="wp-clear" type="button">Clear setup</button><button class="btn ghost" id="wp-show" type="button">Show worked solution</button><button class="btn" id="wp-next" type="button">Next problem</button></div>' +
+      '<div class="wp-sol" id="wp-sol" hidden><div class="wp-chain" id="wp-solchain"></div><ul id="wp-solnotes"></ul></div>' +
+      '<p class="note">Metric prefixes, U.S. definitions, and 2.54 cm = 1 in are exact. The other metric to U.S. equalities are measured numbers with 3 significant figures. Solved problems are remembered on this device only.</p>';
+    function $w(id) { return box.querySelector("#wp-" + id); }
+    function P() { return PROBLEMS[S.i]; }
+    function getEq(k) { return (P().local && P().local[k]) || EQ[k]; }
+    function eqSF(e) { return Math.min(e.a.exact ? Infinity : sigfigs(e.a.v), e.b.exact ? Infinity : sigfigs(e.b.v)); }
+    function analyze(p, gval, factors) {
+      var g = p.given, nums = [{ u: g.unit, pos: -1 }], dens = g.den ? [{ u: g.den, pos: -1 }] : [];
+      var value = parseFloat(gval), limits = [{ text: gval + " " + (g.shown || g.unit) + (g.den ? "/" + g.den : ""), sf: sigfigs(gval) }];
+      factors.forEach(function (f, i) {
+        var e = (p.local && p.local[f.key]) || EQ[f.key], top = f.top === "a" ? e.a : e.b, bot = f.top === "a" ? e.b : e.a;
+        nums.push({ u: top.u, pos: i }); dens.push({ u: bot.u, pos: i });
+        value *= parseFloat(top.v) / parseFloat(bot.v);
+        [top, bot].forEach(function (q) { if (!q.exact) limits.push({ text: q.v + " " + q.u, sf: sigfigs(q.v) }); });
+      });
+      dens.forEach(function (d) {
+        var best = null;
+        nums.forEach(function (n) {
+          if (n.x || n.u !== d.u || (n.pos === d.pos && n.pos >= 0)) return;
+          if (!best) { best = n; return; }
+          var before = n.pos < d.pos, bBefore = best.pos < d.pos;
+          if ((before && !bBefore) || (before && bBefore && n.pos > best.pos) || (!before && !bBefore && n.pos < best.pos)) best = n;
+        });
+        if (best) { best.x = true; d.x = true; }
+      });
+      var leftN = nums.filter(function (n) { return !n.x; }).map(function (n) { return n.u; }).sort(),
+          leftD = dens.filter(function (d) { return !d.x; }).map(function (d) { return d.u; }).sort();
+      function same(a, b) { return a.length === b.length && a.every(function (u, k) { return u === b[k]; }); }
+      var sf = Math.min.apply(null, limits.map(function (l) { return l.sf; }));
+      return { nums: nums, dens: dens, value: value, sf: sf, limits: limits, leftN: leftN, leftD: leftD,
+        valid: same(leftN, p.target.num.slice().sort()) && same(leftD, p.target.den.slice().sort()) };
+    }
+    function qh(v, u, x) { return '<span class="qty">' + esc(v) + ' <span class="u' + (x ? " x" : "") + '">' + esc(u) + "</span></span>"; }
+    function chainHTML(p, gval, factors, A, interactive) {
+      var g = p.given, h = g.den
+        ? '<span class="frac"><span class="top">' + qh(gval, g.unit, A.nums[0].x) + '</span><span class="bot">' + qh("1", g.den, A.dens[0].x) + "</span></span>"
+        : qh(gval, g.unit, A.nums[0].x);
+      factors.forEach(function (f, i) {
+        var e = (p.local && p.local[f.key]) || EQ[f.key], top = f.top === "a" ? e.a : e.b, bot = f.top === "a" ? e.b : e.a;
+        var frac = '<span class="frac"><span class="top">' + qh(top.v, top.u, A.nums[i + 1].x) + '</span><span class="bot">' + qh(bot.v, bot.u, A.dens[i + (g.den ? 1 : 0)].x) + "</span></span>";
+        h += '<span class="op">×</span>' + (interactive
+          ? '<span class="fwrap"><button type="button" class="flip" data-flip="' + i + '" aria-label="Flip the factor ' + esc(top.v + " " + top.u + " over " + bot.v + " " + bot.u) + '">' + frac + '</button><button type="button" class="rm" data-rm="' + i + '" aria-label="Remove this factor">×</button></span>'
+          : frac);
+      });
+      return h;
+    }
+    function leftText(A) {
+      var t = A.leftN.length ? A.leftN.join(" · ") + " on top" : "nothing on top";
+      return A.leftD.length ? t + ", " + A.leftD.join(" · ") + " on the bottom" : t;
+    }
+    function sfSentence(A) {
+      var min = A.sf, who = A.limits.filter(function (l) { return l.sf === min; }).map(function (l) { return l.text; });
+      var list = who.length < 3 ? who.join(" and ") : who.slice(0, -1).join(", ") + ", and " + who[who.length - 1];
+      return "The answer has " + min + " significant figure" + (min === 1 ? "" : "s") + " because " + list + (who.length > 1 ? " each have " : " has ") + min + ", the fewest of the measured numbers.";
+    }
+    function drawPicker() {
+      var groups = [];
+      PROBLEMS.forEach(function (p, i) { var g = groups.filter(function (x) { return x.name === p.group; })[0]; if (!g) { g = { name: p.group, items: [] }; groups.push(g); } g.items.push(i); });
+      $w("picker").innerHTML = groups.map(function (g) {
+        return '<span class="grp"><span>' + esc(g.name) + "</span>" + g.items.map(function (i) {
+          return '<button type="button" class="pick' + (solved[PROBLEMS[i].id] ? " done" : "") + '" data-pick="' + i + '" aria-current="' + (i === S.i) + '" aria-label="Problem ' + (i + 1) + (solved[PROBLEMS[i].id] ? ", solved" : "") + '">' + (i + 1) + "</button>";
+        }).join("") + "</span>";
+      }).join("");
+      $w("progress").textContent = PROBLEMS.filter(function (p) { return solved[p.id]; }).length + " of " + PROBLEMS.length + " solved";
+    }
+    function drawProblem() {
+      var p = P(), g = p.given, val = g.values[S.v];
+      $w("text").innerHTML = "<b>" + (S.i + 1) + ".</b> " + p.text.split(/(\[\[[^\]]+\]\])/).map(function (part) {
+        if (part === "[[given]]") return '<button type="button" class="tap' + (S.started ? " used" : "") + '" data-given="1">' + esc(val + " " + (g.shown || g.unit) + (g.den ? "/" + g.den : "")) + "</button>";
+        var m = part.match(/^\[\[cf:([^|]+)\|(.+)\]\]$/);
+        return m ? '<button type="button" class="tap" data-cf="' + esc(m[1]) + '">' + esc(m[2]) + "</button>" : esc(part);
+      }).join("");
+      $w("need").innerHTML = "Unit needed: <b>" + esc(p.need) + "</b>";
+    }
+    function drawTray() {
+      var p = P();
+      $w("tray").innerHTML = p.tray.map(function (k) {
+        var e = getEq(k), s = eqSF(e), fromText = p.text.indexOf("[[cf:" + k + "|") >= 0;
+        var tag = fromText ? "from the problem" : (s === Infinity ? "exact" : s + " significant figures");
+        return '<button type="button" class="eqchip' + (fromText ? " local" : "") + '" data-eq="' + esc(k) + '"><span class="e">' + esc(e.a.v + " " + e.a.u + " = " + e.b.v + " " + e.b.u) + '</span><span class="t">' + tag + "</span></button>";
+      }).join("");
+    }
+    function drawSetup() {
+      var p = P(), val = p.given.values[S.v], chain = $w("chain"), st = $w("status"), A = null;
+      st.className = "wp-status";
+      if (!S.started) {
+        chain.innerHTML = '<span class="empty">Your setup will appear here.</span>';
+        st.textContent = S.msg || "Start with step 1: tap the measurement in the problem that you start with.";
+        if (S.msg) st.classList.add("warn");
+      } else {
+        A = analyze(p, val, S.factors);
+        var old = box.querySelector("#wp-answer"), keep = S.correct || !old ? "" : old.value;
+        chain.innerHTML = chainHTML(p, val, S.factors, A, !S.correct) + '<span class="op">=</span><span class="ans"><input id="wp-answer" type="text" inputmode="text" autocomplete="off" aria-label="Your answer in ' + esc(p.need) + '"' + (S.correct ? ' class="ok" readonly' : "") + "> <span>" + esc(p.need) + "</span>" + (S.correct ? "" : ' <button type="button" class="btn" id="wp-check">Check</button>') + "</span>";
+        box.querySelector("#wp-answer").value = S.correct ? fmt(A.value, A.sf) : keep;
+        if (S.correct) { st.classList.add("good"); st.textContent = "Correct. " + sfSentence(A); }
+        else if (S.msg) { st.classList.add("warn"); st.textContent = S.msg; }
+        else if (A.valid) st.textContent = "Only " + p.need + " is left. Multiply across the top, divide by the bottom, and enter your answer.";
+        else if (!S.factors.length) st.textContent = "Units so far: " + leftText(A) + ". Add a conversion factor that cancels a unit.";
+        else st.textContent = "Units left: " + leftText(A) + ". You need " + p.need + ".";
+      }
+      var done = [S.started, S.started && S.factors.length > 0, !!(A && A.valid), S.correct], now = done.indexOf(false);
+      Array.prototype.forEach.call($w("steps").children, function (li, k) { li.className = done[k] ? "done" : (k === now ? "now" : ""); });
+      $w("next").hidden = !S.correct;
+    }
+    function drawSolution() {
+      var p = P(), val = p.given.values[S.v];
+      $w("sol").hidden = !S.shown; $w("show").textContent = S.shown ? "Hide worked solution" : "Show worked solution";
+      if (!S.shown) return;
+      var factors = p.path.map(function (x) { return { key: x[0], top: x[1] }; }), A = analyze(p, val, factors);
+      $w("solchain").innerHTML = chainHTML(p, val, factors, A, false) + '<span class="op">=</span>' + qh(fmt(A.value, A.sf), p.need, false);
+      var exacts = factors.map(function (f) { return getEq(f.key); }).filter(function (e) { return eqSF(e) === Infinity; }).map(function (e) { return e.a.v + " " + e.a.u + " = " + e.b.v + " " + e.b.u; });
+      $w("solnotes").innerHTML = ["Calculator display: " + esc(rawNum(A.value)) + " " + esc(p.need) + ".", esc(sfSentence(A)),
+        exacts.length ? "Exact, so " + (exacts.length > 1 ? "they do" : "it does") + " not limit the significant figures: " + esc(exacts.join("; ")) + "." : "",
+        "Final answer: <b>" + esc(fmt(A.value, A.sf)) + " " + esc(p.need) + "</b>."].filter(Boolean).map(function (t) { return "<li>" + t + "</li>"; }).join("");
+    }
+    function draw() { drawPicker(); drawProblem(); drawTray(); drawSetup(); drawSolution(); }
+    function load(i, v) { S.i = i; S.v = v || 0; S.started = false; S.factors = []; S.correct = false; S.shown = false; S.msg = null; draw(); }
+    function check() {
+      var p = P(), val = p.given.values[S.v], A = analyze(p, val, S.factors);
+      if (!A.valid) { S.msg = "Finish the setup first. Units left: " + leftText(A) + ". You need " + p.need + "."; return drawSetup(); }
+      var r = checkSF(box.querySelector("#wp-answer").value, A.value, A.sf, p.need);
+      if (r.ok) { S.correct = true; S.msg = null; solved[p.id] = true; save(); return draw(); }
+      S.msg = r.msg || "Your setup is right, but the number is not. Multiply the numbers on top, then divide by each number on the bottom.";
+      drawSetup();
+    }
+    box.addEventListener("click", function (ev) {
+      var t = ev.target.closest("button"); if (!t || !box.contains(t)) return;
+      var d = t.dataset, e;
+      if (d.pick !== undefined) return load(+d.pick, 0);
+      if (d.given) { if (!S.started) { S.started = true; S.msg = null; drawProblem(); drawSetup(); } return; }
+      if (d.cf) {
+        e = getEq(d.cf);
+        S.msg = "That statement is an equality (" + e.a.v + " " + e.a.u + " = " + e.b.v + " " + e.b.u + "), so it makes a conversion factor. " + (S.started ? "Find it under Equalities." : "First tap the measurement that has only one unit.");
+        return drawSetup();
+      }
+      if (d.eq) {
+        if (!S.started) { S.msg = "Do step 1 first: tap the measurement in the problem that you start with."; return drawSetup(); }
+        if (S.correct) return;
+        S.factors.push({ key: d.eq, top: "a" }); S.msg = null; return drawSetup();
+      }
+      if (d.flip !== undefined) { e = S.factors[+d.flip]; e.top = e.top === "a" ? "b" : "a"; S.msg = null; return drawSetup(); }
+      if (d.rm !== undefined) { S.factors.splice(+d.rm, 1); S.msg = null; return drawSetup(); }
+      if (t.id === "wp-check") return check();
+      if (t.id === "wp-clear") return load(S.i, S.v);
+      if (t.id === "wp-show") { S.shown = !S.shown; return drawSolution(); }
+      if (t.id === "wp-newnums") return load(S.i, (S.v + 1) % P().given.values.length);
+      if (t.id === "wp-next") return load((S.i + 1) % PROBLEMS.length, 0);
+    });
+    box.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target.id === "wp-answer" && !S.correct) check(); });
+    load(0, 0);
+    return box;
+  }
+
+  // ---------- reading view ----------
+  var toc = $("toc");
+  L.parts.forEach(function (p, i) {
+    var a = el("a", null, (i + 1) + ". " + p.short); a.href = "#" + p.id;
+    a.addEventListener("click", function (e) { e.preventDefault(); goPart(p.id); });
+    toc.appendChild(a);
+  });
+  var slots = [];
+  function renderParts() {
+    var host = $("parts"); host.innerHTML = ""; slots = [];
+    L.parts.forEach(function (p, i) {
+      var sec = el("section", "part"); sec.id = p.id;
+      sec.appendChild(el("h2", null, '<span class="pn">Part ' + (i + 1) + "</span>" + p.title));
+      var prose = el("div", "prose"), exslot = el("div");
+      sec.appendChild(prose); sec.appendChild(exslot);
+      slots.push({ p: p, prose: prose, ex: exslot });
+      p.visual.forEach(function (v) {
+        if (v.type === "worked") sec.appendChild(worked(v.id));
+        else if (v.type === "drill") sec.appendChild(drill(v));
+        else if (v.type === "ruler") sec.appendChild(ruler());
+        else if (v.type === "wordproblems") sec.appendChild(wordProblems());
+      });
+      if (p.check) sec.appendChild(checkBlock(p.check));
+      host.appendChild(sec);
+    });
+    fillText();
+  }
+  function fillText() {
+    var interest = L.interests.filter(function (x) { return x.id === prefs.interest; })[0];
+    slots.forEach(function (s) {
+      s.prose.innerHTML = s.p.text[prefs.level] || s.p.text.book;
+      Array.prototype.forEach.call(s.prose.querySelectorAll(".dimslot"), function (d) { d.className = "dimwrap"; d.innerHTML = dimHTML(L.calcs[d.getAttribute("data-calc")]); });
+      s.ex.innerHTML = "";
+      if (prefs.interest !== "book" && s.p.examples && s.p.examples[prefs.interest]) {
+        var ex = el("div", "example");
+        ex.appendChild(el("div", "tag", "Your example · " + interest.label));
+        ex.appendChild(el("p", null, s.p.examples[prefs.interest]));
+        s.ex.appendChild(ex);
+      }
+    });
+  }
+  window.__openTextTest = { makeProblem: makeProblem, checkProblem: checkProblem };
+
+  // ---------- speech (browser voices) ----------
+  var synth = window.speechSynthesis || null;
+  var voices = [];
+  function loadVoices() { if (synth) voices = synth.getVoices().filter(function (v) { return /^en(-|_|$)/i.test(v.lang); }); }
+  if (synth) { loadVoices(); if (typeof synth.onvoiceschanged !== "undefined") synth.onvoiceschanged = loadVoices; }
+  function pickVoice(n) { if (!voices.length) return null; return voices[Math.min(n, voices.length - 1)]; }
+  function speak(text, who, done) {
+    if (!synth) { if (done) done(); return; }
+    var u = new SpeechSynthesisUtterance(text);
+    var v = pickVoice(who === "S" ? 1 : 0); if (v) u.voice = v;
+    u.rate = who === "S" ? 1.04 : 0.97; u.pitch = who === "S" ? 1.15 : 0.92;
+    u.onend = function () { if (done) done(); };
+    synth.speak(u);
+  }
+  var AUDIO = JSON.parse(document.getElementById("audio-ok").textContent), clip = null, haveAudio = Object.keys(AUDIO).length > 0;
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function playClip(id, text, who, done) {
+    if (AUDIO[id]) {   // a recording that matches the current text
+      var a = new Audio("audio/" + id + ".mp3"), fell = false;
+      var fallback = function () { if (fell) return; fell = true; speak(text, who, done); };
+      a.addEventListener("ended", function () { if (clip === a) clip = null; if (done) done(); });
+      a.addEventListener("error", fallback);
+      clip = a;
+      var pr = a.play(); if (pr && pr.catch) pr.catch(fallback);
+      return;
+    }
+    speak(text, who, done);
+  }
+  $("snote").textContent = "Fill in the blanks, then check. " + (haveAudio ? "Narration is recorded; if a recording can't load, your device's voice reads instead." : "Narration uses your device's built-in voice.");
+  if (!synth && !haveAudio) { $("ssay").disabled = true; $("lplay").disabled = true; $("lnote").textContent = "This browser has no built-in voice, so read the conversation below."; }
+
+  // ---------- slides ----------
+  var si = 0;
+  function norm(s) { return String(s).toLowerCase().replace(/²/g, "2").replace(/[\s\-–]/g, "").replace(/^the/, ""); }
+  function renderSlide() {
+    var sl = L.slides[si];
+    var body = sl.body.replace(/\{\{([^}]+)\}\}/g, function (m, a) { return '<input class="blank" aria-label="blank" data-ans="' + a.replace(/"/g, "&quot;") + '">'; });
+    $("slide").innerHTML = "<h3>" + sl.title + '</h3><div class="sb">' + body + '</div><div class="count">' + (si + 1) + " / " + L.slides.length + "</div>";
+    $("sprev").disabled = si === 0; $("snext").disabled = si === L.slides.length - 1;
+    $("scheck").disabled = $("sshow").disabled = !$("slide").querySelector(".blank");
+  }
+  $("sprev").addEventListener("click", function () { stopAudio(); if (si > 0) { si--; renderSlide(); } });
+  $("snext").addEventListener("click", function () { stopAudio(); if (si < L.slides.length - 1) { si++; renderSlide(); } });
+  $("scheck").addEventListener("click", function () {
+    Array.prototype.forEach.call($("slide").querySelectorAll(".blank"), function (b) {
+      var ok = b.getAttribute("data-ans").split("|").some(function (a) { return norm(a) === norm(b.value); });
+      b.classList.toggle("good", ok); b.classList.toggle("bad", !ok);
+    });
+  });
+  $("sshow").addEventListener("click", function () {
+    Array.prototype.forEach.call($("slide").querySelectorAll(".blank"), function (b) { b.value = b.getAttribute("data-ans").split("|")[0]; b.classList.add("good"); b.classList.remove("bad"); });
+  });
+  $("ssay").addEventListener("click", function () { stopAudio(); playClip("s" + pad(si + 1), L.slides[si].say, "T"); });
+
+  // ---------- listen ----------
+  var tr = $("transcript"), playing = false;
+  L.dialogue.forEach(function (d, i) {
+    var r = el("div", "line " + d.who); r.setAttribute("data-i", i);
+    r.appendChild(el("div", "who", d.who === "T" ? "Professor" : "Student"));
+    r.appendChild(el("div", "say", d.text));
+    r.addEventListener("click", function () { playFrom(i); });
+    tr.appendChild(r);
+  });
+  function mark(i) {
+    Array.prototype.forEach.call(tr.querySelectorAll(".line"), function (x) { x.classList.toggle("now", Number(x.getAttribute("data-i")) === i); });
+    var cur = tr.querySelector(".line.now"); if (cur) cur.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function playFrom(i) {
+    if (!synth && !haveAudio) return;
+    stopAudio(); playing = true;
+    (function go(k) {
+      if (!playing || k >= L.dialogue.length) { playing = false; mark(-1); return; }
+      mark(k); playClip("d" + pad(k + 1), L.dialogue[k].text, L.dialogue[k].who, function () { go(k + 1); });
+    })(i);
+  }
+  stopAudio = function () { playing = false; if (clip) { clip.pause(); clip = null; } if (synth) synth.cancel(); mark(-1); };
+  $("lplay").addEventListener("click", function () { playFrom(0); });
+  $("lstop").addEventListener("click", function () { stopAudio(); });
+
+  // ---------- mind map ----------
+  var NS = "http://www.w3.org/2000/svg", gmap = $("mapg"), view = { x: 20, y: 20, k: 1 };
+  var tree = L.mindmap;
+  tree.children.forEach(function (c) { c.open = true; });
+  function textW(s) { return Math.max(76, s.length * 7.9 + 28); }
+  function layout() {
+    var rows = 0, ROW = 42;
+    tree.children.forEach(function (c) {
+      if (c.open) { c.children.forEach(function (l) { l.y = rows * ROW; rows++; }); c.y = (c.children[0].y + c.children[c.children.length - 1].y) / 2; }
+      else { c.y = rows * ROW; rows++; }
+      rows += 0.35;
+    });
+    tree.y = (tree.children[0].y + tree.children[tree.children.length - 1].y) / 2;
+    tree.x = 0; tree.children.forEach(function (c) { c.x = 170; (c.children || []).forEach(function (l) { l.x = 330; }); });
+  }
+  function svgEl(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function node(n, cls, onclick) {
+    var w = textW(n.label), g = svgEl("g", { "class": "node " + cls, transform: "translate(" + n.x + "," + (n.y - 15) + ")", tabindex: "0", role: "button" });
+    g.appendChild(svgEl("rect", { width: w, height: 30, rx: 15 }));
+    var t = svgEl("text", { x: w / 2, y: 19.5, "text-anchor": "middle" }); t.textContent = n.label + (cls === "cat" ? (n.open ? "  −" : "  +") : ""); g.appendChild(t);
+    g.addEventListener("click", function (e) { e.stopPropagation(); onclick(); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onclick(); } });
+    n.w = w; gmap.appendChild(g);
+  }
+  function curve(a, b) { var x1 = a.x + a.w, x2 = b.x, mx = (x1 + x2) / 2; return "M" + x1 + "," + a.y + " C" + mx + "," + a.y + " " + mx + "," + b.y + " " + x2 + "," + b.y; }
+  function drawMap() {
+    layout(); gmap.innerHTML = "";
+    var links = svgEl("g", {}); gmap.appendChild(links);
+    node(tree, "root", function () { goPart(tree.part); });
+    tree.children.forEach(function (c) {
+      node(c, "cat", function () { c.open = !c.open; drawMap(); fitMap(); });
+      links.appendChild(svgEl("path", { "class": "link", d: curve(tree, c) }));
+      if (c.open) c.children.forEach(function (l) {
+        node(l, "leaf", function () { goPart(l.part); });
+        links.appendChild(svgEl("path", { "class": "link", d: curve(c, l) }));
+      });
+    });
+    applyView();
+  }
+  function applyView() { gmap.setAttribute("transform", "translate(" + view.x + "," + view.y + ") scale(" + view.k + ")"); }
+  function fitMap() {
+    var wrap = $("mapwrap"); if (!wrap.clientWidth) return;
+    var bb = gmap.getBBox(); if (!bb.width) return;
+    var k = Math.min((wrap.clientWidth - 40) / bb.width, 1.05);
+    wrap.style.height = Math.max(320, Math.ceil(bb.height * k + 70)) + "px";
+    view.k = k; view.x = (wrap.clientWidth - bb.width * k) / 2 - bb.x * k; view.y = (wrap.clientHeight - bb.height * k) / 2 - bb.y * k + 10;
+    applyView();
+  }
+  $("mzin").addEventListener("click", function () { view.k *= 1.2; applyView(); });
+  $("mzout").addEventListener("click", function () { view.k /= 1.2; applyView(); });
+  $("mfit").addEventListener("click", fitMap);
+  (function () {
+    var wrap = $("mapwrap"), drag = null;
+    wrap.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest(".node, button")) return; drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; wrap.setPointerCapture(e.pointerId); });
+    wrap.addEventListener("pointermove", function (e) { if (!drag) return; view.x = drag.vx + e.clientX - drag.x; view.y = drag.vy + e.clientY - drag.y; applyView(); });
+    wrap.addEventListener("pointerup", function () { drag = null; });
+  })();
+
+  // ---------- quiz ----------
+  var answered = {};
+  function renderQuiz() {
+    var host = $("quiz"); host.innerHTML = ""; answered = {};
+    L.quiz.forEach(function (q, i) {
+      var c = el("div", "qcard"); c.appendChild(el("div", "qq", '<span class="n">' + (i + 1) + ".</span>" + q.q));
+      var fb = el("div", "fb");
+      q.options.forEach(function (o, j) {
+        var b = el("button", "opt", o);
+        b.addEventListener("click", function () {
+          if (answered[i] != null) return;
+          answered[i] = j === q.a;
+          b.classList.add(j === q.a ? "right" : "wrong");
+          if (j !== q.a) c.querySelectorAll(".opt")[q.a].classList.add("right");
+          var part = L.parts.filter(function (p) { return p.id === q.part; })[0], pi = L.parts.indexOf(part) + 1;
+          fb.className = "fb " + (j === q.a ? "ok" : "no");
+          fb.innerHTML = "<b>" + (j === q.a ? "Correct. " : "Not this time. ") + "</b>" + q.why + " ";
+          var rv = el("button", "review", "Review Part " + pi + ": " + part.short);
+          rv.addEventListener("click", function () { goPart(part.id); });
+          fb.appendChild(rv);
+          score();
+        });
+        c.appendChild(b);
+      });
+      c.appendChild(fb); host.appendChild(c);
+    });
+    score();
+  }
+  function score() {
+    var n = Object.keys(answered).length, r = 0; for (var k in answered) if (answered[k]) r++;
+    $("score").textContent = n === 0 ? L.quiz.length + " questions. Your first answer counts, and each one points you back to the part to review."
+      : "Score: " + r + " of " + n + " answered correctly" + (n === L.quiz.length ? " (finished)." : ".");
+  }
+  $("qreset").addEventListener("click", renderQuiz);
+
+
+
+  // ---------- offline and print ----------
+  (function () {
+    var pq = $("printquiz"), L4 = "ABCD";
+    pq.innerHTML = "<h2>" + esc(L.chapter) + " quiz</h2><ol>" + L.quiz.map(function (q) {
+      return "<li>" + q.q + "<br>" + q.options.map(function (o, j) { return L4[j] + ". " + o; }).join("<br>") + "</li>";
+    }).join("") + '</ol><div class="key"><h2>Answer key</h2><ol>' + L.quiz.map(function (q) {
+      return "<li><b>" + L4[q.a] + ".</b> " + q.why + "</li>";
+    }).join("") + "</ol></div>";
+    $("printbtn").addEventListener("click", function () { try { window.print(); } catch (e) {} });
+    var local = location.protocol === "file:";
+    if (local) {   // opened from a downloaded file: it already works offline
+      $("dl").style.display = "none";
+      $("offnote").textContent = "You are reading a downloaded copy; it works without internet.";
+    }
+    if (!local && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("../sw.js", { scope: "../" }).then(function () {
+        $("offnote").textContent = "This chapter is saved on this device for offline reading.";
+      }).catch(function () {});
+    }
+  })();
+  // ---------- start ----------
+  syncPrefs(); renderParts(); renderSlide(); drawMap(); renderQuiz();
+})();
+</script>
+</body>
+</html>

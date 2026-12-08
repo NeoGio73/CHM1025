@@ -1,0 +1,1975 @@
+{
+ "title": "Chemistry and Measurements",
+ "chapter": "Chapter 2",
+ "course": "CHM 1025 Introduction to Chemistry",
+ "sources": [
+  {
+   "label": "1.4 Measurements",
+   "url": "https://openstax.org/books/chemistry-2e/pages/1-4-measurements"
+  },
+  {
+   "label": "1.5 Measurement Uncertainty, Accuracy, and Precision",
+   "url": "https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision"
+  },
+  {
+   "label": "1.6 Mathematical Treatment of Measurement Results",
+   "url": "https://openstax.org/books/chemistry-2e/pages/1-6-mathematical-treatment-of-measurement-results"
+  }
+ ],
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Units",
+   "title": "Units of measurement",
+   "text": {
+    "book": "<p>Every measurement has two parts: a <b>number</b> and a <b>unit</b>. An instruction to give a patient \"5\" of a medicine means nothing; \"5 mL\" does. Scientists everywhere use the <b>metric system</b>, and its official modern form is the <b>International System of Units (SI)</b>. Chemistry labs mostly use the metric units in this table.</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Measurement</th><th>Metric unit</th><th>SI unit</th></tr></thead><tbody><tr><td>Volume</td><td>liter (L)</td><td>cubic meter (m³)</td></tr><tr><td>Length</td><td>meter (m)</td><td>meter (m)</td></tr><tr><td>Mass</td><td>gram (g)</td><td>kilogram (kg)</td></tr><tr><td>Temperature</td><td>degree Celsius (°C)</td><td>kelvin (K)</td></tr><tr><td>Time</td><td>second (s)</td><td>second (s)</td></tr></tbody></table></div><p><b>Volume</b> is the amount of space a substance takes up. A liter (L) is slightly larger than a quart: 1 L = 1.06 qt. Smaller volumes are measured in milliliters (mL); 946 mL = 1 qt.</p><p><b>Length</b> is measured in meters (m). A meter is a little longer than a yard: 1 m = 39.4 in = 1.09 yd. Shorter lengths are measured in centimeters (cm); 2.54 cm = 1 in.</p><p><b>Mass</b> is the amount of material in an object. The SI unit is the kilogram (kg), and 1 kg = 2.20 lb. Smaller masses are measured in grams (g); 454 g = 1 lb. Mass is not the same as weight. Weight is the pull of gravity on an object, so an astronaut weighs less on the Moon but has the same mass there. A balance measures mass.</p><p><b>Temperature</b> tells how hot or cold something is. On the Celsius scale, water freezes at 0 °C and boils at 100 °C. The SI unit is the kelvin (K), written without a degree sign. The Kelvin scale starts at the lowest possible temperature, 0 K, so it has no negative values. Converting between temperature scales comes in Chapter 3.</p><p><b>Time</b> is measured in seconds (s) in both systems. Minutes, hours, and days are also used: 1 min = 60 s and 1 h = 60 min.</p>",
+    "plain": "<p>A measurement always has two parts: a <b>number</b> and a <b>unit</b>. \"5\" is not a measurement. \"5 mL\" is.</p><p>Science uses the <b>metric system</b>. Here are the five units you will see most in this course:</p><ul><li><b>Volume</b> (how much space something takes up): the liter, L. A liter is a bit more than a quart. Small volumes use milliliters, mL.</li><li><b>Length</b>: the meter, m. A meter is a bit longer than a yard. Short lengths use centimeters, cm. One inch is 2.54 cm.</li><li><b>Mass</b> (how much material is in something): the gram, g, and the kilogram, kg. One kilogram is about 2.20 lb. A balance measures mass.</li><li><b>Temperature</b>: degrees Celsius, °C. Water freezes at 0 °C and boils at 100 °C. Scientists also use kelvins, K, a scale with no negative numbers.</li><li><b>Time</b>: the second, s.</li></ul><p>Mass and weight are not the same thing. Your mass is the same on Earth and on the Moon. Your weight is less on the Moon because gravity pulls less there.</p>"
+   },
+   "examples": {
+    "sports": "Track and field is all metric. The 100 m dash is a length, a marathon is 42.2 km, the men's shot has a mass of 7.26 kg, and every race is timed in seconds.",
+    "music": "A classical guitar's strings are about 65 cm long (a length). A song that runs 210 s lasts three and a half minutes (a time). A recording studio kept at 21 °C is a temperature.",
+    "food": "One recipe can use four kinds of measurement: 250 mL of milk (volume), 500 g of flour (mass), an oven at 180 °C (temperature), and 25 min of baking (time).",
+    "gaming": "A 27 in monitor is 69 cm from corner to corner (a length). At 60 frames per second, a new frame is drawn about every 17 ms (a time). A graphics card running at 70 °C is a temperature.",
+    "health": "A nurse works in metric units all day: 5 mL of cough syrup (volume), a newborn with a mass of 3.4 kg, a body temperature of 37.0 °C, and a pulse counted for 60 s.",
+    "racing": "Engine size is a volume: a 2.0 L engine. One lap of the Daytona tri-oval is 4.0 km (a length), a lap takes about 47 s (a time), and a racing tire works best near 100 °C (a temperature)."
+   },
+   "visual": [
+    {
+     "type": "drill",
+     "kinds": [
+      "whatmeasured"
+     ],
+     "title": "Practice: what is being measured?"
+    }
+   ],
+   "check": {
+    "q": "Which of these is a measurement of mass?",
+    "options": [
+     {
+      "t": "25 mL of cough syrup",
+      "ok": false,
+      "fb": "Milliliters measure volume, the space the syrup takes up."
+     },
+     {
+      "t": "4.5 kg of potatoes",
+      "ok": true,
+      "fb": "Right. Kilograms and grams measure mass."
+     },
+     {
+      "t": "12 cm of wire",
+      "ok": false,
+      "fb": "Centimeters measure length."
+     },
+     {
+      "t": "37 °C",
+      "ok": false,
+      "fb": "Degrees Celsius measure temperature."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Significant figures",
+   "title": "Measured numbers and significant figures",
+   "text": {
+    "book": "<p>A <b>measured number</b> is any number you read from a measuring tool: a ruler, a balance, a thermometer, a graduated cylinder. Every measured number has some uncertainty, because the last digit is always an estimate.</p><p>Picture a ruler marked only every 1 cm. If the end of an object falls between the 4 cm and 5 cm marks, you are certain of the 4. You then estimate how far the end sits between the two marks and report, say, 4.6 cm. Someone else might read 4.5 cm or 4.7 cm. That last digit is the <b>estimated digit</b>. On a ruler marked every 0.1 cm you are certain of 4.6 and can estimate one more place: 4.63 cm. If the end sits exactly on the 4 cm line of that ruler, you write 4.00 cm, because the zeros show that the measurement is good to the hundredths place.</p><p>The <b>significant figures</b> in a measured number are all the digits you are certain of plus the one estimated digit. Zeros need care:</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Rule</th><th>Examples</th><th>Significant figures</th></tr></thead><tbody><tr><td>Every nonzero digit is significant.</td><td>4.5 g<br>122.35 m</td><td>2<br>5</td></tr><tr><td>Zeros between nonzero digits are significant.</td><td>205 m<br>5.008 kg</td><td>3<br>4</td></tr><tr><td>Zeros at the end of a number that has a decimal point are significant.</td><td>25.0 °C<br>16.00 g</td><td>3<br>4</td></tr><tr><td>Zeros in front of the first nonzero digit are not significant.</td><td>0.0004 s<br>0.075 cm</td><td>1<br>2</td></tr><tr><td>Zeros that only hold places at the end of a large number with no decimal point are not significant.</td><td>85 000 L<br>1 250 000 g</td><td>2<br>3</td></tr><tr><td>In scientific notation, every digit in the coefficient is significant.</td><td>4.0 × 10⁵ m<br>5.70 × 10⁻³ g</td><td>2<br>3</td></tr></tbody></table></div><p>Scientific notation removes any doubt about zeros. A volume of 85 000 L measured to three significant figures is written 8.50 × 10⁴ L.</p><p><b>Exact numbers</b> are not measured. They come from counting (8 students, 12 eggs) or from a definition that compares two units in the same system (1 ft = 12 in, 1 kg = 1000 g). An exact number has no uncertainty, so it never limits the significant figures in a calculated answer.</p>",
+    "plain": "<p>Any number you read from a tool (a ruler, a balance, a thermometer) is a <b>measured number</b>. No tool is perfect, so the last digit you write down is always a careful guess.</p><p>Say a ruler has a mark only every 1 cm, and your object ends between 4 and 5. You know the 4 for sure. You estimate the next digit by eye: maybe 4.6 cm. That estimated digit still counts. If the ruler had a mark every 0.1 cm, you could read one more digit, such as 4.63 cm.</p><p><b>Significant figures</b> are the digits that carry real information: every digit you are sure of, plus the one you estimated. The only tricky digits are zeros:</p><ul><li>Zeros <b>in front</b> never count: 0.0045 g has 2 significant figures.</li><li>Zeros <b>in the middle</b> always count: 205 m has 3.</li><li>Zeros <b>at the end</b> count only if the number has a decimal point: 25.0 °C has 3, but 2500 m has 2.</li></ul><p>In scientific notation, every digit in the front number counts: 4.0 × 10⁵ m has 2.</p><p><b>Exact numbers</b> are different. You get them by counting (12 eggs) or from a definition (1 ft = 12 in). They are perfectly known, so you never count their significant figures.</p>"
+   },
+   "examples": {
+    "sports": "A 100 m time of 9.58 s has three significant figures, and the hundredths digit is the least certain one. The 8 runners in the final are an exact number, because they were counted.",
+    "music": "A tuner that reads 440.0 Hz shows four significant figures; the zero after the decimal point was measured, so it counts. The 6 strings on a guitar are an exact number.",
+    "food": "A kitchen scale that reads 152 g of flour gives three significant figures. The 12 eggs in a carton are an exact number, because you count them.",
+    "gaming": "A speedrun timer that shows 12.48 s gives four significant figures, and the last digit is the least certain. The 4 players in a squad are an exact number.",
+    "health": "A digital thermometer that reads 37.2 °C gives three significant figures. A dose of 2 tablets is an exact number, because tablets are counted.",
+    "racing": "A lap time of 46.253 s has five significant figures; timing systems measure to the thousandth of a second. The 4 tires on the car are an exact number."
+   },
+   "visual": [
+    {
+     "type": "ruler"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "sfcount",
+      "sfcount",
+      "exact"
+     ],
+     "title": "Practice: significant figures and exact numbers"
+    }
+   ],
+   "check": {
+    "q": "How many significant figures are in 0.0450 kg?",
+    "options": [
+     {
+      "t": "2",
+      "ok": false,
+      "fb": "The zero at the end comes after a decimal point, so it was measured and it counts."
+     },
+     {
+      "t": "3",
+      "ok": true,
+      "fb": "Right. The 4, the 5, and the final zero count. The two zeros in front only hold the decimal place."
+     },
+     {
+      "t": "4",
+      "ok": false,
+      "fb": "Zeros in front of the first nonzero digit are never significant."
+     },
+     {
+      "t": "5",
+      "ok": false,
+      "fb": "Zeros in front of the first nonzero digit are never significant, so only 4, 5, and the last 0 count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Calculations",
+   "title": "Significant figures in calculations",
+   "text": {
+    "book": "<p>A calculator does not know which of its digits mean anything. A calculated answer cannot be more certain than the measurements that went into it, so the calculator display has to be rounded.</p><p><b>Rounding off.</b> Decide how many digits to keep, then look at the first digit to be dropped. If it is 4 or less, drop it and everything after it. If it is 5 or greater, raise the last digit you keep by 1. So 8.4234 rounded to three significant figures is 8.42, and 14.780 rounded to three is 14.8. In a large number, zeros fill the dropped places: 3256 rounded to two significant figures is 3300.</p><p><b>Multiplying and dividing.</b> The answer has the same number of significant figures as the measurement with the fewest.</p><p class=\"eq\">24.66 × 0.35 = 8.631, which rounds to 8.6 (because 0.35 has two significant figures)</p><p>Sometimes the calculator shows too few digits. For 8.00 ÷ 2.00 it shows 4, but both measurements have three significant figures, so the answer is written 4.00.</p><p><b>Adding and subtracting.</b> The answer has the same number of decimal places as the measurement with the fewest decimal places.</p><p class=\"eq\">2.045 + 34.1 = 36.145, which rounds to 36.1 (because 34.1 stops at the tenths place)</p><p>Two habits prevent most errors. Keep all the digits in your calculator until the end, and round only the final answer. And remember that exact numbers never limit the significant figures.</p>",
+    "plain": "<p>A calculator gives you every digit it can, but most of them are noise. Your answer can only be as good as your worst measurement, so you round it.</p><p><b>How to round.</b> Look at the first digit you are dropping. If it is 0 to 4, just drop it. If it is 5 to 9, bump the last kept digit up by one. So 8.4234 to three significant figures is 8.42, and 14.78 to three is 14.8.</p><p><b>Multiply or divide: count significant figures.</b> Your answer gets as many as the measurement with the fewest.</p><p class=\"eq\">24.66 × 0.35 = 8.631 → 8.6 (0.35 has only two)</p><p><b>Add or subtract: count decimal places.</b> Your answer stops where the least precise number stops.</p><p class=\"eq\">2.045 + 34.1 = 36.145 → 36.1 (34.1 stops at the tenths place)</p><p>If the calculator shows too few digits, add zeros: 8.00 ÷ 2.00 is 4.00, not 4. And only round once, at the very end.</p>"
+   },
+   "examples": {
+    "sports": "A swimmer covers 50.0 m in 24.2 s. Speed = 50.0 m ÷ 24.2 s. The calculator shows 2.0661157, and both measurements have three significant figures, so the speed is 2.07 m/s.",
+    "music": "Three tracks last 3.52 min, 4.1 min, and 2.875 min. The calculator total is 10.495 min, but 4.1 min stops at the tenths place, so the album side is 10.5 min long.",
+    "food": "Three ingredients have masses of 255 g, 12.5 g, and 4.25 g. The calculator total is 271.75 g, but 255 g stops at the ones place, so the total is 272 g.",
+    "gaming": "A 45.5 GB download arrives at 9.1 GB per hour. 45.5 ÷ 9.1 shows 5 on a calculator, but 9.1 has two significant figures, so the time is written 5.0 h.",
+    "health": "Two doses of 12.5 mL and 7.28 mL are given. The calculator total is 19.78 mL, but 12.5 mL stops at the tenths place, so the total is 19.8 mL.",
+    "racing": "A 4.02 km lap takes 46.3 s. Speed = 4.02 km ÷ 46.3 s. The calculator shows 0.0868250, and both measurements have three significant figures, so the speed is 0.0868 km/s."
+   },
+   "visual": [
+    {
+     "type": "worked",
+     "id": "area"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "round",
+      "muldiv",
+      "muldiv",
+      "addsub",
+      "addsub"
+     ],
+     "title": "Practice: rounding and calculated answers"
+    }
+   ],
+   "check": {
+    "q": "A strip of foil is 4.25 cm long and 2.1 cm wide. What is its area, 4.25 cm × 2.1 cm, with the correct significant figures?",
+    "options": [
+     {
+      "t": "8.925 cm²",
+      "ok": false,
+      "fb": "That is the calculator display. It has to be rounded to match the measurement with the fewest significant figures."
+     },
+     {
+      "t": "8.93 cm²",
+      "ok": false,
+      "fb": "This keeps three significant figures, but 2.1 cm has only two."
+     },
+     {
+      "t": "8.9 cm²",
+      "ok": true,
+      "fb": "Right. 2.1 cm has two significant figures, so the answer has two."
+     },
+     {
+      "t": "9 cm²",
+      "ok": false,
+      "fb": "This keeps only one significant figure. The measurement with the fewest, 2.1 cm, has two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Prefixes",
+   "title": "Prefixes and equalities",
+   "text": {
+    "book": "<p>The metric system makes larger and smaller units by putting a <b>prefix</b> in front of a unit. Each prefix multiplies the unit by a power of ten. <i>Kilo</i> means 1000, so 1 kilometer is 1000 meters and 1 kilogram is 1000 grams. <i>Milli</i> means one-thousandth, so 1 milliliter is 0.001 liter.</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Prefix</th><th>Symbol</th><th>Meaning</th><th>Power of ten</th></tr></thead><tbody><tr><td><b>Prefixes that make a unit larger</b></td><td></td><td></td><td></td></tr><tr><td>tera</td><td>T</td><td>1 000 000 000 000</td><td>10¹²</td></tr><tr><td>giga</td><td>G</td><td>1 000 000 000</td><td>10⁹</td></tr><tr><td>mega</td><td>M</td><td>1 000 000</td><td>10⁶</td></tr><tr><td>kilo</td><td>k</td><td>1000</td><td>10³</td></tr><tr><td><b>Prefixes that make a unit smaller</b></td><td></td><td></td><td></td></tr><tr><td>deci</td><td>d</td><td>0.1</td><td>10⁻¹</td></tr><tr><td>centi</td><td>c</td><td>0.01</td><td>10⁻²</td></tr><tr><td>milli</td><td>m</td><td>0.001</td><td>10⁻³</td></tr><tr><td>micro</td><td>µ (or mc)</td><td>0.000 001</td><td>10⁻⁶</td></tr><tr><td>nano</td><td>n</td><td>0.000 000 001</td><td>10⁻⁹</td></tr><tr><td>pico</td><td>p</td><td>0.000 000 000 001</td><td>10⁻¹²</td></tr></tbody></table></div><p>An <b>equality</b> shows the same amount written in two different units, such as 1 m = 100 cm. Both sides describe exactly the same length. These are the equalities used most often in this course:</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Length</th><th>Volume</th><th>Mass</th></tr></thead><tbody><tr><td>1 km = 1000 m</td><td>1 L = 1000 mL</td><td>1 kg = 1000 g</td></tr><tr><td>1 m = 100 cm</td><td>1 L = 10 dL</td><td>1 g = 1000 mg</td></tr><tr><td>1 m = 1000 mm</td><td>1 dL = 100 mL</td><td>1 mg = 1000 µg</td></tr><tr><td>1 cm = 10 mm</td><td>1 mL = 1 cm³</td><td></td></tr></tbody></table></div><p>A cube that is 1 cm on each side has a volume of 1 cm³ (one cubic centimeter), and that is exactly 1 mL. In medicine a cubic centimeter is often called a \"cc,\" so a 5 cc syringe holds 5 mL.</p><p>The symbol for micro is the Greek letter µ. On prescriptions, microgram is written mcg, because a handwritten µg can be misread as mg, a dose 1000 times larger.</p>",
+    "plain": "<p>Metric units grow and shrink by tens. A <b>prefix</b> in front of a unit tells you how much bigger or smaller it is:</p><ul><li><b>kilo</b> (k) means 1000. One kilogram is 1000 grams.</li><li><b>deci</b> (d) means one-tenth. One deciliter is 0.1 liter.</li><li><b>centi</b> (c) means one-hundredth. There are 100 centimeters in a meter, like 100 cents in a dollar.</li><li><b>milli</b> (m) means one-thousandth. There are 1000 milliliters in a liter.</li><li><b>micro</b> (µ, or mc on prescriptions) means one-millionth. There are 1000 micrograms in a milligram.</li></ul><p>An <b>equality</b> says the same amount two ways, like 1 m = 100 cm. Learn these, because every unit conversion starts from one:</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Length</th><th>Volume</th><th>Mass</th></tr></thead><tbody><tr><td>1 km = 1000 m</td><td>1 L = 1000 mL</td><td>1 kg = 1000 g</td></tr><tr><td>1 m = 100 cm</td><td>1 L = 10 dL</td><td>1 g = 1000 mg</td></tr><tr><td>1 m = 1000 mm</td><td>1 dL = 100 mL</td><td>1 mg = 1000 µg</td></tr><tr><td>1 cm = 10 mm</td><td>1 mL = 1 cm³</td><td></td></tr></tbody></table></div><p>One more worth knowing: 1 mL is exactly the same volume as 1 cm³, which nurses call a \"cc.\"</p>"
+   },
+   "examples": {
+    "sports": "A 5K race is 5 km, and because kilo means 1000, that is 5000 m. A 50 m pool is 5000 cm long.",
+    "music": "Audio is recorded at 44.1 kHz. Kilo means 1000, so that is 44 100 samples each second. A 20 ms echo delay is 0.020 s, because milli means one-thousandth.",
+    "food": "A nutrition label that lists 150 mg of sodium means 0.150 g, because 1 g = 1000 mg. A 2 L bottle of soda holds 2000 mL.",
+    "gaming": "A 2 TB drive holds 2000 GB, because each step from giga to tera is a factor of 1000. A monitor with a 5 ms response time takes 0.005 s.",
+    "health": "A 500 mg tablet is 0.5 g. A 500 mcg dose of vitamin B12 is 0.5 mg, 1000 times smaller, which is why the two abbreviations must never be confused.",
+    "racing": "A 2.0 L engine displaces 2000 cm³, often called 2000 cc, because 1 mL = 1 cm³. A tire that is 305 mm wide is 30.5 cm wide."
+   },
+   "visual": [
+    {
+     "type": "drill",
+     "kinds": [
+      "prefixnum",
+      "prefixmeaning"
+     ],
+     "title": "Practice: prefixes and equalities"
+    }
+   ],
+   "check": {
+    "q": "Which equality is correct?",
+    "options": [
+     {
+      "t": "1 g = 1000 kg",
+      "ok": false,
+      "fb": "It is the other way around. Kilo means 1000, so 1 kg = 1000 g."
+     },
+     {
+      "t": "1 mL = 1000 L",
+      "ok": false,
+      "fb": "A milliliter is the small unit: 1 L = 1000 mL."
+     },
+     {
+      "t": "1 m = 100 cm",
+      "ok": true,
+      "fb": "Right. Centi means one-hundredth, so 100 cm make 1 m."
+     },
+     {
+      "t": "1 mg = 100 g",
+      "ok": false,
+      "fb": "A milligram is the small unit, and milli means one-thousandth: 1 g = 1000 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "Conversion factors",
+   "title": "Writing conversion factors",
+   "text": {
+    "book": "<p>Any equality can be written as a fraction, with one side on top and the other on the bottom. Because the top and the bottom are the same amount, the fraction is equal to 1, and multiplying by it changes the unit without changing the amount. A fraction like this is a <b>conversion factor</b>. Every equality gives two of them. For 1 m = 100 cm:</p><div class=\"dimwrap\"><span class=\"dim\"><span class=\"frac\"><span class=\"top\">100 cm</span><span class=\"bot\">1 m</span></span><span class=\"dop\">and</span><span class=\"frac\"><span class=\"top\">1 m</span><span class=\"bot\">100 cm</span></span></span></div><p>Each number stays with its own unit. The numbers in a metric equality or a U.S. definition are exact, so they never limit significant figures.</p><p><b>Metric to U.S. conversion factors.</b> These equalities connect the two systems:</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Length</th><th>Volume</th><th>Mass</th></tr></thead><tbody><tr><td>2.54 cm = 1 in (exact)</td><td>946 mL = 1 qt</td><td>454 g = 1 lb</td></tr><tr><td>1 m = 39.4 in</td><td>1 L = 1.06 qt</td><td>1 kg = 2.20 lb</td></tr><tr><td>1 m = 1.09 yd</td><td></td><td></td></tr><tr><td>1 km = 0.621 mi</td><td></td><td></td></tr></tbody></table></div><p>Only 2.54 cm = 1 in is exact, by definition. The others are measured numbers with three significant figures.</p><p><b>Conversion factors stated in a problem.</b> Words such as <i>per</i>, <i>in each</i>, and <i>for every</i> signal an equality that is true only for that problem. A car that travels 32 mi per gallon gives 32 mi = 1 gal. A tablet that contains 250 mg of a drug gives 1 tablet = 250 mg.</p><p><b>Percent.</b> Percent means parts per 100 parts. A trail mix that is 22% peanuts by mass gives 22 g of peanuts = 100 g of trail mix:</p><div class=\"dimwrap\"><span class=\"dim\"><span class=\"frac\"><span class=\"top\">22 g peanuts</span><span class=\"bot\">100 g trail mix</span></span><span class=\"dop\">and</span><span class=\"frac\"><span class=\"top\">100 g trail mix</span><span class=\"bot\">22 g peanuts</span></span></span></div><p><b>Parts per million and parts per billion.</b> Very small amounts are reported as parts per million (ppm), which is milligrams per kilogram, or parts per billion (ppb), which is micrograms per kilogram. Fish with 0.5 ppm of mercury contains 0.5 mg of mercury in each 1 kg of fish.</p><p><b>Dosage.</b> A medicine label is a conversion factor. A liquid labeled 250 mg per 5 mL gives 250 mg = 5 mL:</p><div class=\"dimwrap\"><span class=\"dim\"><span class=\"frac\"><span class=\"top\">250 mg</span><span class=\"bot\">5 mL</span></span><span class=\"dop\">and</span><span class=\"frac\"><span class=\"top\">5 mL</span><span class=\"bot\">250 mg</span></span></span></div>",
+    "plain": "<p>Take any equality, like 1 m = 100 cm, and write it as a fraction. Since the top and bottom are the same amount, the fraction is worth exactly 1. Multiplying by 1 doesn't change how much you have. It only changes the unit. That fraction is a <b>conversion factor</b>, and every equality makes two:</p><div class=\"dimwrap\"><span class=\"dim\"><span class=\"frac\"><span class=\"top\">100 cm</span><span class=\"bot\">1 m</span></span><span class=\"dop\">and</span><span class=\"frac\"><span class=\"top\">1 m</span><span class=\"bot\">100 cm</span></span></span></div><p>Keep each number glued to its own unit.</p><p>Conversion factors come from four places:</p><ul><li><b>Metric equalities</b> such as 1 kg = 1000 g. These are exact.</li><li><b>Metric to U.S. equalities</b> such as 1 kg = 2.20 lb and 2.54 cm = 1 in (the table is in the Textbook reading style).</li><li><b>The problem itself.</b> Watch for the word <i>per</i>. \"32 miles per gallon\" means 32 mi = 1 gal. \"250 mg per 5 mL\" on a medicine label means 250 mg = 5 mL.</li><li><b>Percents.</b> Percent means \"out of 100.\" A trail mix that is 22% peanuts has 22 g of peanuts in every 100 g of mix.</li></ul><div class=\"dimwrap\"><span class=\"dim\"><span class=\"frac\"><span class=\"top\">22 g peanuts</span><span class=\"bot\">100 g trail mix</span></span><span class=\"dop\">and</span><span class=\"frac\"><span class=\"top\">100 g trail mix</span><span class=\"bot\">22 g peanuts</span></span></span></div><p>For tiny amounts you may see ppm (parts per million), which means milligrams per kilogram.</p>"
+   },
+   "examples": {
+    "sports": "A runner's pace is a conversion factor. Running 1 km every 5.0 min gives 5.0 min = 1 km, written as (5.0 min / 1 km) or (1 km / 5.0 min).",
+    "music": "Tempo is a conversion factor. A song at 120 beats per minute gives 120 beats = 1 min, written as (120 beats / 1 min) or (1 min / 120 beats).",
+    "food": "A nutrition label gives conversion factors. A cereal with 12 g of sugar per serving gives 12 g of sugar = 1 serving, written as (12 g sugar / 1 serving) or (1 serving / 12 g sugar).",
+    "gaming": "Frame rate is a conversion factor. A game that runs at 60 frames per second gives 60 frames = 1 s, written as (60 frames / 1 s) or (1 s / 60 frames).",
+    "health": "An IV order is a conversion factor. Saline running at 125 mL per hour gives 125 mL = 1 h, written as (125 mL / 1 h) or (1 h / 125 mL).",
+    "racing": "Fuel use is a conversion factor. A race car that burns 1 gal of fuel every 5.0 mi gives 5.0 mi = 1 gal, written as (5.0 mi / 1 gal) or (1 gal / 5.0 mi)."
+   },
+   "visual": [
+    {
+     "type": "drill",
+     "kinds": [
+      "whichfactor"
+     ],
+     "title": "Practice: choose the conversion factor"
+    }
+   ],
+   "check": {
+    "q": "A sports drink contains 14 g of sugar in every 240 mL. Which pair of conversion factors does that statement give?",
+    "options": [
+     {
+      "t": "(14 g sugar / 240 mL drink) and (240 mL drink / 14 g sugar)",
+      "ok": true,
+      "fb": "Right. The equality is 14 g of sugar = 240 mL of drink, and each number stays with its own unit."
+     },
+     {
+      "t": "(14 mL drink / 240 g sugar) and (240 g sugar / 14 mL drink)",
+      "ok": false,
+      "fb": "The numbers were separated from their units. It is 14 g of sugar and 240 mL of drink."
+     },
+     {
+      "t": "(14 g sugar / 100 g drink) and (100 g drink / 14 g sugar)",
+      "ok": false,
+      "fb": "That would be a percent by mass. The statement compares 14 g of sugar with 240 mL of drink."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "short": "Problem solving",
+   "title": "Problem solving using unit conversion",
+   "text": {
+    "book": "<p>Nearly every calculation in this course can be set up the same way, with conversion factors arranged so that units cancel. The method is called <b>dimensional analysis</b>, and it has four steps:</p><ol><li><b>State the given and needed quantities.</b></li><li><b>Write a plan</b> to convert the given unit to the needed unit.</li><li><b>State the equalities and conversion factors.</b></li><li><b>Set up the problem to cancel units, and calculate.</b></li></ol><p>Suppose a lab bench is 1.83 m long, and you need its length in centimeters. The given quantity is 1.83 m and the needed unit is cm. The plan is m → cm, and the equality is 1 m = 100 cm. Choose the conversion factor with m on the bottom, so that m cancels:</p><div class=\"dimslot\" data-calc=\"bench\"></div><p>A line through a unit shows that it cancels. If you pick the other conversion factor, nothing cancels and the answer has a unit that makes no sense, which tells you to flip the factor:</p><div class=\"dimslot\" data-calc=\"wrong\"></div><p><b>Two or more conversion factors.</b> Some conversions need more than one step. To change 325 mg to kilograms, the plan is mg → g → kg:</p><div class=\"dimslot\" data-calc=\"mgkg\"></div><p>To calculate, multiply the numbers on top and divide by each number on the bottom. The answer has three significant figures, the same as 325 mg, because both conversion factors are exact.</p><p><b>Word problems.</b> The hardest part of a word problem is finding the given quantity and the equalities hidden in the words. The given quantity is usually a measurement with one unit. A phrase with two units, such as 15 mg per kilogram or 0.92 g/mL, is a conversion factor.</p>",
+    "plain": "<p>Here is the one method that solves almost every calculation in this course. It is called <b>dimensional analysis</b>, and the idea is simple: line up conversion factors so the units you don't want cancel out.</p><ol><li><b>Given and needed.</b> What do you start with? What unit do you need?</li><li><b>Plan.</b> Write the path from one unit to the other.</li><li><b>Equalities.</b> Write the equality for each step.</li><li><b>Set up and calculate.</b> Put the unit you want to cancel on the bottom.</li></ol><p>Example: a lab bench is 1.83 m long. How many centimeters is that? You start with 1.83 m, you need cm, and you know 1 m = 100 cm. Put m on the bottom so it cancels:</p><div class=\"dimslot\" data-calc=\"bench\"></div><p>See the line through m? That unit is gone, and cm is left, which is what you wanted. If you write the fraction upside down, nothing cancels, and you get a strange unit. That is your signal to flip it:</p><div class=\"dimslot\" data-calc=\"wrong\"></div><p>Some problems take two steps. To change 325 mg to kilograms, go mg → g → kg:</p><div class=\"dimslot\" data-calc=\"mgkg\"></div><p>Then use your calculator: multiply the numbers on top, divide by the numbers on the bottom.</p><p>In a word problem, look for the measurement with <b>one</b> unit. That is where you start. Anything with two units, like \"15 mg per kilogram,\" is a conversion factor.</p>"
+   },
+   "examples": {
+    "sports": "A 26.2 mi marathon in kilometers: 26.2 mi × (1 km / 0.621 mi) = 42.2 km. Miles cancel, and kilometers are left.",
+    "music": "A song at 120 beats per minute lasts 3.5 min. The number of beats is 3.5 min × (120 beats / 1 min) = 420 beats. Minutes cancel, and beats are left.",
+    "food": "A recipe needs 2.5 lb of chicken, and the store sells it by the kilogram: 2.5 lb × (1 kg / 2.20 lb) = 1.1 kg. Pounds cancel, and kilograms are left.",
+    "gaming": "A game runs at 144 frames per second for 2.5 s. The number of frames drawn is 2.5 s × (144 frames / 1 s) = 360 frames. Seconds cancel, and frames are left.",
+    "health": "An IV runs at 125 mL per hour for 8.0 h. The volume delivered is 8.0 h × (125 mL / 1 h) × (1 L / 1000 mL) = 1.0 L. Hours and milliliters cancel, and liters are left.",
+    "racing": "A 500 mi race in kilometers: 500 mi × (1 km / 0.621 mi) = 805 km, treating the race distance as exact. Miles cancel, and kilometers are left."
+   },
+   "visual": [
+    {
+     "type": "worked",
+     "id": "kayak"
+    },
+    {
+     "type": "worked",
+     "id": "dose"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "metric1",
+      "metric2",
+      "usmetric"
+     ],
+     "title": "Practice: unit conversions"
+    },
+    {
+     "type": "wordproblems"
+    }
+   ],
+   "check": {
+    "q": "Which setup correctly converts 4.5 lb to kilograms?",
+    "options": [
+     {
+      "t": "4.5 lb × (1 kg / 2.20 lb)",
+      "ok": true,
+      "fb": "Right. Pounds are on the bottom, so they cancel and kilograms are left: 2.0 kg."
+     },
+     {
+      "t": "4.5 lb × (2.20 lb / 1 kg)",
+      "ok": false,
+      "fb": "Pounds are on top twice, so nothing cancels. The unit would be lb²/kg. Flip the conversion factor."
+     },
+     {
+      "t": "4.5 lb × (2.20 kg / 1 lb)",
+      "ok": false,
+      "fb": "The units cancel, but the numbers were separated from their units. The equality is 1 kg = 2.20 lb."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7",
+   "short": "Density",
+   "title": "Density",
+   "text": {
+    "book": "<p><b>Density</b> compares the mass of a substance with its volume:</p><p class=\"eq\">density = mass of substance ÷ volume of substance</p><p>The density of a solid is usually given in grams per cubic centimeter (g/cm³), a liquid in grams per milliliter (g/mL), and a gas in grams per liter (g/L). Every substance has its own density, so density can help identify a substance.</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Solids</th><th>g/cm³</th><th>Liquids</th><th>g/mL</th><th>Gases (at 0 °C)</th><th>g/L</th></tr></thead><tbody><tr><td>Cork</td><td>0.26</td><td>Gasoline</td><td>0.74</td><td>Helium</td><td>0.179</td></tr><tr><td>Ice (at 0 °C)</td><td>0.92</td><td>Ethanol</td><td>0.79</td><td>Air</td><td>1.29</td></tr><tr><td>Aluminum</td><td>2.70</td><td>Olive oil</td><td>0.92</td><td>Oxygen</td><td>1.43</td></tr><tr><td>Iron</td><td>7.86</td><td>Water (at 4 °C)</td><td>1.00</td><td>Carbon dioxide</td><td>1.96</td></tr><tr><td>Copper</td><td>8.92</td><td>Milk</td><td>1.04</td><td></td><td></td></tr><tr><td>Silver</td><td>10.5</td><td>Mercury</td><td>13.6</td><td></td><td></td></tr><tr><td>Lead</td><td>11.3</td><td></td><td></td><td></td><td></td></tr><tr><td>Gold</td><td>19.3</td><td></td><td></td><td></td><td></td></tr></tbody></table></div><p><b>Density of a solid by volume displacement.</b> A solid that sinks pushes aside its own volume of water. If the water in a graduated cylinder rises from 20.0 mL to 26.2 mL when a metal object is lowered in, the volume of the object is 6.2 mL. Its mass comes from a balance, and density is the mass divided by that volume.</p><p><b>Sink or float.</b> An object floats in a liquid if it is less dense than the liquid and sinks if it is more dense. Ice (0.92 g/cm³) floats on water (1.00 g/mL). Lead (11.3 g/cm³) sinks.</p><p><b>Density as a conversion factor.</b> A density is an equality between a mass and a volume. Olive oil has a density of 0.92 g/mL, so 0.92 g of olive oil = 1 mL of olive oil. The mass of 355 mL of olive oil is:</p><div class=\"dimslot\" data-calc=\"oilmass\"></div><p>Flip the factor to go from mass to volume. Mercury has a density of 13.6 g/mL, so the volume of 25.0 g of mercury is:</p><div class=\"dimslot\" data-calc=\"hgvol\"></div><p><b>Specific gravity</b> is the density of a substance divided by the density of water, 1.00 g/mL. The units cancel, so specific gravity has no units: the specific gravity of olive oil is 0.92. Clinical labs report the specific gravity of urine, which is normally 1.003 to 1.030.</p>",
+    "plain": "<p><b>Density</b> tells you how much mass is packed into a certain volume. A bowling ball and a beach ball are about the same size, but the bowling ball has far more mass, so it is much more dense.</p><p class=\"eq\">density = mass ÷ volume</p><p>Density units always look like a mass over a volume: g/cm³ for solids, g/mL for liquids, g/L for gases. Water is 1.00 g/mL, which makes it a handy comparison.</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Solids</th><th>g/cm³</th><th>Liquids</th><th>g/mL</th><th>Gases (at 0 °C)</th><th>g/L</th></tr></thead><tbody><tr><td>Cork</td><td>0.26</td><td>Gasoline</td><td>0.74</td><td>Helium</td><td>0.179</td></tr><tr><td>Ice (at 0 °C)</td><td>0.92</td><td>Ethanol</td><td>0.79</td><td>Air</td><td>1.29</td></tr><tr><td>Aluminum</td><td>2.70</td><td>Olive oil</td><td>0.92</td><td>Oxygen</td><td>1.43</td></tr><tr><td>Iron</td><td>7.86</td><td>Water (at 4 °C)</td><td>1.00</td><td>Carbon dioxide</td><td>1.96</td></tr><tr><td>Copper</td><td>8.92</td><td>Milk</td><td>1.04</td><td></td><td></td></tr><tr><td>Silver</td><td>10.5</td><td>Mercury</td><td>13.6</td><td></td><td></td></tr><tr><td>Lead</td><td>11.3</td><td></td><td></td><td></td><td></td></tr><tr><td>Gold</td><td>19.3</td><td></td><td></td><td></td><td></td></tr></tbody></table></div><p><b>Sink or float?</b> Anything less dense than water floats on it (ice, cork, oil). Anything more dense sinks (iron, lead).</p><p><b>Finding the volume of an odd-shaped solid.</b> Drop it in a graduated cylinder of water. The water level rises by exactly the volume of the object. If the water goes from 20.0 mL to 26.2 mL, the object's volume is 6.2 mL.</p><p><b>Density is also a conversion factor.</b> Olive oil is 0.92 g/mL, which means 0.92 g = 1 mL. So you can turn a volume into a mass:</p><div class=\"dimslot\" data-calc=\"oilmass\"></div><p>Or flip it, and turn a mass into a volume. Mercury is 13.6 g/mL:</p><div class=\"dimslot\" data-calc=\"hgvol\"></div><p><b>Specific gravity</b> is a density divided by the density of water. The units cancel, so it is a plain number: olive oil's specific gravity is 0.92.</p>"
+   },
+   "examples": {
+    "sports": "A bowling ball with a mass of 5.44 kg (5440 g) and a volume of 5450 cm³ has a density of 5440 g ÷ 5450 cm³ = 0.998 g/cm³. That is just below the density of water, so this ball floats.",
+    "music": "A brass trumpet mouthpiece with a mass of 102 g and a volume of 12.0 cm³ has a density of 102 g ÷ 12.0 cm³ = 8.50 g/cm³, which matches brass.",
+    "food": "Oil-and-vinegar dressing separates because olive oil (0.92 g/mL) is less dense than vinegar (about 1.01 g/mL), so the oil floats on top.",
+    "gaming": "Game engines give objects a density so water behaves believably. A wooden crate set to 0.60 g/cm³ floats, and the same crate set to iron's 7.86 g/cm³ sinks.",
+    "health": "A bone density scan compares the mass of bone mineral with the size of the bone. Lower values can be a sign of osteoporosis. Urine specific gravity, normally 1.003 to 1.030, shows how concentrated the urine is.",
+    "racing": "Gasoline has a density of 0.74 g/mL, so 72 L of fuel (72 000 mL) has a mass of 72 000 mL × (0.74 g / 1 mL) = 53 000 g, or 53 kg. Teams track fuel by mass because it changes how the car handles."
+   },
+   "visual": [
+    {
+     "type": "worked",
+     "id": "displace"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "density",
+      "dmass",
+      "dvol",
+      "displace"
+     ],
+     "title": "Practice: density"
+    }
+   ],
+   "check": {
+    "q": "A 25.0 mL sample of a liquid has a mass of 19.8 g. What is its density?",
+    "options": [
+     {
+      "t": "0.792 g/mL",
+      "ok": true,
+      "fb": "Right. Density = 19.8 g ÷ 25.0 mL = 0.792 g/mL, with three significant figures."
+     },
+     {
+      "t": "1.26 mL/g",
+      "ok": false,
+      "fb": "This is volume divided by mass. Density is mass divided by volume."
+     },
+     {
+      "t": "495 g·mL",
+      "ok": false,
+      "fb": "This multiplies mass by volume. Density is mass divided by volume."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which unit would you use to measure the volume of a dose of liquid medicine?",
+   "options": [
+    "milligram (mg)",
+    "milliliter (mL)",
+    "centimeter (cm)",
+    "kelvin (K)"
+   ],
+   "a": 1,
+   "why": "Volume is measured in liters and milliliters. Milligrams measure mass, centimeters measure length, and kelvins measure temperature.",
+   "part": "p1"
+  },
+  {
+   "q": "The SI unit of mass is the:",
+   "options": [
+    "gram",
+    "pound",
+    "kilogram",
+    "liter"
+   ],
+   "a": 2,
+   "why": "The gram is the metric unit, but the official SI unit of mass is the kilogram.",
+   "part": "p1"
+  },
+  {
+   "q": "How many significant figures are in 0.00620 g?",
+   "options": [
+    "2",
+    "3",
+    "5",
+    "6"
+   ],
+   "a": 1,
+   "why": "The 6, the 2, and the final zero are significant. The zeros in front only hold the decimal place.",
+   "part": "p2"
+  },
+  {
+   "q": "Which of these is an exact number?",
+   "options": [
+    "A mass of 12.0 g",
+    "A length of 25 cm",
+    "12 test tubes in a rack",
+    "A volume of 5.0 mL"
+   ],
+   "a": 2,
+   "why": "Counted items are exact. The other three were read from measuring tools.",
+   "part": "p2"
+  },
+  {
+   "q": "12.46 mL + 3.1 mL = ?",
+   "options": [
+    "15.56 mL",
+    "15.6 mL",
+    "16 mL",
+    "15.5 mL"
+   ],
+   "a": 1,
+   "why": "The calculator shows 15.56, but 3.1 mL stops at the tenths place, so the answer does too: 15.6 mL.",
+   "part": "p3"
+  },
+  {
+   "q": "6.20 cm × 3.5 cm = ?",
+   "options": [
+    "21.7 cm²",
+    "21.70 cm²",
+    "22 cm²",
+    "20 cm²"
+   ],
+   "a": 2,
+   "why": "The calculator shows 21.7, but 3.5 cm has only two significant figures, so the answer is 22 cm².",
+   "part": "p3"
+  },
+  {
+   "q": "How many milligrams are in 1 gram?",
+   "options": [
+    "10 mg",
+    "100 mg",
+    "1000 mg",
+    "1 000 000 mg"
+   ],
+   "a": 2,
+   "why": "Milli means one-thousandth, so 1 g = 1000 mg.",
+   "part": "p4"
+  },
+  {
+   "q": "The prefix centi means:",
+   "options": [
+    "100",
+    "0.1",
+    "0.01",
+    "0.001"
+   ],
+   "a": 2,
+   "why": "Centi means one-hundredth, 0.01. There are 100 cm in 1 m.",
+   "part": "p4"
+  },
+  {
+   "q": "Which is a correct conversion factor for the equality 1 L = 1000 mL?",
+   "options": [
+    "1000 L / 1 mL",
+    "1000 mL / 1 L",
+    "1 mL / 1000 L",
+    "1 L / 100 mL"
+   ],
+   "a": 1,
+   "why": "Each number stays with its own unit: 1000 goes with mL and 1 goes with L.",
+   "part": "p5"
+  },
+  {
+   "q": "A cereal is 15% sugar by mass. Which equality does that give?",
+   "options": [
+    "15 g of sugar = 1 g of cereal",
+    "15 g of sugar = 100 g of cereal",
+    "1 g of sugar = 15 g of cereal",
+    "100 g of sugar = 15 g of cereal"
+   ],
+   "a": 1,
+   "why": "Percent means parts per 100 parts, so there are 15 g of sugar in every 100 g of cereal.",
+   "part": "p5"
+  },
+  {
+   "q": "Convert 2.5 L to milliliters.",
+   "options": [
+    "0.0025 mL",
+    "250 mL",
+    "2500 mL",
+    "25 000 mL"
+   ],
+   "a": 2,
+   "why": "2.5 L × (1000 mL / 1 L) = 2500 mL. Liters cancel.",
+   "part": "p6"
+  },
+  {
+   "q": "A patient weighs 154 lb. What is the patient's mass in kilograms? (1 kg = 2.20 lb)",
+   "options": [
+    "339 kg",
+    "70.0 kg",
+    "7.00 kg",
+    "0.0143 kg"
+   ],
+   "a": 1,
+   "why": "154 lb × (1 kg / 2.20 lb) = 70.0 kg. Multiplying by 2.20 instead gives 339, with units that do not cancel.",
+   "part": "p6"
+  },
+  {
+   "q": "A metal sample has a mass of 46.0 g and a volume of 5.0 cm³. What is its density?",
+   "options": [
+    "0.11 g/cm³",
+    "9.2 g/cm³",
+    "230 g/cm³",
+    "41 g/cm³"
+   ],
+   "a": 1,
+   "why": "Density = 46.0 g ÷ 5.0 cm³ = 9.2 g/cm³, with two significant figures because of 5.0 cm³.",
+   "part": "p7"
+  },
+  {
+   "q": "A plastic block with a density of 0.85 g/cm³ is placed in water. The block will:",
+   "options": [
+    "sink, because it is a solid",
+    "float, because it is less dense than water",
+    "sink, because it is more dense than water",
+    "dissolve"
+   ],
+   "a": 1,
+   "why": "Water has a density of 1.00 g/mL. Anything less dense than water floats on it.",
+   "part": "p7"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Units of measurement",
+   "body": "Volume is measured in {{liters|L|liter}}, length in {{meters|m|meter}}, mass in grams or kilograms, temperature in degrees Celsius or kelvins, and time in {{seconds|s|second}}.",
+   "say": "Every measurement is a number with a unit. In chemistry we use the metric system. Volume is measured in liters, length in meters, mass in grams or kilograms, temperature in degrees Celsius or kelvins, and time in seconds."
+  },
+  {
+   "title": "Measured numbers",
+   "body": "In a measured number, the last digit is {{estimated|an estimate|a guess}}. On a ruler marked every 1 cm, a reading of 4.6 cm has {{2|two}} significant figures.",
+   "say": "Any number you read from a measuring tool is a measured number. You write down every digit you are sure of, plus one more digit that you estimate. On a ruler marked every centimeter, a reading of 4.6 centimeters has two significant figures."
+  },
+  {
+   "title": "Counting significant figures",
+   "body": "0.0450 g has {{3|three}} significant figures. 2500 m has {{2|two}}. 4.00 × 10³ L has {{3|three}}.",
+   "say": "Zeros are the only tricky digits. Zeros in front never count. Zeros in the middle always count. Zeros at the end count only when the number has a decimal point. So 0.0450 grams has three significant figures, 2500 meters has two, and 4.00 times ten to the third liters has three."
+  },
+  {
+   "title": "Exact numbers",
+   "body": "Numbers that come from counting, or from a definition such as 1 ft = 12 in, are {{exact}} numbers. They never limit the significant figures in an answer.",
+   "say": "Some numbers are not measured at all. If you count twelve eggs, or use a definition such as one foot equals twelve inches, the number is exact. Exact numbers never limit the significant figures in an answer."
+  },
+  {
+   "title": "Significant figures in calculations",
+   "body": "Multiply or divide: the answer keeps the fewest {{significant figures|sig figs|significant digits}}. Add or subtract: the answer keeps the fewest {{decimal places|decimals}}.",
+   "say": "A calculated answer cannot be better than the measurements that went into it. When you multiply or divide, the answer keeps the fewest significant figures. When you add or subtract, the answer keeps the fewest decimal places. Round once, at the end."
+  },
+  {
+   "title": "Prefixes and equalities",
+   "body": "Kilo means {{1000|1,000|a thousand|thousand}}. Centi means 0.01. Milli means {{0.001|.001|one-thousandth|a thousandth}}. One milliliter is the same volume as one cubic {{centimeter|centimetre|cm}}.",
+   "say": "Metric prefixes change a unit by powers of ten. Kilo means one thousand. Centi means one hundredth. Milli means one thousandth. An equality, such as one meter equals one hundred centimeters, shows the same amount in two units. One milliliter is the same volume as one cubic centimeter."
+  },
+  {
+   "title": "Conversion factors",
+   "body": "The equality 1 kg = 2.20 lb gives two conversion factors: 2.20 lb / 1 kg and 1 kg / 2.20 lb. Put the unit you want on {{top|the top}} and the unit you are leaving on the {{bottom}}.",
+   "say": "Every equality can be written as two conversion factors. One kilogram equals 2.20 pounds gives 2.20 pounds over one kilogram, and one kilogram over 2.20 pounds. Choose the one with the unit you want on top and the unit you are leaving on the bottom."
+  },
+  {
+   "title": "Units cancel",
+   "body": "12.5 ft × (12 in / 1 ft) × (2.54 cm / 1 in) = {{381}} cm. A unit that appears on the top and on the bottom {{cancels|cancel|cancels out}}.",
+   "say": "Set up every problem so the units cancel. Twelve and a half feet, times twelve inches over one foot, times 2.54 centimeters over one inch. Feet cancel, inches cancel, and centimeters are left. The answer is 381 centimeters. If the units do not cancel, flip a conversion factor."
+  },
+  {
+   "title": "Density",
+   "body": "Density = mass ÷ {{volume}}. A 25.0 mL sample with a mass of 19.8 g has a density of {{0.792|.792}} g/mL. An object that is less dense than water will {{float}}.",
+   "say": "Density is mass divided by volume. A 25.0 milliliter sample with a mass of 19.8 grams has a density of 0.792 grams per milliliter. Density is also a conversion factor between mass and volume. And anything less dense than water floats on it."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "T",
+   "text": "Let's start with a question. I tell you a patient needs five of a medicine. What do you do?"
+  },
+  {
+   "who": "S",
+   "text": "Five what? Five milliliters? Five tablets?"
+  },
+  {
+   "who": "T",
+   "text": "Exactly. A number without a unit is not a measurement. In this chapter, every number gets a unit."
+  },
+  {
+   "who": "S",
+   "text": "Okay. So which units do I actually need to know?"
+  },
+  {
+   "who": "T",
+   "text": "Five kinds. Liters for volume, meters for length, grams and kilograms for mass, degrees Celsius or kelvins for temperature, and seconds for time."
+  },
+  {
+   "who": "S",
+   "text": "Then significant figures. Honestly, why do we care?"
+  },
+  {
+   "who": "T",
+   "text": "Because a measurement is only as good as the tool. If my ruler has a mark every centimeter and I read 4.6 centimeters, the 4 is certain and the 6 is my estimate. Writing 4.6000 would claim a precision I don't have."
+  },
+  {
+   "who": "S",
+   "text": "So significant figures are the digits I trust, plus one estimated digit."
+  },
+  {
+   "who": "T",
+   "text": "That's the whole idea. Now, the zeros. How many significant figures in 0.0450 grams?"
+  },
+  {
+   "who": "S",
+   "text": "Five? No, wait. The zeros in front just hold the decimal place. So 4, 5, and the last zero. Three."
+  },
+  {
+   "who": "T",
+   "text": "Good. And 2500 meters?"
+  },
+  {
+   "who": "S",
+   "text": "No decimal point, so the zeros at the end are placeholders. Two."
+  },
+  {
+   "who": "T",
+   "text": "Right. Now a calculator problem. 24.66 times 0.35. The display says 8.631. What do you report?"
+  },
+  {
+   "who": "S",
+   "text": "The second number has only two significant figures, so 8.6."
+  },
+  {
+   "who": "T",
+   "text": "Yes. Multiplying and dividing, you count significant figures. Adding and subtracting is different. There you count decimal places."
+  },
+  {
+   "who": "S",
+   "text": "That's the one I always mix up."
+  },
+  {
+   "who": "T",
+   "text": "Most people do. Think of adding 34.1 and 2.045. The first number stops at the tenths place, so the answer has to stop there too. 36.1."
+  },
+  {
+   "who": "S",
+   "text": "Got it. Now conversions. I always forget whether to multiply or divide."
+  },
+  {
+   "who": "T",
+   "text": "Then stop deciding. Let the units decide. Write the equality as a fraction, and put the unit you want to cancel on the bottom."
+  },
+  {
+   "who": "S",
+   "text": "So for 1.83 meters to centimeters, I want meters gone. One hundred centimeters on top, one meter on the bottom."
+  },
+  {
+   "who": "T",
+   "text": "And meters cancel, leaving centimeters. 183 centimeters. What if you wrote it upside down?"
+  },
+  {
+   "who": "S",
+   "text": "Then I'd have meters times meters over centimeters. That's not a real unit."
+  },
+  {
+   "who": "T",
+   "text": "Which is your warning to flip the factor. The units check your work for you."
+  },
+  {
+   "who": "S",
+   "text": "What about word problems? Those are where I get lost."
+  },
+  {
+   "who": "T",
+   "text": "Look for the measurement with one unit. That is where you start. Anything with two units, like fifteen milligrams per kilogram, is a conversion factor."
+  },
+  {
+   "who": "S",
+   "text": "So if a patient weighs 165 pounds and the order is fifteen milligrams per kilogram, I start with 165 pounds, change pounds to kilograms, then kilograms to milligrams."
+  },
+  {
+   "who": "T",
+   "text": "Perfect. Last topic, density. What is it?"
+  },
+  {
+   "who": "S",
+   "text": "Mass divided by volume. And it tells you if something sinks or floats."
+  },
+  {
+   "who": "T",
+   "text": "Right. And here's the part students miss. Density is also a conversion factor. Olive oil is 0.92 grams per milliliter, so 0.92 grams equals one milliliter."
+  },
+  {
+   "who": "S",
+   "text": "So I can use it to go from milliliters to grams, or flip it to go from grams to milliliters."
+  },
+  {
+   "who": "T",
+   "text": "Exactly. Write the units on every number, make them cancel, and round at the end. That is the whole chapter."
+  }
+ ],
+ "mindmap": {
+  "label": "Chemistry and measurements",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Units",
+    "part": "p1",
+    "children": [
+     {
+      "label": "Volume: L, mL",
+      "part": "p1"
+     },
+     {
+      "label": "Length: m, cm",
+      "part": "p1"
+     },
+     {
+      "label": "Mass: g, kg",
+      "part": "p1"
+     },
+     {
+      "label": "Temperature: °C, K",
+      "part": "p1"
+     },
+     {
+      "label": "Time: s",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Significant figures",
+    "part": "p2",
+    "children": [
+     {
+      "label": "Last digit is estimated",
+      "part": "p2"
+     },
+     {
+      "label": "Rules for zeros",
+      "part": "p2"
+     },
+     {
+      "label": "Exact numbers",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Calculations",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Rounding off",
+      "part": "p3"
+     },
+     {
+      "label": "× and ÷: fewest sig figs",
+      "part": "p3"
+     },
+     {
+      "label": "+ and −: fewest decimal places",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Prefixes and equalities",
+    "part": "p4",
+    "children": [
+     {
+      "label": "kilo, centi, milli, micro",
+      "part": "p4"
+     },
+     {
+      "label": "1 m = 100 cm",
+      "part": "p4"
+     },
+     {
+      "label": "1 mL = 1 cm³",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "Conversion factors",
+    "part": "p5",
+    "children": [
+     {
+      "label": "Two per equality",
+      "part": "p5"
+     },
+     {
+      "label": "Metric to U.S.",
+      "part": "p5"
+     },
+     {
+      "label": "Per, percent, ppm",
+      "part": "p5"
+     },
+     {
+      "label": "Dosage",
+      "part": "p5"
+     }
+    ]
+   },
+   {
+    "label": "Problem solving",
+    "part": "p6",
+    "children": [
+     {
+      "label": "Given and needed",
+      "part": "p6"
+     },
+     {
+      "label": "Plan the path",
+      "part": "p6"
+     },
+     {
+      "label": "Units cancel",
+      "part": "p6"
+     },
+     {
+      "label": "Word problems",
+      "part": "p6"
+     }
+    ]
+   },
+   {
+    "label": "Density",
+    "part": "p7",
+    "children": [
+     {
+      "label": "Mass ÷ volume",
+      "part": "p7"
+     },
+     {
+      "label": "Displacement",
+      "part": "p7"
+     },
+     {
+      "label": "Sink or float",
+      "part": "p7"
+     },
+     {
+      "label": "A conversion factor",
+      "part": "p7"
+     },
+     {
+      "label": "Specific gravity",
+      "part": "p7"
+     }
+    ]
+   }
+  ]
+ },
+ "worked": {
+  "area": {
+   "title": "Worked example: rounding a calculated answer",
+   "steps": [
+    "<b>Question.</b> A sheet of copper foil is 12.52 cm long and 3.4 cm wide. What is its area?",
+    "<b>Step 1. Calculate.</b> Area = length × width = 12.52 cm × 3.4 cm. The calculator shows 42.568.",
+    "<b>Step 2. Count significant figures.</b> 12.52 cm has four and 3.4 cm has two. For multiplying, the answer keeps the fewest: two.",
+    "<b>Step 3. Round.</b> Keep 42 and look at the next digit, 5. It is 5 or greater, so the 2 goes up to 3.",
+    "<b>Answer.</b> 43 cm². The units multiply too: cm × cm = cm²."
+   ]
+  },
+  "kayak": {
+   "title": "Worked example: two conversion factors",
+   "steps": [
+    "<b>Question.</b> A kayak is 12.5 ft long. What is its length in centimeters?",
+    "<b>Step 1. Given and needed.</b> Given: 12.5 ft. Needed: centimeters.",
+    "<b>Step 2. Plan.</b> There is no equality between feet and centimeters in our tables, so go through inches: ft → in → cm.",
+    "<b>Step 3. Equalities.</b> 1 ft = 12 in and 2.54 cm = 1 in. Both are exact.",
+    {
+     "text": "<b>Step 4. Set up and calculate.</b> Feet cancel, then inches cancel:",
+     "calc": "kayak"
+    },
+    "<b>Answer.</b> 381 cm, with three significant figures to match 12.5 ft. The exact conversion factors do not limit the answer."
+   ]
+  },
+  "dose": {
+   "title": "Worked example: a word problem",
+   "steps": [
+    "<b>Question.</b> A physician orders 15 mg of a medication for each kilogram of body mass. A patient weighs 165 lb. How many milligrams of the medication should the patient receive?",
+    "<b>Step 1. Given and needed.</b> The measurement with one unit is 165 lb, so that is the given. Needed: milligrams of medication.",
+    "<b>Step 2. Plan.</b> lb → kg → mg.",
+    "<b>Step 3. Equalities.</b> 1 kg = 2.20 lb, and from the problem, 15 mg of medication = 1 kg of body mass.",
+    {
+     "text": "<b>Step 4a. Pounds to kilograms.</b>",
+     "calc": "lbkg"
+    },
+    {
+     "text": "<b>Step 4b. All in one setup.</b> Pounds cancel, then kilograms cancel:",
+     "calc": "dose"
+    },
+    "<b>Answer.</b> 1100 mg. The calculator shows 1125, but 15 mg has only two significant figures, so the answer is rounded to two."
+   ]
+  },
+  "displace": {
+   "title": "Worked example: density by volume displacement",
+   "steps": [
+    "<b>Question.</b> A metal object has a mass of 48.6 g. When it is lowered into a graduated cylinder, the water level rises from 20.0 mL to 26.2 mL. What is the density of the metal?",
+    "<b>Step 1. Find the volume.</b> The object pushes aside its own volume of water: 26.2 mL − 20.0 mL = 6.2 mL. Both readings stop at the tenths place, so the volume does too. It has two significant figures.",
+    "<b>Step 2. Divide mass by volume.</b> <span class=\"eq\">density = 48.6 g ÷ 6.2 mL</span> The calculator shows 7.8387097.",
+    "<b>Step 3. Round.</b> 48.6 g has three significant figures and 6.2 mL has two, so the answer has two.",
+    "<b>Answer.</b> 7.8 g/mL. That is close to the density of iron, 7.86 g/cm³."
+   ]
+  }
+ },
+ "calcs": {
+  "bench": {
+   "start": [
+    "1.83",
+    "m"
+   ],
+   "factors": [
+    [
+     [
+      "100",
+      "cm"
+     ],
+     [
+      "1",
+      "m"
+     ]
+    ]
+   ],
+   "result": [
+    "183",
+    "cm"
+   ],
+   "sf": 3
+  },
+  "wrong": {
+   "start": [
+    "1.83",
+    "m"
+   ],
+   "factors": [
+    [
+     [
+      "1",
+      "m"
+     ],
+     [
+      "100",
+      "cm"
+     ]
+    ]
+   ],
+   "result": [
+    "0.0183",
+    "m²/cm"
+   ],
+   "sf": 3
+  },
+  "mgkg": {
+   "start": [
+    "325",
+    "mg"
+   ],
+   "factors": [
+    [
+     [
+      "1",
+      "g"
+     ],
+     [
+      "1000",
+      "mg"
+     ]
+    ],
+    [
+     [
+      "1",
+      "kg"
+     ],
+     [
+      "1000",
+      "g"
+     ]
+    ]
+   ],
+   "result": [
+    "3.25 × 10⁻⁴",
+    "kg"
+   ],
+   "sf": 3
+  },
+  "kayak": {
+   "start": [
+    "12.5",
+    "ft"
+   ],
+   "factors": [
+    [
+     [
+      "12",
+      "in"
+     ],
+     [
+      "1",
+      "ft"
+     ]
+    ],
+    [
+     [
+      "2.54",
+      "cm"
+     ],
+     [
+      "1",
+      "in"
+     ]
+    ]
+   ],
+   "result": [
+    "381",
+    "cm"
+   ],
+   "sf": 3
+  },
+  "lbkg": {
+   "start": [
+    "165",
+    "lb"
+   ],
+   "factors": [
+    [
+     [
+      "1",
+      "kg"
+     ],
+     [
+      "2.20",
+      "lb"
+     ]
+    ]
+   ],
+   "result": [
+    "75.0",
+    "kg"
+   ],
+   "sf": 3
+  },
+  "dose": {
+   "start": [
+    "165",
+    "lb"
+   ],
+   "factors": [
+    [
+     [
+      "1",
+      "kg"
+     ],
+     [
+      "2.20",
+      "lb"
+     ]
+    ],
+    [
+     [
+      "15",
+      "mg"
+     ],
+     [
+      "1",
+      "kg"
+     ]
+    ]
+   ],
+   "result": [
+    "1100",
+    "mg"
+   ],
+   "sf": 2
+  },
+  "oilmass": {
+   "start": [
+    "355",
+    "mL"
+   ],
+   "factors": [
+    [
+     [
+      "0.92",
+      "g"
+     ],
+     [
+      "1",
+      "mL"
+     ]
+    ]
+   ],
+   "result": [
+    "330",
+    "g"
+   ],
+   "sf": 2
+  },
+  "hgvol": {
+   "start": [
+    "25.0",
+    "g"
+   ],
+   "factors": [
+    [
+     [
+      "1",
+      "mL"
+     ],
+     [
+      "13.6",
+      "g"
+     ]
+    ]
+   ],
+   "result": [
+    "1.84",
+    "mL"
+   ],
+   "sf": 3
+  }
+ },
+ "wordproblems": [
+  {
+   "id": "bench",
+   "group": "One step",
+   "text": "A lab bench is [[given]] long. What is the length of the bench in centimeters?",
+   "given": {
+    "unit": "m",
+    "values": [
+     "1.83",
+     "2.44",
+     "1.52",
+     "0.915"
+    ]
+   },
+   "target": {
+    "num": [
+     "cm"
+    ],
+    "den": []
+   },
+   "need": "cm",
+   "tray": [
+    "m_cm",
+    "m_mm",
+    "km_m",
+    "in_cm"
+   ],
+   "path": [
+    [
+     "m_cm",
+     "b"
+    ]
+   ]
+  },
+  {
+   "id": "soda",
+   "group": "One step",
+   "text": "A can of soda holds [[given]] of soda. What is this volume in liters?",
+   "given": {
+    "unit": "mL",
+    "values": [
+     "355",
+     "473",
+     "222",
+     "591"
+    ]
+   },
+   "target": {
+    "num": [
+     "L"
+    ],
+    "den": []
+   },
+   "need": "L",
+   "tray": [
+    "L_mL",
+    "L_dL",
+    "mL_cm3",
+    "L_qt"
+   ],
+   "path": [
+    [
+     "L_mL",
+     "a"
+    ]
+   ]
+  },
+  {
+   "id": "coffee",
+   "group": "One step",
+   "text": "A bag of coffee beans has a mass of [[given]]. What is the mass of the coffee beans in grams?",
+   "given": {
+    "unit": "lb",
+    "values": [
+     "2.5",
+     "0.75",
+     "1.5",
+     "12.0"
+    ]
+   },
+   "target": {
+    "num": [
+     "g"
+    ],
+    "den": []
+   },
+   "need": "g",
+   "tray": [
+    "lb_g",
+    "lb_oz",
+    "kg_lb",
+    "g_mg"
+   ],
+   "path": [
+    [
+     "lb_g",
+     "b"
+    ]
+   ]
+  },
+  {
+   "id": "kayak",
+   "group": "Two steps",
+   "text": "A kayak is [[given]] long. What is the length of the kayak in centimeters?",
+   "given": {
+    "unit": "ft",
+    "values": [
+     "12.5",
+     "9.75",
+     "14.0",
+     "11.5"
+    ]
+   },
+   "target": {
+    "num": [
+     "cm"
+    ],
+    "den": []
+   },
+   "need": "cm",
+   "tray": [
+    "ft_in",
+    "in_cm",
+    "yd_ft",
+    "m_cm",
+    "mi_ft"
+   ],
+   "path": [
+    [
+     "ft_in",
+     "b"
+    ],
+    [
+     "in_cm",
+     "b"
+    ]
+   ]
+  },
+  {
+   "id": "race",
+   "group": "Two steps",
+   "text": "A runner finishes a [[given]] race. How many feet did the runner travel?",
+   "given": {
+    "unit": "km",
+    "values": [
+     "5.00",
+     "10.0",
+     "8.05",
+     "3.22"
+    ]
+   },
+   "target": {
+    "num": [
+     "ft"
+    ],
+    "den": []
+   },
+   "need": "ft",
+   "tray": [
+    "km_mi",
+    "mi_ft",
+    "km_m",
+    "ft_in",
+    "m_yd"
+   ],
+   "path": [
+    [
+     "km_mi",
+     "b"
+    ],
+    [
+     "mi_ft",
+     "b"
+    ]
+   ]
+  },
+  {
+   "id": "juice",
+   "group": "Two steps",
+   "text": "A bottle holds [[given]] of orange juice. How many pints of orange juice are in the bottle?",
+   "given": {
+    "unit": "L",
+    "values": [
+     "1.89",
+     "0.946",
+     "2.84",
+     "3.79"
+    ]
+   },
+   "target": {
+    "num": [
+     "pt"
+    ],
+    "den": []
+   },
+   "need": "pt",
+   "tray": [
+    "L_qt",
+    "qt_pt",
+    "gal_qt",
+    "L_mL",
+    "qt_mL"
+   ],
+   "path": [
+    [
+     "L_qt",
+     "b"
+    ],
+    [
+     "qt_pt",
+     "b"
+    ]
+   ]
+  },
+  {
+   "id": "vitamin",
+   "group": "Two steps",
+   "text": "A tablet contains [[given]] of vitamin C. What is this mass in kilograms?",
+   "given": {
+    "unit": "mg",
+    "values": [
+     "250",
+     "325",
+     "81",
+     "650"
+    ]
+   },
+   "target": {
+    "num": [
+     "kg"
+    ],
+    "den": []
+   },
+   "need": "kg",
+   "tray": [
+    "g_mg",
+    "kg_g",
+    "mg_ug",
+    "lb_g"
+   ],
+   "path": [
+    [
+     "g_mg",
+     "a"
+    ],
+    [
+     "kg_g",
+     "a"
+    ]
+   ]
+  },
+  {
+   "id": "aluminum",
+   "group": "Density",
+   "text": "The density of aluminum is [[cf:dens|2.70 g/cm³]]. A block of aluminum has a mass of [[given]]. What is the volume of the block in cubic centimeters?",
+   "given": {
+    "unit": "kg",
+    "values": [
+     "0.455",
+     "1.25",
+     "0.875",
+     "2.25"
+    ]
+   },
+   "target": {
+    "num": [
+     "cm³"
+    ],
+    "den": []
+   },
+   "need": "cm³",
+   "local": {
+    "dens": [
+     "2.70",
+     "g",
+     false,
+     "1",
+     "cm³",
+     true
+    ]
+   },
+   "tray": [
+    "dens",
+    "kg_g",
+    "mL_cm3",
+    "g_mg",
+    "kg_lb"
+   ],
+   "path": [
+    [
+     "kg_g",
+     "b"
+    ],
+    [
+     "dens",
+     "b"
+    ]
+   ]
+  },
+  {
+   "id": "milk",
+   "group": "Density",
+   "text": "A jug holds [[given]] of milk. The density of milk is [[cf:dens|1.03 g/mL]]. What is the mass of the milk in kilograms?",
+   "given": {
+    "unit": "gal",
+    "values": [
+     "1.00",
+     "0.500",
+     "2.50",
+     "1.25"
+    ]
+   },
+   "target": {
+    "num": [
+     "kg"
+    ],
+    "den": []
+   },
+   "need": "kg",
+   "local": {
+    "dens": [
+     "1.03",
+     "g",
+     false,
+     "1",
+     "mL",
+     true
+    ]
+   },
+   "tray": [
+    "dens",
+    "gal_qt",
+    "qt_mL",
+    "kg_g",
+    "L_qt",
+    "L_mL",
+    "kg_lb"
+   ],
+   "path": [
+    [
+     "gal_qt",
+     "b"
+    ],
+    [
+     "qt_mL",
+     "b"
+    ],
+    [
+     "dens",
+     "a"
+    ],
+    [
+     "kg_g",
+     "a"
+    ]
+   ]
+  },
+  {
+   "id": "dose",
+   "group": "Rates and dosage",
+   "text": "A physician orders [[cf:dose|15 mg of a medication for each kilogram of body mass]]. A patient weighs [[given]]. How many milligrams of the medication should the patient receive?",
+   "given": {
+    "unit": "lb",
+    "values": [
+     "165",
+     "176",
+     "187",
+     "209"
+    ]
+   },
+   "target": {
+    "num": [
+     "mg"
+    ],
+    "den": []
+   },
+   "need": "mg",
+   "local": {
+    "dose": [
+     "15",
+     "mg",
+     false,
+     "1",
+     "kg",
+     true
+    ]
+   },
+   "tray": [
+    "dose",
+    "kg_lb",
+    "lb_g",
+    "g_mg",
+    "lb_oz"
+   ],
+   "path": [
+    [
+     "kg_lb",
+     "a"
+    ],
+    [
+     "dose",
+     "a"
+    ]
+   ]
+  },
+  {
+   "id": "suspension",
+   "group": "Rates and dosage",
+   "text": "A liquid antibiotic contains [[cf:conc|250 mg of amoxicillin in every 5.0 mL]] of liquid. A child needs a dose of [[given]] of amoxicillin. How many milliliters of the liquid should the child receive?",
+   "given": {
+    "unit": "mg",
+    "values": [
+     "375",
+     "175",
+     "425",
+     "325"
+    ]
+   },
+   "target": {
+    "num": [
+     "mL"
+    ],
+    "den": []
+   },
+   "need": "mL",
+   "local": {
+    "conc": [
+     "250",
+     "mg",
+     false,
+     "5.0",
+     "mL",
+     false
+    ]
+   },
+   "tray": [
+    "conc",
+    "g_mg",
+    "L_mL",
+    "mg_ug"
+   ],
+   "path": [
+    [
+     "conc",
+     "b"
+    ]
+   ]
+  },
+  {
+   "id": "iv",
+   "group": "Rates and dosage",
+   "text": "An IV pump delivers saline solution at a rate of [[cf:rate|125 mL per hour]]. How many liters of saline solution are delivered in [[given]]?",
+   "given": {
+    "unit": "h",
+    "values": [
+     "8.0",
+     "6.5",
+     "12.0",
+     "4.5"
+    ]
+   },
+   "target": {
+    "num": [
+     "L"
+    ],
+    "den": []
+   },
+   "need": "L",
+   "local": {
+    "rate": [
+     "125",
+     "mL",
+     false,
+     "1",
+     "h",
+     true
+    ]
+   },
+   "tray": [
+    "rate",
+    "L_mL",
+    "h_min",
+    "day_h",
+    "L_dL"
+   ],
+   "path": [
+    [
+     "rate",
+     "a"
+    ],
+    [
+     "L_mL",
+     "a"
+    ]
+   ]
+  },
+  {
+   "id": "fuel",
+   "group": "Rates and dosage",
+   "text": "A car averages [[cf:mpg|32 miles per gallon]] of gasoline. How many kilometers can the car travel on [[given]] of gasoline?",
+   "given": {
+    "unit": "gal",
+    "values": [
+     "12.0",
+     "9.5",
+     "14.2",
+     "10.5"
+    ]
+   },
+   "target": {
+    "num": [
+     "km"
+    ],
+    "den": []
+   },
+   "need": "km",
+   "local": {
+    "mpg": [
+     "32",
+     "mi",
+     false,
+     "1",
+     "gal",
+     true
+    ]
+   },
+   "tray": [
+    "mpg",
+    "km_mi",
+    "gal_qt",
+    "mi_ft",
+    "km_m"
+   ],
+   "path": [
+    [
+     "mpg",
+     "a"
+    ],
+    [
+     "km_mi",
+     "a"
+    ]
+   ]
+  },
+  {
+   "id": "sterling",
+   "group": "Percent",
+   "text": "Sterling silver is [[cf:pct|92.5% silver by mass]]. A sterling silver bracelet has a mass of [[given]]. How many grams of silver are in the bracelet?",
+   "given": {
+    "unit": "g sterling",
+    "shown": "g",
+    "values": [
+     "25.0",
+     "18.4",
+     "31.2",
+     "12.8"
+    ]
+   },
+   "target": {
+    "num": [
+     "g silver"
+    ],
+    "den": []
+   },
+   "need": "g silver",
+   "local": {
+    "pct": [
+     "92.5",
+     "g silver",
+     false,
+     "100",
+     "g sterling",
+     true
+    ],
+    "kgs": [
+     "1",
+     "kg sterling",
+     true,
+     "1000",
+     "g sterling",
+     true
+    ],
+    "lbs": [
+     "1",
+     "lb sterling",
+     true,
+     "454",
+     "g sterling",
+     false
+    ]
+   },
+   "tray": [
+    "pct",
+    "kgs",
+    "lbs"
+   ],
+   "path": [
+    [
+     "pct",
+     "a"
+    ]
+   ]
+  },
+  {
+   "id": "trailmix",
+   "group": "Percent",
+   "text": "A trail mix is [[cf:pct|22% peanuts by mass]]. How many grams of peanuts are in [[given]] of the trail mix?",
+   "given": {
+    "unit": "lb mix",
+    "shown": "lb",
+    "values": [
+     "1.5",
+     "2.5",
+     "0.75",
+     "1.2"
+    ]
+   },
+   "target": {
+    "num": [
+     "g peanuts"
+    ],
+    "den": []
+   },
+   "need": "g peanuts",
+   "local": {
+    "pct": [
+     "22",
+     "g peanuts",
+     false,
+     "100",
+     "g mix",
+     true
+    ],
+    "lbm": [
+     "1",
+     "lb mix",
+     true,
+     "454",
+     "g mix",
+     false
+    ],
+    "ozm": [
+     "1",
+     "lb mix",
+     true,
+     "16",
+     "oz mix",
+     true
+    ],
+    "kgm": [
+     "1",
+     "kg mix",
+     true,
+     "1000",
+     "g mix",
+     true
+    ]
+   },
+   "tray": [
+    "pct",
+    "lbm",
+    "ozm",
+    "kgm"
+   ],
+   "path": [
+    [
+     "lbm",
+     "b"
+    ],
+    [
+     "pct",
+     "a"
+    ]
+   ]
+  },
+  {
+   "id": "turtle",
+   "group": "Challenge",
+   "text": "A sea turtle swims at a speed of [[given]]. What is the speed of the sea turtle in meters per second?",
+   "given": {
+    "unit": "mi",
+    "den": "h",
+    "values": [
+     "2.2",
+     "1.4",
+     "5.8",
+     "3.5"
+    ]
+   },
+   "target": {
+    "num": [
+     "m"
+    ],
+    "den": [
+     "s"
+    ]
+   },
+   "need": "m/s",
+   "tray": [
+    "km_mi",
+    "km_m",
+    "h_min",
+    "min_s",
+    "mi_ft",
+    "day_h"
+   ],
+   "path": [
+    [
+     "km_mi",
+     "a"
+    ],
+    [
+     "km_m",
+     "b"
+    ],
+    [
+     "h_min",
+     "a"
+    ],
+    [
+     "min_s",
+     "a"
+    ]
+   ]
+  },
+  {
+   "id": "cholesterol",
+   "group": "Challenge",
+   "text": "A blood test reports [[cf:chol|185 mg of cholesterol in each deciliter of blood]]. How many grams of cholesterol are in [[given]] of blood?",
+   "given": {
+    "unit": "L",
+    "values": [
+     "5.2",
+     "4.7",
+     "4.4",
+     "6.1"
+    ]
+   },
+   "target": {
+    "num": [
+     "g"
+    ],
+    "den": []
+   },
+   "need": "g",
+   "local": {
+    "chol": [
+     "185",
+     "mg",
+     false,
+     "1",
+     "dL",
+     true
+    ]
+   },
+   "tray": [
+    "chol",
+    "L_dL",
+    "g_mg",
+    "L_mL",
+    "dL_mL",
+    "kg_g"
+   ],
+   "path": [
+    [
+     "L_dL",
+     "b"
+    ],
+    [
+     "chol",
+     "a"
+    ],
+    [
+     "g_mg",
+     "a"
+    ]
+   ]
+  }
+ ]
+}
