@@ -1,0 +1,941 @@
+{
+ "title": "Chemistry in Our Lives",
+ "chapter": "Chapter 1",
+ "course": "CHM 1025 Introduction to Chemistry",
+ "sources": [
+  {
+   "label": "1.1 Chemistry in Context",
+   "short": "Section 1.1",
+   "url": "https://openstax.org/books/chemistry-2e/pages/1-1-chemistry-in-context"
+  },
+  {
+   "label": "Appendix B Essential Mathematics",
+   "short": "Appendix B",
+   "url": "https://openstax.org/books/chemistry-2e/pages/b-essential-mathematics"
+  }
+ ],
+ "interests": [
+  {
+   "id": "book",
+   "label": "Textbook examples"
+  },
+  {
+   "id": "sports",
+   "label": "Sports"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  },
+  {
+   "id": "food",
+   "label": "Food"
+  },
+  {
+   "id": "gaming",
+   "label": "Gaming"
+  },
+  {
+   "id": "health",
+   "label": "Health & medicine"
+  },
+  {
+   "id": "racing",
+   "label": "Cars & racing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "short": "Chemistry",
+   "title": "Chemistry and chemicals",
+   "text": {
+    "book": "<p><b>Chemistry</b> is the study of the composition, structure, properties, and reactions of matter. <b>Matter</b> is anything that has mass and takes up space: the water you drink, the air you breathe, the phone in your hand. Chemistry is happening around you all the time. When you fry an egg, charge a battery, or digest your lunch, substances are changing into new substances.</p><p>A <b>chemical</b> is a substance that always has the same composition and the same properties, wherever it is found. In everyday speech, \"chemical\" often means something artificial or harmful. To a chemist, everything made of matter is made of chemicals, including water, table salt, and the vitamin C in an orange. Vitamin C made in a factory and vitamin C from an orange are the same chemical.</p><p>A kitchen is full of familiar chemicals:</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Product</th><th>Chemical</th><th>What it does</th></tr></thead><tbody><tr><td>Table salt</td><td>sodium chloride</td><td>seasons and preserves food</td></tr><tr><td>Sugar</td><td>sucrose</td><td>sweetens</td></tr><tr><td>Baking soda</td><td>sodium bicarbonate</td><td>makes dough rise</td></tr><tr><td>Vinegar</td><td>acetic acid, in water</td><td>gives a sour taste</td></tr><tr><td>Coffee</td><td>caffeine</td><td>acts as a stimulant</td></tr><tr><td>Antacid tablet</td><td>calcium carbonate</td><td>neutralizes stomach acid</td></tr></tbody></table></div><p>Chemistry is often called the central science, because so many other fields depend on it. Biology depends on the reactions inside cells. Nursing and medicine depend on how medications act in the body. Environmental science depends on what is in the air and the water. Whatever field you are headed for, this course gives you the language those fields use to describe matter.</p>",
+    "plain": "<p><b>Chemistry</b> is the study of <b>matter</b> and how it changes. Matter is anything that has mass and takes up space. Water, air, your phone, and your own body are all matter. Light, heat, and sound are not.</p><p>Chemistry is not something that only happens in a lab. Frying an egg, charging a battery, and digesting lunch are all chemistry, because one substance is turning into another.</p><p>A <b>chemical</b> is a substance with a fixed makeup. Water is a chemical. So is table salt. So is the vitamin C in an orange, and it is exactly the same chemical as the vitamin C made in a factory. \"Chemical\" does not mean \"dangerous\" or \"artificial.\" Everything you can touch is made of chemicals.</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Product</th><th>Chemical</th><th>What it does</th></tr></thead><tbody><tr><td>Table salt</td><td>sodium chloride</td><td>seasons and preserves food</td></tr><tr><td>Sugar</td><td>sucrose</td><td>sweetens</td></tr><tr><td>Baking soda</td><td>sodium bicarbonate</td><td>makes dough rise</td></tr><tr><td>Vinegar</td><td>acetic acid, in water</td><td>gives a sour taste</td></tr><tr><td>Coffee</td><td>caffeine</td><td>acts as a stimulant</td></tr><tr><td>Antacid tablet</td><td>calcium carbonate</td><td>neutralizes stomach acid</td></tr></tbody></table></div><p>Chemistry is called the central science because biology, nursing, medicine, and environmental science all build on it.</p>"
+   },
+   "examples": {
+    "sports": "A sports drink is a mixture of chemicals: water, sugar (sucrose), and salts such as sodium chloride and potassium chloride, which replace what you lose in sweat.",
+    "music": "A trumpet is made of brass, which is two chemicals, copper and zinc, melted together. Steel guitar strings are mostly iron.",
+    "food": "Baking a cake is chemistry. Baking soda (sodium bicarbonate) reacts with an acid in the batter and releases carbon dioxide gas, and the gas bubbles make the cake rise.",
+    "gaming": "A game console is built from chemicals. Its processor is made from very pure silicon, and the battery in a wireless controller stores energy in lithium compounds.",
+    "health": "Every medication is a chemical with a fixed composition. Aspirin is acetylsalicylic acid, whether the box carries a brand name or a store label.",
+    "racing": "Gasoline is a mixture of chemicals called hydrocarbons. In the engine they react with oxygen from the air, and that reaction releases the energy that moves the car."
+   },
+   "visual": [
+    {
+     "type": "drill",
+     "kinds": [
+      "ismatter"
+     ],
+     "title": "Practice: is it matter?"
+    }
+   ],
+   "check": {
+    "q": "Which statement about chemicals is correct?",
+    "options": [
+     {
+      "t": "Chemicals are made only in laboratories.",
+      "ok": false,
+      "fb": "Chemicals are everywhere. Water, salt, and the sugar in fruit are all chemicals."
+     },
+     {
+      "t": "Water is a chemical.",
+      "ok": true,
+      "fb": "Right. Water always has the same composition and properties, so it is a chemical."
+     },
+     {
+      "t": "Natural foods contain no chemicals.",
+      "ok": false,
+      "fb": "Everything made of matter is made of chemicals, including an apple or a glass of milk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "short": "Scientific method",
+   "title": "Scientific method: thinking like a scientist",
+   "text": {
+    "book": "<p>Scientists answer questions with a process called the <b>scientific method</b>. You already use it, usually without naming the steps.</p><ol><li><b>Make observations.</b> An observation is something you notice or measure.</li><li><b>Form a hypothesis.</b> A hypothesis is a possible explanation for the observations, stated in a way that can be tested.</li><li><b>Do experiments.</b> An experiment is a planned test of the hypothesis. A good experiment changes one thing at a time and keeps everything else the same.</li><li><b>Draw a conclusion.</b> If the results support the hypothesis, it stands for now. If they do not, the hypothesis is changed and tested again.</li></ol><p>Suppose your phone will not charge. That is the observation. Your hypothesis is that the cable is damaged. Your experiment is to try a different cable with the same charger and the same outlet. If the phone now charges, your conclusion is that the results support the hypothesis. If it still does not charge, you change the hypothesis (perhaps the charger is the problem) and test again.</p><p>When a hypothesis has been tested many times by many scientists and the results keep supporting it, it may become part of a <b>scientific theory</b>, a well-tested explanation of how something works. A theory can still be changed if new experiments call for it. A scientific law is different: it summarizes what always happens, often as an equation, without explaining why.</p>",
+    "plain": "<p>The <b>scientific method</b> is the way scientists figure things out. It has four steps, and you already use them.</p><ol><li><b>Observation.</b> You notice something.</li><li><b>Hypothesis.</b> You make a guess about why, one that you can test.</li><li><b>Experiment.</b> You test the guess, changing only one thing at a time.</li><li><b>Conclusion.</b> You decide whether the results back up your guess. If they don't, you change the guess and test again.</li></ol><p>Example: your phone won't charge (observation). Maybe the cable is bad (hypothesis). You try another cable with the same charger and outlet (experiment). The phone charges, so the cable was the problem (conclusion).</p><p>When an explanation has survived a great many experiments, it is called a <b>scientific theory</b>. In science, \"theory\" does not mean a hunch. It means an explanation that has been tested again and again.</p>"
+   },
+   "examples": {
+    "sports": "Your free throws keep falling short (observation). Maybe you are not bending your knees enough (hypothesis). You shoot 20 free throws with a deeper knee bend and change nothing else (experiment). More shots reach the rim, so the results support your hypothesis (conclusion).",
+    "music": "Your guitar sounds out of tune after a few songs (observation). Maybe the new strings are still stretching (hypothesis). You stretch the strings by hand, retune, and play the same songs (experiment). The guitar stays in tune, so the results support your hypothesis (conclusion).",
+    "food": "Your cookies come out flat (observation). Maybe the butter was too warm (hypothesis). You bake a second batch with chilled butter and keep the recipe and oven the same (experiment). The cookies are thicker, so the results support your hypothesis (conclusion).",
+    "gaming": "A game stutters every few minutes (observation). Maybe the graphics card is overheating (hypothesis). You lower the graphics settings, change nothing else, and play the same level (experiment). The stutter is gone, so the results support your hypothesis (conclusion).",
+    "health": "A patient has a headache every afternoon (observation). Maybe the patient is not drinking enough water (hypothesis). The patient drinks an extra 1 L of water each morning for a week and changes nothing else (experiment). The headaches stop, so the results support the hypothesis (conclusion).",
+    "racing": "A car is slower through one corner than it was yesterday (observation). Maybe the tire pressure is too high (hypothesis). The crew lowers the pressure, changes nothing else, and the driver runs five laps (experiment). The corner speed comes back, so the results support the hypothesis (conclusion)."
+   },
+   "visual": [
+    {
+     "type": "drill",
+     "kinds": [
+      "method"
+     ],
+     "title": "Practice: name the step"
+    }
+   ],
+   "check": {
+    "q": "A student says, \"I think my plant is wilting because it is not getting enough water.\" This statement is:",
+    "options": [
+     {
+      "t": "an observation",
+      "ok": false,
+      "fb": "The observation is that the plant is wilting. The student has gone further and offered a reason."
+     },
+     {
+      "t": "a hypothesis",
+      "ok": true,
+      "fb": "Right. It is a possible explanation that can be tested, for example by watering the plant more."
+     },
+     {
+      "t": "an experiment",
+      "ok": false,
+      "fb": "An experiment would be a test, such as watering the plant more for a week."
+     },
+     {
+      "t": "a conclusion",
+      "ok": false,
+      "fb": "A conclusion comes after an experiment. Nothing has been tested yet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "short": "Studying",
+   "title": "Studying and learning chemistry",
+   "text": {
+    "book": "<p>Chemistry is learned by doing, the way a sport or an instrument is. Research on learning points to a few habits that work much better than the ones most students use.</p><ul><li><b>Test yourself.</b> Rereading and highlighting feel productive, but they mostly make the page look familiar. Closing the book and pulling the idea out of your memory is what makes it stick.</li><li><b>Spread your study out.</b> Four 30 min sessions on four days beat one 2 h session the night before an exam, even though the total time is the same.</li><li><b>Work problems before you look at the solution.</b> Trying first shows you exactly which step you cannot do yet.</li><li><b>Ask why.</b> Explain each step to a classmate or out loud to yourself. If you cannot explain it, you have found what to study next.</li><li><b>Mix problem types.</b> On an exam nobody tells you which method to use. Practicing mixed problems trains you to choose.</li></ul><p>A simple plan for each week: skim the chapter before class, take notes and ask questions in class, work problems the same day, and come to office hours or a study group with the problems you could not finish. A common guideline is 2 h of study for each 1 h of class.</p><p>This book is built around those habits. Each part ends with a <b>Check yourself</b> question. The <b>Practice</b> boxes make new problems every time, so you can keep going until a skill is automatic. The <b>Slides</b> have blanks to fill in, the <b>Quiz</b> tells you which part to review, and <b>Listen</b> lets you review while you do something else.</p>",
+    "plain": "<p>You learn chemistry by doing it, like a sport or an instrument. Watching and rereading are not enough. Here is what works:</p><ul><li><b>Quiz yourself.</b> Close the book and try to remember. It feels harder than rereading, and that effort is exactly what builds memory.</li><li><b>A little every day.</b> Thirty minutes a day beats one long cram session.</li><li><b>Try the problem first.</b> Look at the solution only after you have tried.</li><li><b>Explain it out loud.</b> If you can teach it, you know it.</li><li><b>Mix it up.</b> Practice different kinds of problems together.</li></ul><p>Each week: skim the chapter before class, ask questions in class, work problems the same day, and bring the ones that stump you to office hours. Plan on about 2 h of study for every 1 h of class.</p><p>This book helps you do all of that: <b>Check yourself</b> questions, <b>Practice</b> problems with new numbers every time, <b>Slides</b> with blanks, a <b>Quiz</b>, and a <b>Listen</b> tab for reviewing on the go.</p>"
+   },
+   "examples": {
+    "sports": "Nobody learns to shoot free throws by watching video. You shoot, miss, adjust, and shoot again, a little every day. Chemistry problems work the same way.",
+    "music": "A musician who practices 30 min a day improves faster than one who practices 3 h once a week. Short, regular sessions work for chemistry too.",
+    "food": "You do not learn a recipe by reading it five times. You learn it by cooking it, tasting it, and fixing what went wrong. Work the problems the same way.",
+    "gaming": "You do not beat a hard level by watching someone else play it. You try, fail, see what went wrong, and try again. Each practice problem is another attempt at the level.",
+    "health": "Nursing students learn to take a blood pressure by doing it many times with feedback, not by reading about it. Chemistry skills are built the same way.",
+    "racing": "A driver learns a track by running laps, not by studying the map. Each lap shows where time is lost. Practice problems are your laps."
+   },
+   "visual": [
+    {
+     "type": "drill",
+     "kinds": [
+      "study"
+     ],
+     "title": "Practice: which habit works better?"
+    }
+   ],
+   "check": {
+    "q": "You have 2 h to prepare for a quiz next week. Which plan does learning research support?",
+    "options": [
+     {
+      "t": "Reread the chapter twice the night before.",
+      "ok": false,
+      "fb": "Rereading mostly makes the page look familiar, and one long session is less effective than several short ones."
+     },
+     {
+      "t": "Study 30 min on four different days, mostly by working problems and quizzing yourself.",
+      "ok": true,
+      "fb": "Right. Spreading the time out and testing yourself are the two habits with the strongest support."
+     },
+     {
+      "t": "Highlight the key terms and copy the worked examples into your notes.",
+      "ok": false,
+      "fb": "Highlighting and copying do not make you pull anything out of memory or solve anything yourself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "short": "Math skills",
+   "title": "Key math skills for chemistry",
+   "text": {
+    "book": "<p>Chemistry uses a small set of math skills over and over. Check that each one is solid now, because the rest of the course builds on them.</p><p><b>Place values.</b> Each digit in a number has a place value. In the number 8364.25:</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Digit</th><th>8</th><th>3</th><th>6</th><th>4</th><th>2</th><th>5</th></tr></thead><tbody><tr><td>Place value</td><td>thousands</td><td>hundreds</td><td>tens</td><td>ones</td><td>tenths</td><td>hundredths</td></tr></tbody></table></div><p><b>Positive and negative numbers.</b> A positive number is greater than zero, and a negative number is less than zero. The rules for calculating with them are:</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Operation</th><th>Rule</th><th>Examples</th></tr></thead><tbody><tr><td>Multiply or divide</td><td>Same signs give a positive answer. Different signs give a negative answer.</td><td>(−4) × (−5) = 20<br>(−4) × 5 = −20<br>20 ÷ (−4) = −5</td></tr><tr><td>Add</td><td>Same signs: add the numbers and keep the sign. Different signs: subtract the smaller number from the larger and keep the sign of the larger.</td><td>(−3) + (−5) = −8<br>(−9) + 4 = −5</td></tr><tr><td>Subtract</td><td>Change the sign of the number being subtracted, then add.</td><td>6 − (−2) = 6 + 2 = 8<br>(−6) − 2 = (−6) + (−2) = −8</td></tr></tbody></table></div><p>On a calculator, enter a negative number with the change-sign key, marked (−) or +/−, not with the subtraction key.</p><p><b>Percentages.</b> A percent is the number of parts in every 100 parts. To calculate a percent, divide the part by the whole and multiply by 100%. If 35 of the 140 students in a class are nursing majors:</p><p class=\"eq\">(35 students ÷ 140 students) × 100% = 25%</p><p>To find a percent of a number, write the percent as a fraction of 100 and multiply. 15% of 240 tablets is (15 ÷ 100) × 240 tablets = 36 tablets.</p><p><b>Solving equations.</b> To solve an equation for x, get x alone on one side. Whatever you do to one side, do to the other. For 2x + 8 = 14, subtract 8 from both sides to get 2x = 6, then divide both sides by 2 to get x = 3. Put the answer back into the equation to check it: 2(3) + 8 = 14.</p><p><b>Interpreting graphs.</b> A graph shows how one quantity changes when another changes. Read the title first, then the label and unit on each axis. The horizontal axis is the x axis and the vertical axis is the y axis. Each point pairs one x value with one y value. If the line rises from left to right, y increases as x increases, and the two quantities have a direct relationship.</p>",
+    "plain": "<p>You only need a handful of math skills for this course. Make sure these five are solid.</p><p><b>1. Place values.</b> Every digit has a place. In 8364.25:</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Digit</th><th>8</th><th>3</th><th>6</th><th>4</th><th>2</th><th>5</th></tr></thead><tbody><tr><td>Place value</td><td>thousands</td><td>hundreds</td><td>tens</td><td>ones</td><td>tenths</td><td>hundredths</td></tr></tbody></table></div><p><b>2. Negative numbers.</b></p><ul><li>Multiply or divide: two signs that match give a positive answer, and two that differ give a negative one. (−4) × (−5) = 20, and (−4) × 5 = −20.</li><li>Add: if the signs match, add and keep the sign. If they differ, subtract and keep the sign of the bigger number. (−9) + 4 = −5.</li><li>Subtract: flip the sign of the second number, then add. 6 − (−2) = 6 + 2 = 8.</li></ul><p><b>3. Percents.</b> Percent means \"out of 100.\" Divide the part by the whole, then multiply by 100%. 35 students out of 140 students is 25%.</p><p class=\"eq\">(35 students ÷ 140 students) × 100% = 25%</p><p><b>4. Solving for x.</b> Get x by itself. Whatever you do to one side, do to the other. For 2x + 8 = 14: subtract 8 from both sides (2x = 6), then divide both sides by 2 (x = 3).</p><p><b>5. Reading graphs.</b> Read the title, then the label and unit on each axis. To read a value, go up from the x axis to the line, then across to the y axis. A line that climbs from left to right means y goes up when x goes up.</p>"
+   },
+   "examples": {
+    "sports": "A basketball player makes 18 of 24 free throws. The percent made is (18 shots ÷ 24 shots) × 100% = 75%.",
+    "music": "A band plays 12 songs, and 3 of them are new. The percent that are new is (3 songs ÷ 12 songs) × 100% = 25%.",
+    "food": "A serving of cereal has a mass of 40 g, and 12 g of that is sugar. The percent sugar is (12 g ÷ 40 g) × 100% = 30%.",
+    "gaming": "You win 27 of 60 matches. Your win rate is (27 matches ÷ 60 matches) × 100% = 45%.",
+    "health": "In a clinic, 16 of 80 patients have a fever. The percent with a fever is (16 patients ÷ 80 patients) × 100% = 20%.",
+    "racing": "A driver leads 50 of the 200 laps in a race. The percent of laps led is (50 laps ÷ 200 laps) × 100% = 25%."
+   },
+   "visual": [
+    {
+     "type": "worked",
+     "id": "equation"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "place",
+      "signed",
+      "signed",
+      "percent",
+      "percent",
+      "solve",
+      "solve"
+     ],
+     "title": "Practice: math skills"
+    },
+    {
+     "type": "graph"
+    }
+   ],
+   "check": {
+    "q": "(−12) ÷ (−4) = ?",
+    "options": [
+     {
+      "t": "3",
+      "ok": true,
+      "fb": "Right. The signs are the same, so the answer is positive."
+     },
+     {
+      "t": "−3",
+      "ok": false,
+      "fb": "Two negative signs give a positive answer when you divide."
+     },
+     {
+      "t": "−16",
+      "ok": false,
+      "fb": "That adds the two numbers. The problem asks you to divide."
+     },
+     {
+      "t": "48",
+      "ok": false,
+      "fb": "That multiplies the two numbers. The problem asks you to divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "short": "Scientific notation",
+   "title": "Writing numbers in scientific notation",
+   "text": {
+    "book": "<p>Chemists work with very large and very small numbers. <b>Scientific notation</b> writes them compactly and makes them easier to compare. A measurement in scientific notation has three parts: a <b>coefficient</b> that is at least 1 and less than 10, a <b>power of 10</b>, and a <b>unit</b>.</p><p class=\"eq\">2400 m = 2.4 × 10³ m &nbsp;&nbsp;&nbsp; 0.00086 g = 8.6 × 10⁻⁴ g</p><p>To write a number in scientific notation, move the decimal point until one nonzero digit is in front of it, and count the places it moved. If the decimal point moved to the left, the power of 10 is positive. If it moved to the right, the power of 10 is negative. For 2400, the decimal point moves 3 places to the left, giving 2.4 × 10³. For 0.00086, it moves 4 places to the right, giving 8.6 × 10⁻⁴.</p><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Standard number</th><th>As a product of tens</th><th>Scientific notation</th></tr></thead><tbody><tr><td>10 000</td><td>10 × 10 × 10 × 10</td><td>1 × 10⁴</td></tr><tr><td>1000</td><td>10 × 10 × 10</td><td>1 × 10³</td></tr><tr><td>100</td><td>10 × 10</td><td>1 × 10²</td></tr><tr><td>10</td><td>10</td><td>1 × 10¹</td></tr><tr><td>1</td><td></td><td>1 × 10⁰</td></tr><tr><td>0.1</td><td>1 ÷ 10</td><td>1 × 10⁻¹</td></tr><tr><td>0.01</td><td>1 ÷ (10 × 10)</td><td>1 × 10⁻²</td></tr><tr><td>0.001</td><td>1 ÷ (10 × 10 × 10)</td><td>1 × 10⁻³</td></tr></tbody></table></div><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Quantity</th><th>Standard number</th><th>Scientific notation</th></tr></thead><tbody><tr><td>Distance from Earth to the Sun</td><td>150 000 000 km</td><td>1.5 × 10⁸ km</td></tr><tr><td>Width of a human hair</td><td>0.000 08 m</td><td>8 × 10⁻⁵ m</td></tr><tr><td>Diameter of a red blood cell</td><td>0.000 007 m</td><td>7 × 10⁻⁶ m</td></tr></tbody></table></div><p><b>Scientific notation on a calculator.</b> Use the EE or EXP key. To enter 2.4 × 10³, press 2.4, then EE, then 3. Do not also press × and 10; the EE key already means \"times ten to the power.\" For a negative power, press the change-sign key, (−) or +/−, before the exponent. A display that reads 2.4E3 or 2.4 03 means 2.4 × 10³.</p><p><b>Back to a standard number.</b> A positive power of 10 moves the decimal point to the right, and a negative power moves it to the left, with zeros added to fill the empty places. So 5.6 × 10⁴ L = 56 000 L, and 8.2 × 10⁻⁶ kg = 0.000 008 2 kg.</p>",
+    "plain": "<p><b>Scientific notation</b> is a short way to write very big and very small numbers. Instead of counting zeros, you write a number between 1 and 10, times a power of 10.</p><p class=\"eq\">2400 m = 2.4 × 10³ m &nbsp;&nbsp;&nbsp; 0.00086 g = 8.6 × 10⁻⁴ g</p><p><b>How to do it.</b> Slide the decimal point until there is one nonzero digit in front of it. Count how many places you moved it. That count is the power of 10.</p><ul><li>Big number (you moved the decimal point left): the power is <b>positive</b>. 2400 → 2.4 × 10³.</li><li>Small number (you moved it right): the power is <b>negative</b>. 0.00086 → 8.6 × 10⁻⁴.</li></ul><div class=\"tablewrap\"><table class=\"t\"><thead><tr><th>Quantity</th><th>Standard number</th><th>Scientific notation</th></tr></thead><tbody><tr><td>Distance from Earth to the Sun</td><td>150 000 000 km</td><td>1.5 × 10⁸ km</td></tr><tr><td>Width of a human hair</td><td>0.000 08 m</td><td>8 × 10⁻⁵ m</td></tr><tr><td>Diameter of a red blood cell</td><td>0.000 007 m</td><td>7 × 10⁻⁶ m</td></tr></tbody></table></div><p><b>On a calculator,</b> use the EE or EXP key. For 2.4 × 10³, press 2.4, EE, 3. Do not type × 10 as well. If the screen shows 2.4E3, it means 2.4 × 10³.</p><p><b>Going back.</b> A positive power moves the decimal point right, and a negative power moves it left. 5.6 × 10⁴ L = 56 000 L. 8.2 × 10⁻⁶ kg = 0.000 008 2 kg.</p>"
+   },
+   "examples": {
+    "sports": "A marathon is about 42 200 m, or 4.22 × 10⁴ m. Sprint times are measured to 0.001 s, or 1 × 10⁻³ s.",
+    "music": "Digital audio takes 44 100 samples every second, or 4.41 × 10⁴ samples. A 20 ms echo delay is 0.020 s, or 2.0 × 10⁻² s.",
+    "food": "One teaspoon of sugar contains about 7 000 000 000 000 000 000 000 sugar molecules. In scientific notation that is 7 × 10²¹ molecules, which is much easier to read.",
+    "gaming": "A 4K screen has 8 294 400 pixels, or about 8.29 × 10⁶ pixels. At 240 frames per second, each frame lasts about 0.0042 s, or 4.2 × 10⁻³ s.",
+    "health": "One microliter of blood contains about 5 000 000 red blood cells, or 5 × 10⁶ cells. Each cell is about 0.000 007 m across, or 7 × 10⁻⁶ m.",
+    "racing": "A 500 mi race is about 805 000 m, or 8.05 × 10⁵ m. An engine turning 9000 times per minute turns 9 × 10³ times per minute."
+   },
+   "visual": [
+    {
+     "type": "worked",
+     "id": "sci"
+    },
+    {
+     "type": "drill",
+     "kinds": [
+      "tosci",
+      "tostd"
+     ],
+     "title": "Practice: scientific notation"
+    }
+   ],
+   "check": {
+    "q": "Which is 0.000 52 g written in scientific notation?",
+    "options": [
+     {
+      "t": "5.2 × 10⁴ g",
+      "ok": false,
+      "fb": "A positive power of 10 means a large number. 0.000 52 is small, so the power is negative."
+     },
+     {
+      "t": "5.2 × 10⁻⁴ g",
+      "ok": true,
+      "fb": "Right. The decimal point moves 4 places to the right, so the power is −4."
+     },
+     {
+      "t": "52 × 10⁻⁵ g",
+      "ok": false,
+      "fb": "The value is the same, but the coefficient has to be at least 1 and less than 10."
+     },
+     {
+      "t": "0.52 × 10⁻³ g",
+      "ok": false,
+      "fb": "The value is the same, but the coefficient has to be at least 1 and less than 10."
+     }
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which of these is matter?",
+   "options": [
+    "Sunlight",
+    "The air in a tire",
+    "The sound of a bell",
+    "Heat from a fire"
+   ],
+   "a": 1,
+   "why": "Air has mass and takes up space. Light, sound, and heat are forms of energy, not matter.",
+   "part": "p1"
+  },
+  {
+   "q": "A chemical is a substance that:",
+   "options": [
+    "is always made in a laboratory",
+    "is always harmful",
+    "always has the same composition and properties",
+    "is never found in food"
+   ],
+   "a": 2,
+   "why": "A chemical has a fixed composition and properties wherever it is found. Water and table salt are chemicals.",
+   "part": "p1"
+  },
+  {
+   "q": "\"The ice on the sidewalk melted faster where salt was sprinkled.\" This is:",
+   "options": [
+    "an observation",
+    "a hypothesis",
+    "an experiment",
+    "a conclusion"
+   ],
+   "a": 0,
+   "why": "It reports what was seen, without explaining it.",
+   "part": "p2"
+  },
+  {
+   "q": "The results of an experiment do not support a hypothesis. What should happen next?",
+   "options": [
+    "The results are thrown out.",
+    "The hypothesis is changed and tested again.",
+    "The hypothesis becomes a theory.",
+    "The experiment is repeated until it agrees."
+   ],
+   "a": 1,
+   "why": "A hypothesis that the results do not support is modified, and the new hypothesis is tested.",
+   "part": "p2"
+  },
+  {
+   "q": "Which study habit is best supported by research on learning?",
+   "options": [
+    "Rereading the chapter",
+    "Highlighting key sentences",
+    "Testing yourself without looking at the book",
+    "Studying only the night before"
+   ],
+   "a": 2,
+   "why": "Pulling information out of memory strengthens it more than reading it again.",
+   "part": "p3"
+  },
+  {
+   "q": "In the number 2518.67, the digit 6 is in the:",
+   "options": [
+    "tens place",
+    "ones place",
+    "tenths place",
+    "hundredths place"
+   ],
+   "a": 2,
+   "why": "The first place to the right of the decimal point is the tenths place.",
+   "part": "p4"
+  },
+  {
+   "q": "(−7) + 3 = ?",
+   "options": [
+    "−10",
+    "−4",
+    "4",
+    "10"
+   ],
+   "a": 1,
+   "why": "The signs differ, so subtract 3 from 7 and keep the sign of the larger number: −4.",
+   "part": "p4"
+  },
+  {
+   "q": "18 of the 72 students in a lecture are left-handed. What percent is that?",
+   "options": [
+    "4%",
+    "18%",
+    "25%",
+    "40%"
+   ],
+   "a": 2,
+   "why": "(18 students ÷ 72 students) × 100% = 25%.",
+   "part": "p4"
+  },
+  {
+   "q": "Solve for x: 3x − 5 = 16",
+   "options": [
+    "x = 3",
+    "x = 7",
+    "x = 11",
+    "x = 21"
+   ],
+   "a": 1,
+   "why": "Add 5 to both sides to get 3x = 21, then divide both sides by 3 to get x = 7.",
+   "part": "p4"
+  },
+  {
+   "q": "On a graph, the line rises from left to right. As x increases, y:",
+   "options": [
+    "decreases",
+    "stays the same",
+    "increases",
+    "becomes negative"
+   ],
+   "a": 2,
+   "why": "A rising line means the y values get larger as the x values get larger.",
+   "part": "p4"
+  },
+  {
+   "q": "Which is 45 000 m in scientific notation?",
+   "options": [
+    "45 × 10³ m",
+    "4.5 × 10⁴ m",
+    "4.5 × 10⁻⁴ m",
+    "0.45 × 10⁵ m"
+   ],
+   "a": 1,
+   "why": "The decimal point moves 4 places to the left, and the coefficient 4.5 is between 1 and 10.",
+   "part": "p5"
+  },
+  {
+   "q": "Which is 3.2 × 10⁻³ L as a standard number?",
+   "options": [
+    "3200 L",
+    "0.32 L",
+    "0.0032 L",
+    "0.000 32 L"
+   ],
+   "a": 2,
+   "why": "A power of −3 moves the decimal point 3 places to the left: 0.0032 L.",
+   "part": "p5"
+  }
+ ],
+ "slides": [
+  {
+   "title": "Chemistry and chemicals",
+   "body": "Chemistry is the study of {{matter}} and how it changes. Matter is anything that has mass and takes up {{space}}. A chemical always has the same {{composition|makeup|make-up}} and properties.",
+   "say": "Chemistry is the study of matter and how it changes. Matter is anything that has mass and takes up space. A chemical is a substance that always has the same composition and properties, wherever it is found. Water, table salt, and vitamin C are all chemicals."
+  },
+  {
+   "title": "The scientific method",
+   "body": "Make observations, form a {{hypothesis}}, do {{experiments|an experiment|experiment}}, and draw a conclusion.",
+   "say": "Scientists answer questions with the scientific method. First, make observations. Second, form a hypothesis, which is a possible explanation you can test. Third, do experiments that change one thing at a time. Fourth, draw a conclusion."
+  },
+  {
+   "title": "Hypothesis and theory",
+   "body": "If the results do not support a hypothesis, it is {{changed|modified|revised}} and tested again. An explanation that many experiments support is a scientific {{theory}}.",
+   "say": "If the results of an experiment do not support a hypothesis, the hypothesis is changed and tested again. When an explanation has been supported by many experiments, it becomes part of a scientific theory. In science, a theory is not a guess. It is an explanation that has been tested again and again."
+  },
+  {
+   "title": "How to study chemistry",
+   "body": "Testing yourself works better than {{rereading|re-reading|reading again|highlighting}}. A little study every day works better than {{cramming}}.",
+   "say": "Chemistry is learned by doing. Testing yourself works better than rereading. A little study every day works better than cramming. Try each problem before you look at the solution, and explain each step out loud."
+  },
+  {
+   "title": "Math skills",
+   "body": "(−4) × (−5) = {{20|+20}}. Out of 140 students, 35 students is {{25|25%}} percent. If 2x + 8 = 14, then x = {{3}}.",
+   "say": "A few math skills come up all semester. Negative four times negative five is positive twenty, because the signs match. Thirty-five students out of one hundred forty is twenty-five percent. And if two x plus eight equals fourteen, then x equals three."
+  },
+  {
+   "title": "Reading a graph",
+   "body": "Read the title, then the label and {{unit|units}} on each axis. If the line rises from left to right, y {{increases|goes up|rises|gets larger}} as x increases.",
+   "say": "To read a graph, start with the title, then read the label and the unit on each axis. To find a value, go up from the x axis to the line, then across to the y axis. If the line rises from left to right, y increases as x increases."
+  },
+  {
+   "title": "Scientific notation",
+   "body": "2400 m = 2.4 × 10 to the power {{3|three|+3}}. 0.00086 g = 8.6 × 10 to the power {{−4|-4|negative 4|negative four|minus 4}}. The coefficient is at least 1 and less than {{10|ten}}.",
+   "say": "Scientific notation writes a number as a coefficient times a power of ten. 2400 meters is 2.4 times ten to the third meters. 0.00086 grams is 8.6 times ten to the negative fourth grams. The coefficient is always at least one and less than ten."
+  }
+ ],
+ "dialogue": [
+  {
+   "who": "T",
+   "text": "Welcome to chemistry. Quick question to start. Is water a chemical?"
+  },
+  {
+   "who": "S",
+   "text": "Um. No? Chemicals are the things in cleaning products."
+  },
+  {
+   "who": "T",
+   "text": "That's what most people say. To a chemist, a chemical is any substance with a fixed composition. Water qualifies. So does table salt, and so does the sugar in an apple."
+  },
+  {
+   "who": "S",
+   "text": "So everything is chemicals?"
+  },
+  {
+   "who": "T",
+   "text": "Everything made of matter, yes. And matter is anything that has mass and takes up space."
+  },
+  {
+   "who": "S",
+   "text": "Okay. What about the scientific method? I remember it from middle school, but I never really used it."
+  },
+  {
+   "who": "T",
+   "text": "You used it this week. Has anything of yours stopped working lately?"
+  },
+  {
+   "who": "S",
+   "text": "My phone wouldn't charge on Monday."
+  },
+  {
+   "who": "T",
+   "text": "That's an observation. What did you think was wrong?"
+  },
+  {
+   "who": "S",
+   "text": "I figured the cable was bad."
+  },
+  {
+   "who": "T",
+   "text": "A hypothesis. And then?"
+  },
+  {
+   "who": "S",
+   "text": "I borrowed my roommate's cable, and it charged fine."
+  },
+  {
+   "who": "T",
+   "text": "An experiment and a conclusion. Notice you changed only the cable. Same charger, same outlet. That's what makes it a fair test."
+  },
+  {
+   "who": "S",
+   "text": "Huh. So I'm already a scientist."
+  },
+  {
+   "who": "T",
+   "text": "You are. Now, how do you usually study for an exam?"
+  },
+  {
+   "who": "S",
+   "text": "I reread the chapter and highlight things."
+  },
+  {
+   "who": "T",
+   "text": "That's the most popular method, and one of the weakest. Rereading makes the page feel familiar, but it doesn't make you remember it."
+  },
+  {
+   "who": "S",
+   "text": "Then what should I do?"
+  },
+  {
+   "who": "T",
+   "text": "Close the book and quiz yourself. Work the problems before you look at the answers. And do a little every day instead of cramming."
+  },
+  {
+   "who": "S",
+   "text": "That sounds harder."
+  },
+  {
+   "who": "T",
+   "text": "It is harder, and that's why it works. Now the math. What's negative four times negative five?"
+  },
+  {
+   "who": "S",
+   "text": "Negative twenty? No, wait. Two negatives make a positive. Twenty."
+  },
+  {
+   "who": "T",
+   "text": "Good. Last skill. How would you write the number 2400 in scientific notation?"
+  },
+  {
+   "who": "S",
+   "text": "I move the decimal point until there's one digit in front. 2.4. I moved it three places, so 2.4 times ten to the third."
+  },
+  {
+   "who": "T",
+   "text": "Right. And 0.00086?"
+  },
+  {
+   "who": "S",
+   "text": "8.6, and I moved the decimal four places the other way. So ten to the negative fourth."
+  },
+  {
+   "who": "T",
+   "text": "Exactly. Big numbers get a positive power, and small numbers get a negative power. That's Chapter 1."
+  }
+ ],
+ "mindmap": {
+  "label": "Chemistry in our lives",
+  "part": "p1",
+  "children": [
+   {
+    "label": "Chemistry and chemicals",
+    "part": "p1",
+    "children": [
+     {
+      "label": "Matter: mass and space",
+      "part": "p1"
+     },
+     {
+      "label": "Chemical: fixed composition",
+      "part": "p1"
+     },
+     {
+      "label": "The central science",
+      "part": "p1"
+     }
+    ]
+   },
+   {
+    "label": "Scientific method",
+    "part": "p2",
+    "children": [
+     {
+      "label": "Observation",
+      "part": "p2"
+     },
+     {
+      "label": "Hypothesis",
+      "part": "p2"
+     },
+     {
+      "label": "Experiment",
+      "part": "p2"
+     },
+     {
+      "label": "Conclusion",
+      "part": "p2"
+     },
+     {
+      "label": "Theory",
+      "part": "p2"
+     }
+    ]
+   },
+   {
+    "label": "Studying chemistry",
+    "part": "p3",
+    "children": [
+     {
+      "label": "Test yourself",
+      "part": "p3"
+     },
+     {
+      "label": "A little every day",
+      "part": "p3"
+     },
+     {
+      "label": "Try problems first",
+      "part": "p3"
+     }
+    ]
+   },
+   {
+    "label": "Math skills",
+    "part": "p4",
+    "children": [
+     {
+      "label": "Place values",
+      "part": "p4"
+     },
+     {
+      "label": "Negative numbers",
+      "part": "p4"
+     },
+     {
+      "label": "Percents",
+      "part": "p4"
+     },
+     {
+      "label": "Solving equations",
+      "part": "p4"
+     },
+     {
+      "label": "Reading graphs",
+      "part": "p4"
+     }
+    ]
+   },
+   {
+    "label": "Scientific notation",
+    "part": "p5",
+    "children": [
+     {
+      "label": "Coefficient × power of 10",
+      "part": "p5"
+     },
+     {
+      "label": "Large: positive power",
+      "part": "p5"
+     },
+     {
+      "label": "Small: negative power",
+      "part": "p5"
+     },
+     {
+      "label": "EE key on a calculator",
+      "part": "p5"
+     }
+    ]
+   }
+  ]
+ },
+ "worked": {
+  "equation": {
+   "title": "Worked example: rearranging an equation",
+   "steps": [
+    "<b>Question.</b> Temperatures in degrees Fahrenheit (T<sub>F</sub>) and degrees Celsius (T<sub>C</sub>) are related by the equation T<sub>F</sub> = 1.8(T<sub>C</sub>) + 32. A patient has a temperature of 98.6 °F. What is this temperature in degrees Celsius?",
+    "<b>Step 1. Decide what to solve for.</b> You know T<sub>F</sub> and need T<sub>C</sub>, so get T<sub>C</sub> alone on one side.",
+    "<b>Step 2. Subtract 32 from both sides.</b> <span class=\"eq\">T<sub>F</sub> − 32 = 1.8(T<sub>C</sub>)</span>",
+    "<b>Step 3. Divide both sides by 1.8.</b> <span class=\"eq\">T<sub>C</sub> = (T<sub>F</sub> − 32) ÷ 1.8</span>",
+    "<b>Step 4. Put in the number.</b> <span class=\"eq\">T<sub>C</sub> = (98.6 − 32) ÷ 1.8 = 66.6 ÷ 1.8 = 37.0</span>",
+    "<b>Answer.</b> 37.0 °C. Check it by going the other way: 1.8(37.0) + 32 = 98.6."
+   ]
+  },
+  "sci": {
+   "title": "Worked example: into scientific notation and back",
+   "steps": [
+    "<b>Question 1.</b> Write 0.000 008 2 kg in scientific notation.",
+    "<b>Step 1.</b> Move the decimal point until one nonzero digit is in front of it: 8.2.",
+    "<b>Step 2.</b> Count the places: the decimal point moved 6 places to the right, so the power of 10 is −6.",
+    "<b>Answer.</b> 8.2 × 10⁻⁶ kg.",
+    "<b>Question 2.</b> Write 5.6 × 10⁴ L as a standard number.",
+    "<b>Step 1.</b> The power is +4, so move the decimal point 4 places to the right, adding zeros to fill the empty places.",
+    "<b>Answer.</b> 56 000 L."
+   ]
+  }
+ },
+ "calcs": {},
+ "study": [
+  [
+   "Close the book and write down everything you remember from the section.",
+   "Read the section a third time.",
+   "Pulling information out of memory strengthens it far more than reading it again."
+  ],
+  [
+   "Study 30 min a day for four days.",
+   "Study 2 h the night before the exam.",
+   "The same 2 h works better spread out, because each session makes you remember what you had started to forget."
+  ],
+  [
+   "Try a practice problem before you look at the solution.",
+   "Read through the worked solution first, then copy it.",
+   "Trying first shows you exactly which step you cannot do yet."
+  ],
+  [
+   "Explain to a classmate why each step works.",
+   "Copy the steps neatly into your notes.",
+   "If you can explain a step, you understand it. Copying does not test that."
+  ],
+  [
+   "Mix different kinds of problems in one session.",
+   "Do 20 problems of the same kind in a row.",
+   "Mixing makes you decide which method applies, which is what an exam asks you to do."
+  ],
+  [
+   "Take the chapter quiz, then review the parts you missed.",
+   "Highlight every definition in the chapter.",
+   "A quiz shows you what you do not know yet. Highlighting only marks what you have read."
+  ]
+ ],
+ "checks": [
+  [
+   "35/140*100",
+   25
+  ],
+  [
+   "15/100*240",
+   36
+  ],
+  [
+   "(14-8)/2",
+   3
+  ],
+  [
+   "2*3+8",
+   14
+  ],
+  [
+   "(98.6-32)/1.8",
+   37.0
+  ],
+  [
+   "1.8*37.0+32",
+   98.6
+  ],
+  [
+   "18/24*100",
+   75
+  ],
+  [
+   "3/12*100",
+   25
+  ],
+  [
+   "12/40*100",
+   30
+  ],
+  [
+   "27/60*100",
+   45
+  ],
+  [
+   "16/80*100",
+   20
+  ],
+  [
+   "50/200*100",
+   25
+  ],
+  [
+   "18/72*100",
+   25
+  ],
+  [
+   "(16+5)/3",
+   7
+  ],
+  [
+   "-7+3",
+   -4
+  ],
+  [
+   "-12/-4",
+   3
+  ],
+  [
+   "-4*-5",
+   20
+  ],
+  [
+   "-4*5",
+   -20
+  ],
+  [
+   "20/-4",
+   -5
+  ],
+  [
+   "-3+-5",
+   -8
+  ],
+  [
+   "-9+4",
+   -5
+  ],
+  [
+   "6-(-2)",
+   8
+  ],
+  [
+   "-6-2",
+   -8
+  ],
+  [
+   "2.4e3",
+   2400
+  ],
+  [
+   "8.6e-4",
+   0.00086
+  ],
+  [
+   "5.6e4",
+   56000
+  ],
+  [
+   "8.2e-6",
+   8.2e-06
+  ],
+  [
+   "1.5e8",
+   150000000
+  ],
+  [
+   "8e-5",
+   8e-05
+  ],
+  [
+   "7e-6",
+   7e-06
+  ],
+  [
+   "4.22e4",
+   42200
+  ],
+  [
+   "4.41e4",
+   44100
+  ],
+  [
+   "2.0e-2",
+   0.02
+  ],
+  [
+   "3840*2160",
+   8294400
+  ],
+  [
+   "5e6",
+   5000000
+  ],
+  [
+   "8.05e5",
+   805000
+  ],
+  [
+   "9e3",
+   9000
+  ],
+  [
+   "4.5e4",
+   45000
+  ],
+  [
+   "3.2e-3",
+   0.0032
+  ],
+  [
+   "5.2e-4",
+   0.00052
+  ]
+ ]
+}
