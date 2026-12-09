@@ -1,0 +1,206 @@
+{
+ "s01": {
+  "hash": "d5bdf32776f1e374",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Chemistry is the study of matter and how it changes. Matter is anything that has mass and takes up space. A chemical is a substance that always has the same composition and properties, wherever it is found. Water, table salt, and vitamin C are all chemicals."
+ },
+ "s02": {
+  "hash": "06028e8f4ae35b23",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Scientists answer questions with the scientific method. First, make observations. Second, form a hypothesis, which is a possible explanation you can test. Third, do experiments that change one thing at a time. Fourth, draw a conclusion."
+ },
+ "s03": {
+  "hash": "4c2abc325f56670a",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "If the results of an experiment do not support a hypothesis, the hypothesis is changed and tested again. When an explanation has been supported by many experiments, it becomes part of a scientific theory. In science, a theory is not a guess. It is an explanation that has been tested again and again."
+ },
+ "s04": {
+  "hash": "ce535e34477ff040",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Chemistry is learned by doing. Testing yourself works better than rereading. A little study every day works better than cramming. Try each problem before you look at the solution, and explain each step out loud."
+ },
+ "s05": {
+  "hash": "ab6b4cc1109ee119",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "A few math skills come up all semester. Negative four times negative five is positive twenty, because the signs match. Thirty-five students out of one hundred forty is twenty-five percent. And if two x plus eight equals fourteen, then x equals three."
+ },
+ "s06": {
+  "hash": "9e594179860a6bec",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "To read a graph, start with the title, then read the label and the unit on each axis. To find a value, go up from the x axis to the line, then across to the y axis. If the line rises from left to right, y increases as x increases."
+ },
+ "s07": {
+  "hash": "96794cc6edda6bde",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Scientific notation writes a number as a coefficient times a power of ten. 2400 meters is 2.4 times ten to the third meters. 0.00086 grams is 8.6 times ten to the negative fourth grams. The coefficient is always at least one and less than ten."
+ },
+ "d01": {
+  "hash": "8bb745b2a73e1388",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Welcome to chemistry. Quick question to start. Is water a chemical?"
+ },
+ "d02": {
+  "hash": "4bb545a74fdd2ab6",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Um. No? Chemicals are the things in cleaning products."
+ },
+ "d03": {
+  "hash": "d90812ff9cc78351",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "That's what most people say. To a chemist, a chemical is any substance with a fixed composition. Water qualifies. So does table salt, and so does the sugar in an apple."
+ },
+ "d04": {
+  "hash": "3bc6c9d30ed7f555",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "So everything is chemicals?"
+ },
+ "d05": {
+  "hash": "e5736c1efc496c23",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Everything made of matter, yes. And matter is anything that has mass and takes up space."
+ },
+ "d06": {
+  "hash": "8500c69fb27532bf",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Okay. What about the scientific method? I remember it from middle school, but I never really used it."
+ },
+ "d07": {
+  "hash": "b354c898952e677f",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "You used it this week. Has anything of yours stopped working lately?"
+ },
+ "d08": {
+  "hash": "4d2e74f710578e08",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "My phone wouldn't charge on Monday."
+ },
+ "d09": {
+  "hash": "170ea64f52154d0b",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "That's an observation. What did you think was wrong?"
+ },
+ "d10": {
+  "hash": "d0d0cfacecf987f0",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "I figured the cable was bad."
+ },
+ "d11": {
+  "hash": "bf4a6e1f53b7cb62",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "A hypothesis. And then?"
+ },
+ "d12": {
+  "hash": "b5881c305bfbf787",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "I borrowed my roommate's cable, and it charged fine."
+ },
+ "d13": {
+  "hash": "6198f98e4bfb4c7e",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "An experiment and a conclusion. Notice you changed only the cable. Same charger, same outlet. That's what makes it a fair test."
+ },
+ "d14": {
+  "hash": "03a77c150d901874",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Huh. So I'm already a scientist."
+ },
+ "d15": {
+  "hash": "df999deeb3c1021a",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "You are. Now, how do you usually study for an exam?"
+ },
+ "d16": {
+  "hash": "25e9f3879de6f4ec",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "I reread the chapter and highlight things."
+ },
+ "d17": {
+  "hash": "c8ec16c6f4fda23e",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "That's the most popular method, and one of the weakest. Rereading makes the page feel familiar, but it doesn't make you remember it."
+ },
+ "d18": {
+  "hash": "15d581d9093a8718",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Then what should I do?"
+ },
+ "d19": {
+  "hash": "6df6b584e0d3b194",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Close the book and quiz yourself. Work the problems before you look at the answers. And do a little every day instead of cramming."
+ },
+ "d20": {
+  "hash": "66a451389d516889",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "That sounds harder."
+ },
+ "d21": {
+  "hash": "4510a20bac3cc868",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "It is harder, and that's why it works. Now the math. What's negative four times negative five?"
+ },
+ "d22": {
+  "hash": "d1b92954989ccf08",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Negative twenty? No, wait. Two negatives make a positive. Twenty."
+ },
+ "d23": {
+  "hash": "5834b5b3eb4b726a",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Good. Last skill. How would you write the number 2400 in scientific notation?"
+ },
+ "d24": {
+  "hash": "6b53483cd9f85d6a",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "I move the decimal point until there's one digit in front. 2.4. I moved it three places, so 2.4 times ten to the third."
+ },
+ "d25": {
+  "hash": "d383f290d75ffbfb",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Right. And 0.00086?"
+ },
+ "d26": {
+  "hash": "7547dae34fc2277d",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "8.6, and I moved the decimal four places the other way. So ten to the negative fourth."
+ },
+ "d27": {
+  "hash": "3875ee6ccdf13d91",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Exactly. Big numbers get a positive power, and small numbers get a negative power. That's Chapter 1."
+ }
+}
