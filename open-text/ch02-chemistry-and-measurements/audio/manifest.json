@@ -1,0 +1,242 @@
+{
+ "s01": {
+  "hash": "dbd64e1c8d400da0",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Every measurement is a number with a unit. In chemistry we use the metric system. Volume is measured in liters, length in meters, mass in grams or kilograms, temperature in degrees Celsius or kelvins, and time in seconds."
+ },
+ "s02": {
+  "hash": "2be8415b6377bb6b",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Any number you read from a measuring tool is a measured number. You write down every digit you are sure of, plus one more digit that you estimate. On a ruler marked every centimeter, a reading of 4.6 centimeters has two significant figures."
+ },
+ "s03": {
+  "hash": "952d96dcd94bc2eb",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Zeros are the only tricky digits. Zeros in front never count. Zeros in the middle always count. Zeros at the end count only when the number has a decimal point. So 0.0450 grams has three significant figures, 2500 meters has two, and 4.00 times ten to the third liters has three."
+ },
+ "s04": {
+  "hash": "d11ae7b6cbfa8422",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Some numbers are not measured at all. If you count twelve eggs, or use a definition such as one foot equals twelve inches, the number is exact. Exact numbers never limit the significant figures in an answer."
+ },
+ "s05": {
+  "hash": "060755346d72a10d",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "A calculated answer cannot be better than the measurements that went into it. When you multiply or divide, the answer keeps the fewest significant figures. When you add or subtract, the answer keeps the fewest decimal places. Round once, at the end."
+ },
+ "s06": {
+  "hash": "e64081de2eb7313a",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Metric prefixes change a unit by powers of ten. Kilo means one thousand. Centi means one hundredth. Milli means one thousandth. An equality, such as one meter equals one hundred centimeters, shows the same amount in two units. One milliliter is the same volume as one cubic centimeter."
+ },
+ "s07": {
+  "hash": "314312c474375985",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Every equality can be written as two conversion factors. One kilogram equals 2.20 pounds gives 2.20 pounds over one kilogram, and one kilogram over 2.20 pounds. Choose the one with the unit you want on top and the unit you are leaving on the bottom."
+ },
+ "s08": {
+  "hash": "e0e285a957810d68",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Set up every problem so the units cancel. Twelve and a half feet, times twelve inches over one foot, times 2.54 centimeters over one inch. Feet cancel, inches cancel, and centimeters are left. The answer is 381 centimeters. If the units do not cancel, flip a conversion factor."
+ },
+ "s09": {
+  "hash": "730727d5672a6feb",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Density is mass divided by volume. A 25.0 milliliter sample with a mass of 19.8 grams has a density of 0.792 grams per milliliter. Density is also a conversion factor between mass and volume. And anything less dense than water floats on it."
+ },
+ "d01": {
+  "hash": "d1e613a25ac34b5e",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Let's start with a question. I tell you a patient needs five of a medicine. What do you do?"
+ },
+ "d02": {
+  "hash": "cff8d53a1de64f55",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Five what? Five milliliters? Five tablets?"
+ },
+ "d03": {
+  "hash": "235a898975640ca2",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Exactly. A number without a unit is not a measurement. In this chapter, every number gets a unit."
+ },
+ "d04": {
+  "hash": "1fae2f5e8b0163a9",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Okay. So which units do I actually need to know?"
+ },
+ "d05": {
+  "hash": "c3b7c73dcf438892",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Five kinds. Liters for volume, meters for length, grams and kilograms for mass, degrees Celsius or kelvins for temperature, and seconds for time."
+ },
+ "d06": {
+  "hash": "07e832357a8157f1",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Then significant figures. Honestly, why do we care?"
+ },
+ "d07": {
+  "hash": "7a8c0f57b4e87a1d",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Because a measurement is only as good as the tool. If my ruler has a mark every centimeter and I read 4.6 centimeters, the 4 is certain and the 6 is my estimate. Writing 4.6000 would claim a precision I don't have."
+ },
+ "d08": {
+  "hash": "c11ac669d1f5a11c",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "So significant figures are the digits I trust, plus one estimated digit."
+ },
+ "d09": {
+  "hash": "1cab0f6c55cbf695",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "That's the whole idea. Now, the zeros. How many significant figures in 0.0450 grams?"
+ },
+ "d10": {
+  "hash": "1f786c0c577b83ce",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Five? No, wait. The zeros in front just hold the decimal place. So 4, 5, and the last zero. Three."
+ },
+ "d11": {
+  "hash": "fd8086b1c4711c8e",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Good. And 2500 meters?"
+ },
+ "d12": {
+  "hash": "381bfd61719608e7",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "No decimal point, so the zeros at the end are placeholders. Two."
+ },
+ "d13": {
+  "hash": "686b1ca21f48c708",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Right. Now a calculator problem. 24.66 times 0.35. The display says 8.631. What do you report?"
+ },
+ "d14": {
+  "hash": "c9c7745dc9b25b32",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "The second number has only two significant figures, so 8.6."
+ },
+ "d15": {
+  "hash": "22382140cb6ed0fd",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Yes. Multiplying and dividing, you count significant figures. Adding and subtracting is different. There you count decimal places."
+ },
+ "d16": {
+  "hash": "57af9ceac8594df4",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "That's the one I always mix up."
+ },
+ "d17": {
+  "hash": "2ae7d4f15b5fa82d",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Most people do. Think of adding 34.1 and 2.045. The first number stops at the tenths place, so the answer has to stop there too. 36.1."
+ },
+ "d18": {
+  "hash": "80a27039f6c03aa1",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Got it. Now conversions. I always forget whether to multiply or divide."
+ },
+ "d19": {
+  "hash": "4919816e6c5ea71c",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Then stop deciding. Let the units decide. Write the equality as a fraction, and put the unit you want to cancel on the bottom."
+ },
+ "d20": {
+  "hash": "2edaf54d1dff7442",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "So for 1.83 meters to centimeters, I want meters gone. One hundred centimeters on top, one meter on the bottom."
+ },
+ "d21": {
+  "hash": "e898713d4339cae2",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "And meters cancel, leaving centimeters. 183 centimeters. What if you wrote it upside down?"
+ },
+ "d22": {
+  "hash": "3f1889db36154a20",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Then I'd have meters times meters over centimeters. That's not a real unit."
+ },
+ "d23": {
+  "hash": "cfd48bf48fb363a9",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Which is your warning to flip the factor. The units check your work for you."
+ },
+ "d24": {
+  "hash": "f4bdf32103b34173",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "What about word problems? Those are where I get lost."
+ },
+ "d25": {
+  "hash": "2c8a15ced1e78990",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Look for the measurement with one unit. That is where you start. Anything with two units, like fifteen milligrams per kilogram, is a conversion factor."
+ },
+ "d26": {
+  "hash": "f4a024ca14c4bdc9",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "So if a patient weighs 165 pounds and the order is fifteen milligrams per kilogram, I start with 165 pounds, change pounds to kilograms, then kilograms to milligrams."
+ },
+ "d27": {
+  "hash": "6e65ec30c86f5613",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Perfect. Last topic, density. What is it?"
+ },
+ "d28": {
+  "hash": "077131d020de535f",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "Mass divided by volume. And it tells you if something sinks or floats."
+ },
+ "d29": {
+  "hash": "119e1d6093c477a3",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Right. And here's the part students miss. Density is also a conversion factor. Olive oil is 0.92 grams per milliliter, so 0.92 grams equals one milliliter."
+ },
+ "d30": {
+  "hash": "b70d23e1dd1bf530",
+  "role": "student",
+  "voice": "57bdc0132f1d4e658a3e0f418d4d939d",
+  "text": "So I can use it to go from milliliters to grams, or flip it to go from grams to milliliters."
+ },
+ "d31": {
+  "hash": "7203c285bd63f72a",
+  "role": "prof",
+  "voice": "99ae0fc334dd4331bd7ec75b6f6f2b30",
+  "text": "Exactly. Write the units on every number, make them cancel, and round at the end. That is the whole chapter."
+ }
+}
