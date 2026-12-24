@@ -85,6 +85,7 @@ const L = buildLevel( scene );
 // art pass: rooms modelled in Blender replace the graybox where they exist (the graybox stays if a file fails to load)
 // the published copy (daughter/play/) loads the models from the game's own folder, so they are stored in the repo once
 const MODELS = import.meta.env.DEV ? './models/' : '../game/public/models/';
+const SOUNDS = import.meta.env.DEV ? './audio/' : '../game/public/audio/';
 // ao: the room's baked ambient occlusion for Medium and Low (downloaded only when one of them is used)
 const ART = [
 	{ name: 'entry hall', url: MODELS + 'hall.glb', room: 'HALL', lamp: 'lampHall', region: { x0: - 2.3, x1: 2.3, z0: - 28.05, z1: 0.3 } },
@@ -278,15 +279,21 @@ Object.assign( G, {
 	changed() { persist(); updateObjective(); },
 	wrong() {
 
-		audio.chime( false );
+		audio.answer( false );
 		if ( ! G.dosimeter ) return '';
 		addDose( CONFIG.wrongAnswerDose );
 		return ` <span class="dosecost">(+${ CONFIG.wrongAnswerDose } mSv)</span>`;
 
 	},
-	sfx( k ) { if ( k === 'good' ) audio.chime( true ); if ( k === 'pickup' ) audio.switchClick(); },
+	sfx( k ) { if ( k === 'good' ) audio.answer( true ); if ( k === 'pickup' ) audio.pickup(); },
 	toast,
-	openDoor( id ) { const d = L.doors[ id ]; if ( d && ! d.open ) { d.setOpen( true ); audio.rumble( 1.2, 0.2 ); } },
+	openDoor( id, wait = 0 ) {
+
+		const d = L.doors[ id ];
+		if ( wait ) { setTimeout( () => G.openDoor( id ), wait * 1000 ); return; }
+		if ( d && ! d.open ) { d.setOpen( true ); audio.door( id, d.mesh.position ); }
+
+	},
 	setScreen( id, done ) { const it = L.interact.find( i => i.id === id ); if ( it?.screen ) L.setScreen( it, done ); },
 	complete( n ) {
 
@@ -310,14 +317,15 @@ Object.assign( G, {
 	clockAdvanced( done ) {
 
 		// the one piece of time fiction: the scene fades, the clock spins, time resumes
-		fadeTo( 0, 0.6 ).then( () => { done(); audio.rumble( 1.6, 0.12 ); setTimeout( () => fadeTo( 1, 0.9 ), 700 ); } );
+		// done( wait ): the interlock lets go when the clock stops, so the player sees and hears it open
+		fadeTo( 0, 0.6 ).then( () => { done( audio.clock() ); setTimeout( () => fadeTo( 1, 0.9 ), 700 ); } );
 
 	},
 	rodsDown() {
 
 		L.coreSrc.strength = L.coreSrc.base * 0.1;
 		for ( const m of L.props.rodLamps ) m.visible = false;
-		audio.rumble( 2.2, 0.3 );
+		audio.rods( L.props.coreSource );
 		L.lights.blueCore.intensity = L.lights.blueCore.userData.base * 0.6;
 
 	},
@@ -405,7 +413,7 @@ addEventListener( 'blur', () => { for ( const k in keys ) keys[ k ] = false; } )
 function toggleFlash() {
 
 	flashOn = ! flashOn; flash.visible = flashOn; L.cone.visible = flashOn && TIERS[ tierKey ].cone;
-	audio.switchClick(); $( 'flashState' ).textContent = flashOn ? 'ON' : 'OFF';
+	audio.flashlight( flashOn ); $( 'flashState' ).textContent = flashOn ? 'ON' : 'OFF';
 
 }
 
@@ -555,7 +563,7 @@ function fadeTo( v, s ) { const a = U.fade.value; return tween( x => { U.fade.va
 
 // Kessler's recordings: a voiced clip from public/audio/radio/ when there is one (src/voice.js), a caption either way
 const radioVoice = createRadio( {
-	audio, caption, base: import.meta.env.DEV ? './audio/radio/' : '../game/public/audio/radio/',
+	audio, caption, base: SOUNDS + 'radio/',
 	speaker: () => `${ CONFIG.names.physicistShort.toUpperCase() } (recording):`, captionsOn: () => options.captions
 } );
 function radio( key ) { radioVoice.say( key, ( RADIO[ key ] || [] ).map( fill ) ); }
@@ -904,6 +912,7 @@ function frame() {
 
 	roomT -= dt;
 	if ( active && roomT < 0 ) { roomT = 0.25; checkRoom(); }
+	if ( playing ) { const here = roomAt( player.pos.x, player.pos.z ); if ( here && here !== audio.room ) audio.enter( here ); audio.calm = options.lights; }
 
 	pipeline.render();
 	debug.frames ++;
@@ -954,6 +963,8 @@ let glimpses = null;
 try { glimpses = await createGlimpses( { scene, L, G, audio, options, url: MODELS + 'chair.glb', save: persist } ); } catch ( e ) { console.warn( 'The chair did not load; no glimpses.', e ); }
 await setTier( startKey );
 renderer.setAnimationLoop( frame );
+audio.lamps = L.warmLights.map( l => l.position );
+audio.load( SOUNDS + 'sfx/' ); // after the models, so it never delays the title screen
 
 // testing shortcut: ?station=N starts at station N with the earlier stations solved
 const jump = import.meta.env.DEV ? parseInt( params.get( 'station' ) || '', 10 ) : NaN; // dev server only: never in the published build

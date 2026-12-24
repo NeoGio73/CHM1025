@@ -25,6 +25,8 @@ daughter/**/*.aiff
 daughter/**/*.flac
 daughter/**/*.mp4
 daughter/**/*.mov
+# The exception: the Geiger counter's click, three clips of about 2 KB each, which the game loads as WAV
+!daughter/game/public/audio/sfx/click_*.wav
 # Keys and local settings
 daughter/**/.env
 daughter/**/.env.*

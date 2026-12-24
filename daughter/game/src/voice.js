@@ -4,7 +4,8 @@
 // works with any or none of the clips present. Captions follow the clip's length when there is one.
 //
 // The clips play through an "old recording" chain: a narrow radio band, mild saturation, slight wow and
-// flutter, tape hiss, and a soft click when the tape starts and stops. Not positional: it is the player's radio.
+// flutter. Under and around the voice are recordings of the real thing (src/audio.js): a reel-to-reel recorder's
+// play and stop keys and the hiss of a blank tape. Not positional: it is the player's radio.
 
 export function createRadio( { audio, base, caption, speaker, captionsOn } ) {
 
@@ -38,7 +39,7 @@ export function createRadio( { audio, base, caption, speaker, captionsOn } ) {
 
 	function play( buf ) {
 
-		const ctx = audio.ctx, t = ctx.currentTime + 0.18, end = t + buf.duration;
+		const ctx = audio.ctx, t = ctx.currentTime + 0.5, end = t + buf.duration; // the key goes down, then the voice
 		const nodes = [];
 		const keep = n => { nodes.push( n ); return n; };
 
@@ -60,36 +61,25 @@ export function createRadio( { audio, base, caption, speaker, captionsOn } ) {
 		const vg = keep( ctx.createGain() ); vg.gain.value = 0.85;
 		src.connect( hp ).connect( lp ).connect( pk ).connect( sat ).connect( vg ).connect( audio.master );
 
-		// hiss under the whole tape, and a click at each end
-		const hiss = keep( ctx.createBufferSource() ); hiss.buffer = audio._noiseBuffer( 2 ); hiss.loop = true;
-		const hb = keep( ctx.createBiquadFilter() ); hb.type = 'bandpass'; hb.frequency.value = 4500; hb.Q.value = 0.6;
-		const hg = keep( ctx.createGain() ); hg.gain.setValueAtTime( 0, t - 0.15 );
-		hg.gain.linearRampToValueAtTime( 0.014, t - 0.05 ); hg.gain.setValueAtTime( 0.014, end + 0.25 ); hg.gain.linearRampToValueAtTime( 0, end + 0.4 );
-		hiss.connect( hb ).connect( hg ).connect( audio.master );
-		for ( const at of [ t - 0.16, end + 0.38 ] ) {
+		// the recorder's own keys at each end, and hiss under the whole tape
+		audio.tapeKey( true, t - 0.45 ); audio.tapeKey( false, end + 0.3 );
+		nodes.push( ...( audio.tapeHiss( t - 0.38, end + 0.4 ) || [] ) );
 
-			const c = keep( ctx.createBufferSource() ); c.buffer = audio._noiseBuffer( 0.03 );
-			const cf = keep( ctx.createBiquadFilter() ); cf.type = 'highpass'; cf.frequency.value = 900;
-			const cg = keep( ctx.createGain() ); cg.gain.setValueAtTime( 0.07, at ); cg.gain.exponentialRampToValueAtTime( 0.0005, at + 0.03 );
-			c.connect( cf ).connect( cg ).connect( audio.master ); c.start( at ); c.stop( at + 0.04 );
-
-		}
-
-		src.start( t ); wow.start( t ); flut.start( t ); hiss.start( t - 0.15 );
+		src.start( t ); wow.start( t ); flut.start( t );
 		const stopAt = end + 0.45;
-		src.stop( stopAt ); wow.stop( stopAt ); flut.stop( stopAt ); hiss.stop( stopAt );
+		src.stop( stopAt ); wow.stop( stopAt ); flut.stop( stopAt );
 		const entry = { nodes, stop() { for ( const n of nodes ) { try { n.stop?.(); } catch ( e ) { /* not started or already stopped */ } try { n.disconnect(); } catch ( e ) { /* already disconnected */ } } } };
 		playing.push( entry );
 		src.onended = () => { playing = playing.filter( p => p !== entry ); setTimeout( () => entry.stop(), 600 ); };
-		return buf.duration + 0.6; // seconds, clicks included
+		return buf.duration + 1.2; // seconds, keys included
 
 	}
 
 	async function next() {
 
 		const item = queue.shift();
-		if ( ! item ) { busy = false; return; }
-		busy = true;
+		if ( ! item ) { busy = false; audio.tape( false ); return; }
+		busy = true; audio.tape( true );
 		const buf = audio.ctx ? await clip( item.file ) : null;
 		const secs = buf ? play( buf ) : 0;
 		const ms = secs ? secs * 1000 + 400 : Math.max( 3500, item.text.length * 65 );
@@ -106,7 +96,7 @@ export function createRadio( { audio, base, caption, speaker, captionsOn } ) {
 
 	}
 
-	function stop() { queue.length = 0; for ( const p of playing ) p.stop(); playing = []; }
+	function stop() { queue.length = 0; audio.tape( false ); for ( const p of playing ) p.stop(); playing = []; }
 
 	// resolves when every queued line has finished (or after maxMs, so nothing can hang on it)
 	function whenDone( maxMs = 16000 ) {

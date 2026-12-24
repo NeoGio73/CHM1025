@@ -414,10 +414,10 @@ export function createStations( G ) {
 			S().s4.elapsed += v; S().s4.set = true;
 			const a = activity(), nDone = S().s4.elapsed / h.t;
 			btn.disabled = true; inp.disabled = true;
-			G.clockAdvanced( () => {
+			G.clockAdvanced( wait => {
 
 				G.setHot( a / P().s4.safe );
-				if ( ! wasSet ) G.openDoor( 'interlock' );
+				if ( ! wasSet ) G.openDoor( 'interlock', wait );
 				G.changed();
 
 			} );

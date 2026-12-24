@@ -46,7 +46,8 @@ Each station is 1 point. Wrong answers cost 2 mSv once the dosimeter is live (st
 | `src/config.js` | Names, scoring, dose limit, code prefix and secret, and `codeRegistered` (true: the secret is in the private checker) |
 | `src/questions.js` | All chemistry, with the slide each fact comes from |
 | `src/radio.js` | All radio lines; each is voiced from `public/audio/radio/<key>.mp3` (see `src/voice.js`) and shown as a caption |
-| `src/voice.js` | Plays the radio clips through an old-tape filter (radio band, hiss, wobble, clicks); the caption follows the clip's length, and a line without a clip is a caption only. The ending waits for the last line |
+| `src/audio.js` | Every sound except the voice: the counter, doors, terminals, footsteps, the chair, the air in each room, and the echo (see Sounds below) |
+| `src/voice.js` | Plays the radio clips through an old-tape filter (radio band, wobble) with a real recorder's keys and tape hiss around them; the caption follows the clip's length, and a line without a clip is a caption only. The ending waits for the last line |
 | `src/stations.js` | Terminal puzzles and checks |
 | `src/level.js` | Graybox rooms, doors, terminals, lights, dose sources (the gameplay layout) |
 | `src/art.js` | Loads the Blender rooms over the graybox, their baked ambient occlusion on Medium and Low, and their baked light maps on Low |
@@ -123,7 +124,20 @@ Tested on 2026-11-27, Windows 11:
 
 - **Pre-game review page (2026-11-29):** `../art/devtest/run-prelab.mjs` serves the repository as GitHub Pages would and checks every explorer, the citations and the self-check in Chrome on a desktop, on a 375 px phone and with reduced motion. No errors, and no sideways scrolling on the phone. `../art/devtest/run-title-link.mjs` checks the title screen's link to it on a desktop and a phone.
 
+- **Recorded sounds (2026-12-24):** full playthrough on the dev server in headless Chromium (WebGL 2, Low), with no errors and all 83 files loaded. The whole mix was also rendered to a file and measured: nothing clips, and Kessler's voice is as loud as before. The instructor then listened to a preview of it and approved it the same day. The published copy was loaded the way GitHub Pages serves it (`play/`, with its sounds and models in `game/public/`): all 83 sound files, the 7 radio clips and the models loaded, with no errors.
+
 Still to test: Safari, an old laptop or Chromebook, and the real D2L sandbox course.
+
+## Sounds
+
+Since 2026-12-24 every sound except the voice is a recording of something real, in `public/audio/sfx/` (83 files, 2.1 MB). All of the sources are CC0 and are listed in `../CREDITS.md`.
+
+- **The counter** is a real civil-defense Geiger counter from about 1960. Its click is the same every time, as a real one's is. The game only decides when: the clicks come at random, and their average rate follows the dose rate. Above about 90 clicks per second each click gets a little softer, so a very hot spot does not distort.
+- **Place.** Doors, the chair, the rods and the water play from where they are. Each room has its own echo, floor (tile, concrete or linoleum) and mix of ventilation, low rumble and pumps (`ROOMS` in `src/audio.js`).
+- **Far away.** Every 26 to 60 seconds something settles or booms 12 to 20 m off, never close, never while a recording is playing, and never in lights-on mode.
+- **The corridor clock** runs for 1.9 seconds, and the interlock opens when it stops, so the player sees and hears it open.
+- **The mix** is one table (`MIX`, in decibels), and a limiter at the end keeps anything from distorting.
+- **Loading.** The files load after the title screen is up. A sound that has not arrived is skipped, except the counter's click, which has a plain stand-in because the player needs it.
 
 ## Radio voice
 

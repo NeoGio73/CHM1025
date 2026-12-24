@@ -138,7 +138,7 @@ export async function createGlimpses( { scene, L, G, audio, options, url, save }
 			chair.rotation.x = THREE.MathUtils.degToRad( ROCK_DEG ) * amp * s;
 			// a creak at each end of the swing, slightly different each time
 			const peak = Math.floor( t * ROCK_HZ * 2 + 0.5 );
-			if ( phase === 'rocking' && peak !== lastPeak ) { lastPeak = peak; audio.creak( seat, 0.55, peak % 2 ? 1.0 : 0.86 ); }
+			if ( phase === 'rocking' && peak !== lastPeak ) { lastPeak = peak; audio.creak( seat, 0.55, peak % 2 === 0 ); }
 
 		}
 
@@ -163,12 +163,18 @@ export async function createGlimpses( { scene, L, G, audio, options, url, save }
 	}
 
 	// ---- the empty chair rocking by itself after someone has left it (glimpse 2 and the ending)
-	let settle = 0, st = 0, settleRate = 0.9;
-	function rockOnce( a, rate ) { settle = a; settleRate = rate; st = 0; seat.copy( chair.position ).y += SEAT_DY; audio.creak( seat, 0.45, 0.9 ); }
+	let settle = 0, st = 0, settleRate = 0.9, settlePeak = 0;
+	function rockOnce( a, rate ) { settle = a; settleRate = rate; st = 0; settlePeak = 0; seat.copy( chair.position ).y += SEAT_DY; audio.creak( seat, 0.45 ); }
 	function updateSettle( dt ) {
 
-		if ( settle > 0.01 ) { st += dt; chair.rotation.x = THREE.MathUtils.degToRad( ROCK_DEG ) * settle * Math.sin( st * ROCK_HZ * 2 * Math.PI ); settle *= Math.exp( - dt * settleRate ); }
-		else chair.rotation.x = 0;
+		if ( settle > 0.01 ) {
+
+			st += dt; chair.rotation.x = THREE.MathUtils.degToRad( ROCK_DEG ) * settle * Math.sin( st * ROCK_HZ * 2 * Math.PI ); settle *= Math.exp( - dt * settleRate );
+			// a softer creak at each end of the swing until it is nearly still
+			const peak = Math.floor( st * ROCK_HZ * 2 + 0.5 );
+			if ( peak !== settlePeak ) { settlePeak = peak; if ( peak > 1 && settle > 0.06 ) audio.creak( seat, 0.6 * settle, peak % 2 === 0 ); }
+
+		} else chair.rotation.x = 0;
 
 	}
 
