@@ -1,4 +1,4 @@
-// Completion code. Everything happens in the browser. The username is never saved or sent.
+// Completion code. Everything happens in the browser. The username is never sent anywhere; it is kept only in this browser's saved game.
 
 const CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 

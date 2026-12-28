@@ -616,6 +616,9 @@ bindToggle( [ 'optCaptions', 'pCaptions' ], 'captions', () => { if ( ! options.c
 bindToggle( [ 'optMotion', 'pMotion' ], 'motion' );
 
 if ( saved && saved.seed && ! saved.ended ) { $( 'btnContinue' ).hidden = false; $( 'btnContinue' ).textContent = `Continue (station ${ saved.cp || 1 })`; }
+// a finished run keeps its code: the title offers it again, so leaving the last screen does not lose it
+if ( saved && saved.seed && saved.ended ) $( 'btnCode' ).hidden = false;
+$( 'btnCode' ).addEventListener( 'click', () => { loadRun( saved ); $( 'title' ).hidden = true; showCodeScreen(); } );
 
 function enterGame() {
 

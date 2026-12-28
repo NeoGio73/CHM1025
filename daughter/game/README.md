@@ -126,6 +126,7 @@ Tested on 2026-11-27, Windows 11:
 
 - **Recorded sounds (2026-12-24):** full playthrough on the dev server in headless Chromium (WebGL 2, Low), with no errors and all 83 files loaded. The whole mix was also rendered to a file and measured: nothing clips, and Kessler's voice is as loud as before. The instructor then listened to a preview of it and approved it the same day. The published copy was loaded the way GitHub Pages serves it (`play/`, with its sounds and models in `game/public/`): all 83 sound files, the 7 radio clips and the models loaded, with no errors.
 - **Completion code (2026-12-28):** the code has a new key, which is no longer written out in the source. Full playthrough on the dev server in headless Chromium (WebGL 2, Low) with no errors; the code it showed checked out in the instructor's private checker. Codes made before this date no longer check out.
+- **A finished run keeps its code (2026-12-28):** after a finished run the title screen offers "Show my completion code", so a student who leaves the last screen can get the same code back without playing again. Checked on the dev server after a full playthrough, and in the published copy.
 
 Still to test: Safari, an old laptop or Chromebook, and the real D2L sandbox course.
 
