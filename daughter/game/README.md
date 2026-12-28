@@ -43,7 +43,7 @@ Each station is 1 point. Wrong answers cost 2 mSv once the dosimeter is live (st
 
 | File | What is in it |
 |---|---|
-| `src/config.js` | Names, scoring, dose limit, code prefix and secret, and `codeRegistered` (true: the secret is in the private checker) |
+| `src/config.js` | Names, scoring, dose limit, code prefix, and `codeRegistered` (true: the code's key is in the private checker) |
 | `src/questions.js` | All chemistry, with the slide each fact comes from |
 | `src/radio.js` | All radio lines; each is voiced from `public/audio/radio/<key>.mp3` (see `src/voice.js`) and shown as a caption |
 | `src/audio.js` | Every sound except the voice: the counter, doors, terminals, footsteps, the chair, the air in each room, and the echo (see Sounds below) |
@@ -52,7 +52,7 @@ Each station is 1 point. Wrong answers cost 2 mSv once the dosimeter is live (st
 | `src/level.js` | Graybox rooms, doors, terminals, lights, dose sources (the gameplay layout) |
 | `src/art.js` | Loads the Blender rooms over the graybox, their baked ambient occlusion on Medium and Low, and their baked light maps on Low |
 | `src/engine.js` | Renderer, tiers, post-processing (from the look test) |
-| `src/code.js` | Completion code, copied unchanged from Lewis Manor |
+| `src/code.js` | The completion code |
 | `src/main.js` | Player, interaction, dose, checkpoints, saving, title and ending |
 
 ## Art (build step 4)
@@ -125,6 +125,7 @@ Tested on 2026-11-27, Windows 11:
 - **Pre-game review page (2026-11-29):** `../art/devtest/run-prelab.mjs` serves the repository as GitHub Pages would and checks every explorer, the citations and the self-check in Chrome on a desktop, on a 375 px phone and with reduced motion. No errors, and no sideways scrolling on the phone. `../art/devtest/run-title-link.mjs` checks the title screen's link to it on a desktop and a phone.
 
 - **Recorded sounds (2026-12-24):** full playthrough on the dev server in headless Chromium (WebGL 2, Low), with no errors and all 83 files loaded. The whole mix was also rendered to a file and measured: nothing clips, and Kessler's voice is as loud as before. The instructor then listened to a preview of it and approved it the same day. The published copy was loaded the way GitHub Pages serves it (`play/`, with its sounds and models in `game/public/`): all 83 sound files, the 7 radio clips and the models loaded, with no errors.
+- **Completion code (2026-12-28):** the code has a new key, which is no longer written out in the source. Full playthrough on the dev server in headless Chromium (WebGL 2, Low) with no errors; the code it showed checked out in the instructor's private checker. Codes made before this date no longer check out.
 
 Still to test: Safari, an old laptop or Chromebook, and the real D2L sandbox course.
 

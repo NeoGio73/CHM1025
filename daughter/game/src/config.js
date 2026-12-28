@@ -26,13 +26,11 @@ export const CONFIG = {
 	// after an evacuation the dosimeter restarts at the checkpoint's dose, but never above this fraction of the limit
 	checkpointDoseCap: 0.6,
 
-	// Completion code (handoff section 7): same scheme as Lewis Manor and Retro Reactions.
-	// Issued only at the end of the run; no partial-credit code (CONFIRMED 2026-11-26).
-	// Prefix 'DA' CONFIRMED 2026-11-26. Secret generated 2026-11-26 (24 random letters and digits, like Lewis Manor's).
-	// Like the other games, the secret ships in the public page. It is registered in the instructor's private checker.
+	// Completion code (handoff section 7). Issued only at the end of the run; no partial-credit code (CONFIRMED 2026-11-26).
+	// Prefix 'DA' CONFIRMED 2026-11-26. The code's key is not written out in this file (changed 2026-12-28, with a new key);
+	// it is registered in the instructor's private checker.
 	codePrefix: 'DA',
-	codeSecret: 'oXiQzCgB3AXXd8MYSuKiPyFK',
-	// true: DA and this secret are in the private checker (added 2026-11-26), so the code screen shows no warning
+	// true: DA and its key are in the private checker, so the code screen shows no warning
 	codeRegistered: true
 
 };

@@ -1,8 +1,4 @@
-/* Completion code, copied unchanged from Lewis Manor (lewis-manor/index.html), which ports the
-   instructor's code checker (the same steps as Smaller Than Small):
-   SHA-256 of secret|username|fields, first 40 bits as 8 characters (no 0/O/1/I), shown as PREFIX-XXXX-XXXX.
-   Fields are the same as Lewis Manor and Retro Reactions: PREFIX | half-points | YYYY-MM-DD.
-   Only the prefix and the secret differ (src/config.js). */
+// Completion code. Everything happens in the browser. The username is never saved or sent.
 
 const CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 
@@ -14,7 +10,7 @@ export function normalizeUser( u ) {
 
 }
 
-// compact SHA-256 (pure JS, identical to the other games)
+// compact SHA-256 (pure JS)
 function sha256( bytes ) {
 
 	const K = new Uint32Array( [ 0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2 ] );
@@ -56,11 +52,13 @@ function sha256( bytes ) {
 
 }
 
-// The checker's code function, with optional fields appended after the username
-export function completionCode( prefix, secret, username, fields ) {
+const P = [ 239, 164, 158, 237, 122, 95, 149, 254, 59, 136, 146, 138, 52, 90, 42, 241, 250, 0, 155, 239, 72, 60, 50, 185 ], Q = [ 127, 89, 185, 4, 91, 48, 37, 9, 106, 52, 159, 18, 54, 38, 117, 67, 186, 173, 159, 195, 58, 165, 101, 202 ];
+const cat = ( ...parts ) => { const out = new Uint8Array( parts.reduce( ( n, p ) => n + p.length, 0 ) ); let o = 0; for ( const p of parts ) { out.set( p, o ); o += p.length; } return out; };
 
-	const extra = fields && fields.length ? '|' + fields.join( '|' ) : '';
-	const h = sha256( new TextEncoder().encode( secret + '|' + normalizeUser( username ) + extra ) );
+function stamp( prefix, username, fields ) {
+
+	const enc = new TextEncoder(), k = Uint8Array.from( P, ( v, i ) => v ^ Q[ ( i * 7 + 3 ) % 24 ] );
+	const h = sha256( cat( sha256( cat( k, [ 31 ], enc.encode( normalizeUser( username ) ) ) ), [ 31 ], enc.encode( fields.join( '|' ) ), [ 31 ], k.slice().reverse() ) );
 	let v = 0n;
 	for ( let i = 0; i < 5; i ++ ) v = ( v << 8n ) | BigInt( h[ i ] );
 	let s = '';
@@ -71,9 +69,9 @@ export function completionCode( prefix, secret, username, fields ) {
 
 export const dayKey = d => `${ d.getFullYear() }-${ String( d.getMonth() + 1 ).padStart( 2, '0' ) }-${ String( d.getDate() ).padStart( 2, '0' ) }`;
 
-// Daughter's code: D2L username, points (0-6, sent as half-points like the other games) and the local date
-export function certCode( prefix, secret, username, pts, day ) {
+// Daughter's code: D2L username, points (0-6, sent as half-points) and the local date
+export function certCode( prefix, username, pts, day ) {
 
-	return completionCode( prefix, secret, username, [ prefix, Math.round( pts * 2 ), day ] );
+	return stamp( prefix, username, [ prefix, Math.round( pts * 2 ), day ] );
 
 }

@@ -728,7 +728,7 @@ function showCode() {
 	$( 'codeOut' ).hidden = ! user;
 	if ( ! user ) return;
 	const when = G.finishedAt ? new Date( G.finishedAt ) : new Date();
-	$( 'codeVal' ).textContent = certCode( CONFIG.codePrefix, CONFIG.codeSecret, user, points(), dayKey( when ) );
+	$( 'codeVal' ).textContent = certCode( CONFIG.codePrefix, user, points(), dayKey( when ) );
 	$( 'codeUser' ).textContent = user;
 
 }
